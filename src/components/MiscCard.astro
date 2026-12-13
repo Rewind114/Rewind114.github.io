@@ -1,0 +1,67 @@
+---
+import type { MiscEntry } from '../utils/content';
+
+interface Props {
+  item: MiscEntry;
+  index?: number;
+}
+
+const { item, index } = Astro.props;
+const { data, id } = item;
+const codeTag = index !== undefined ? `MISC-${String(index).padStart(2, '0')}` : null;
+const diffClass =
+  data.difficulty === '高难'
+    ? 'badge-coral'
+    : data.difficulty === '进阶'
+      ? 'badge-sun'
+      : 'badge';
+
+const searchText = [
+  data.title,
+  data.event,
+  data.category,
+  data.difficulty,
+  data.summary,
+  data.keyChain,
+  ...data.tools,
+]
+  .join(' ')
+  .toLowerCase();
+---
+
+<a
+  class="card misc-card misc-item"
+  href={`/misc/${id}`}
+  data-event={data.event}
+  data-category={data.category}
+  data-search={searchText}
+>
+  <div class="card-meta">
+    <span class="meta-left">
+      {codeTag && <span class="badge badge-mono">{codeTag}</span>}
+      <span class="badge badge-sun">{data.event}</span>
+      <span class="badge badge-accent">{data.category}</span>
+      <span class:list={['badge', diffClass]}>{data.difficulty}</span>
+    </span>
+  </div>
+
+  <div class="card-title-row">
+    <h3 class="card-title">{data.title}</h3>
+    <span class="card-arrow" aria-hidden="true">↗</span>
+  </div>
+
+  <div class="misc-chain">
+    <span class="misc-chain-label">CHAIN</span>
+    <span>{data.keyChain}</span>
+  </div>
+
+  <p class="card-summary">{data.summary}</p>
+
+  {data.tools.length > 0 && (
+    <div class="tag-row">
+      {data.tools.slice(0, 5).map((tool) => (
+        <span class="tag">{tool}</span>
+      ))}
+    </div>
+  )}
+</a>

@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getPublishedProjects } from '../../utils/content';
+
+const projects = await getPublishedProjects();
+const categories = ['全部', ...Array.from(new Set(projects.map((p) => p.data.category)))];
+---
+
+<BaseLayout title="项目库" description="按分类与技术栈浏览我的所有项目作品。">
+  <header class="page-hero-bar">
+    <span class="section-kicker">SECTOR 01 // PORTFOLIO ARCHIVE</span>
+    <h1>全部项目</h1>
+    <p class="article-lead">
+      共收录 {projects.length} 个项目档案。每个页面均由 <code>src/content/projects/</code> 下的 Markdown 文件自动生成。
+    </p>
+  </header>
+
+  <div class="filter-bar">
+    <div class="filter-pills" role="tablist" aria-label="按分类筛选项目">
+      {categories.map((cat, index) => (
+        <button
+          type="button"
+          class:list={['filter-pill', { active: index === 0 }]}
+          data-filter-cat={cat}
+        >
+          {cat}
+        </button>
+      ))}
+    </div>
+
+    <input
+      id="project-search"
+      class="search-input"
+      type="search"
+      placeholder="搜索项目名、技术栈或关键词..."
+      aria-label="搜索项目"
+    />
+  </div>
+
+  <div id="project-grid" class="project-grid">
+    {projects.map((project, idx) => (
+      <ProjectCard project={project} index={idx + 1} />
+    ))}
+  </div>
+
+  <div id="project-empty" class="empty-state" style="display: none; margin-top: 16px;">
+    没有找到匹配的项目，试试切换分类或清空搜索词。
+  </div>
+
+  <script is:inline>
+    (() => {
+      const pills = Array.from(document.querySelectorAll('[data-filter-cat]'));
+      const searchInput = document.getElementById('project-search');
+      const cards = Array.from(document.querySelectorAll('.project-item'));
+      const emptyBox = document.getElementById('project-empty');
+
+      let activeCat = '全部';
+
+      function applyFilter() {
+        const keyword = (searchInput?.value || '').trim().toLowerCase();
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const cat = card.getAttribute('data-category') || '';
+          const text = card.getAttribute('data-search') || '';
+          const matchCat = activeCat === '全部' || cat === activeCat;
+          const matchSearch = !keyword || text.includes(keyword);
+          const show = matchCat && matchSearch;
+          card.style.display = show ? '' : 'none';
+          if (show) visibleCount += 1;
+        });
+
+        if (emptyBox) {
+          emptyBox.style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+      }
+
+      pills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          activeCat = pill.getAttribute('data-filter-cat') || '全部';
+          pills.forEach((p) => p.classList.toggle('active', p === pill));
+          applyFilter();
+        });
+      });
+
+      searchInput?.addEventListener('input', applyFilter);
+    })();
+  </script>
+</BaseLayout>

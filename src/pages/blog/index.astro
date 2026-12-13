@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, getPublishedPosts } from '../../utils/content';
+
+const posts = await getPublishedPosts();
+const allTags = ['全部', ...Array.from(new Set(posts.flatMap((p) => p.data.tags)))];
+---
+
+<BaseLayout title="技术文章" description="开发复盘、踩坑记录与技术随笔。">
+  <header class="page-hero-bar">
+    <span class="section-kicker">SECTOR 02 // FIELD LOGS</span>
+    <h1>技术文章与复盘</h1>
+    <p class="article-lead">
+      共 {posts.length} 篇技术日志。适合记录关键技术排错、架构分析与工程实践复盘。
+    </p>
+  </header>
+
+  {allTags.length > 1 && (
+    <div class="filter-bar">
+      <div class="filter-pills" role="tablist" aria-label="按标签筛选文章">
+        {allTags.map((tag, index) => (
+          <button
+            type="button"
+            class:list={['filter-pill', { active: index === 0 }]}
+            data-filter-tag={tag}
+          >
+            {tag}
+          </button>
+        ))}
+      </div>
+    </div>
+  )}
+
+  <div class="post-list">
+    {posts.map((post) => (
+      <a
+        class="post-row post-item"
+        href={`/blog/${post.id}`}
+        data-tags={post.data.tags.join(',')}
+      >
+        <time class="post-date" datetime={post.data.date.toISOString()}>
+          {formatDate(post.data.date)}
+        </time>
+        <div>
+          <h3 class="post-title">{post.data.title}</h3>
+          <p class="post-summary">{post.data.summary}</p>
+          {post.data.tags.length > 0 && (
+            <div class="tag-row" style="margin-top: 8px; padding-top: 0;">
+              {post.data.tags.map((tag) => (
+                <span class="tag">#{tag}</span>
+              ))}
+            </div>
+          )}
+        </div>
+        <span class="post-go" aria-hidden="true">→</span>
+      </a>
+    ))}
+  </div>
+
+  <script is:inline>
+    (() => {
+      const pills = Array.from(document.querySelectorAll('[data-filter-tag]'));
+      const rows = Array.from(document.querySelectorAll('.post-item'));
+      pills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const activeTag = pill.getAttribute('data-filter-tag') || '全部';
+          pills.forEach((p) => p.classList.toggle('active', p === pill));
+          rows.forEach((row) => {
+            const tags = (row.getAttribute('data-tags') || '').split(',').filter(Boolean);
+            const show = activeTag === '全部' || tags.includes(activeTag);
+            row.style.display = show ? '' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

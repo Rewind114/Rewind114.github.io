@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="summerSkyA" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0A2742"/>
+      <stop offset="55%" stop-color="#0C4A6E"/>
+      <stop offset="100%" stop-color="#0891B2"/>
+    </linearGradient>
+    <pattern id="gridA" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#E0F7FF" fill-opacity="0.16"/>
+    </pattern>
+    <pattern id="hazardA" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect width="6" height="12" fill="#FBBF24"/>
+    </pattern>
+  </defs>
+
+  <rect width="960" height="540" fill="url(#summerSkyA)"/>
+  <rect width="960" height="540" fill="url(#gridA)"/>
+
+  <!-- Top Arknights Summer Stripe -->
+  <rect x="0" y="0" width="640" height="6" fill="#22D3EE"/>
+  <rect x="640" y="0" width="200" height="6" fill="#FBBF24"/>
+  <rect x="840" y="0" width="120" height="6" fill="#FF6B57"/>
+
+  <!-- Sunburst rings & Coastal Wave Contours -->
+  <circle cx="875" cy="84" r="120" fill="#FBBF24" fill-opacity="0.12"/>
+  <circle cx="875" cy="84" r="158" fill="none" stroke="#FDE047" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="8 8"/>
+  <path d="M0 468 C210 422 400 502 620 456 C780 422 880 472 960 442 L960 540 L0 540 Z" fill="#FFFFFF" fill-opacity="0.07"/>
+  <path d="M0 492 C240 454 420 518 660 478 C810 452 900 492 960 468" fill="none" stroke="#67E8F9" stroke-opacity="0.48" stroke-width="1.5"/>
+
+  <!-- Italic Magazine Watermark -->
+  <text x="530" y="136" fill="#FFFFFF" fill-opacity="0.07" font-family="Consolas, sans-serif" font-size="68" font-weight="900" font-style="italic">SUMMER LAB</text>
+
+  <!-- Soft Rounded Header Badge -->
+  <rect x="52" y="42" width="346" height="34" rx="17" fill="#071B2E" fill-opacity="0.68" stroke="#7DD3FC" stroke-opacity="0.7"/>
+  <circle cx="69" cy="59" r="4.5" fill="#FFCF40"/>
+  <text x="84" y="64" fill="#E0F7FF" font-family="Consolas, monospace" font-size="13" font-weight="700">ZERO-DEP PWA · WEB AUDIO VAD · 8.45 MB</text>
+  <rect x="412" y="54" width="66" height="9" rx="4.5" fill="#FFCF40" fill-opacity="0.88"/>
+
+  <!-- Title -->
+  <text x="52" y="132" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="35" font-weight="800">六级听力拆分精听小程序</text>
+  <text x="52" y="168" fill="#BAE6FD" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16.5">三段式盲听挖空 · 隐藏题干听题 · 离线点词查义 · 纯前端 VAD 拆句</text>
+
+  <!-- Three Stage Cards -->
+  <rect x="52" y="204" width="272" height="158" rx="16" fill="#081E33" fill-opacity="0.78" stroke="#7DD3FC" stroke-opacity="0.58" stroke-width="1.5"/>
+  <rect x="72" y="224" width="108" height="26" rx="13" fill="#0369A1" fill-opacity="0.72"/>
+  <text x="86" y="242" fill="#E0F2FE" font-family="Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700">① 全空盲听</text>
+  <rect x="72" y="272" width="64" height="6" rx="3" fill="#67E8F9" fill-opacity="0.6"/>
+  <rect x="146" y="272" width="44" height="6" rx="3" fill="#67E8F9" fill-opacity="0.6"/>
+  <rect x="200" y="272" width="88" height="6" rx="3" fill="#67E8F9" fill-opacity="0.6"/>
+  <rect x="72" y="294" width="96" height="6" rx="3" fill="#67E8F9" fill-opacity="0.6"/>
+  <rect x="178" y="294" width="58" height="6" rx="3" fill="#67E8F9" fill-opacity="0.6"/>
+  <text x="72" y="340" fill="#BAE6FD" font-family="Microsoft YaHei, sans-serif" font-size="12.5">按词长比例生成横线，专注辨音</text>
+
+  <rect x="344" y="204" width="272" height="158" rx="16" fill="#081E33" fill-opacity="0.78" stroke="#FDE047" stroke-opacity="0.68" stroke-width="1.5"/>
+  <rect x="364" y="224" width="108" height="26" rx="13" fill="#B45309" fill-opacity="0.74"/>
+  <text x="378" y="242" fill="#FEF08A" font-family="Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700">② 半空抓词</text>
+  <text x="364" y="284" fill="#F0F9FF" font-family="Consolas, monospace" font-size="14">The new </text>
+  <rect x="434" y="277" width="76" height="8" rx="4" fill="#FFCF40"/>
+  <text x="518" y="284" fill="#F0F9FF" font-family="Consolas, monospace" font-size="14">helps</text>
+  <text x="364" y="310" fill="#F0F9FF" font-family="Consolas, monospace" font-size="14">students </text>
+  <rect x="444" y="303" width="94" height="8" rx="4" fill="#FFCF40"/>
+  <text x="364" y="340" fill="#FEF08A" font-family="Microsoft YaHei, sans-serif" font-size="12.5">精准挖空 284 处核心实词与短语</text>
+
+  <rect x="636" y="204" width="272" height="158" rx="16" fill="#081E33" fill-opacity="0.78" stroke="#67E8F9" stroke-opacity="0.68" stroke-width="1.5"/>
+  <rect x="656" y="224" width="108" height="26" rx="13" fill="#0E7490" fill-opacity="0.82"/>
+  <text x="670" y="242" fill="#CFFAFE" font-family="Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700">③ 黄字双语</text>
+  <text x="656" y="284" fill="#F0F9FF" font-family="Consolas, monospace" font-size="13.5">The new </text>
+  <text x="724" y="284" fill="#FDE047" font-family="Consolas, monospace" font-size="13.5" font-weight="700">initiative</text>
+  <text x="656" y="310" fill="#67E8F9" font-family="Microsoft YaHei, sans-serif" font-size="13">这项新举措帮助学生精准复盘</text>
+  <text x="656" y="340" fill="#CFFAFE" font-family="Microsoft YaHei, sans-serif" font-size="12.5">点击任意单词弹出离线释义与原声</text>
+
+  <!-- Bottom Telemetry KPI Strip -->
+  <rect x="52" y="388" width="856" height="98" rx="18" fill="#071829" fill-opacity="0.82" stroke="#7DD3FC" stroke-opacity="0.42"/>
+  <text x="90" y="432" fill="#22D3EE" font-family="Consolas, monospace" font-size="27" font-weight="800">124</text>
+  <text x="90" y="460" fill="#BAE6FD" font-family="Microsoft YaHei, sans-serif" font-size="13">毫秒级对齐单句</text>
+
+  <line x1="255" y1="408" x2="255" y2="466" stroke="#38BDF8" stroke-opacity="0.3"/>
+  <text x="292" y="432" fill="#FDE047" font-family="Consolas, monospace" font-size="27" font-weight="800">284</text>
+  <text x="292" y="460" fill="#BAE6FD" font-family="Microsoft YaHei, sans-serif" font-size="13">处三段式精选挖空</text>
+
+  <line x1="468" y1="408" x2="468" y2="466" stroke="#38BDF8" stroke-opacity="0.3"/>
+  <text x="505" y="432" fill="#FF8A7A" font-family="Consolas, monospace" font-size="27" font-weight="800">28</text>
+  <text x="505" y="460" fill="#BAE6FD" font-family="Microsoft YaHei, sans-serif" font-size="13">道仿真隐藏题干听题</text>
+
+  <line x1="686" y1="408" x2="686" y2="466" stroke="#38BDF8" stroke-opacity="0.3"/>
+  <text x="724" y="432" fill="#67E8F9" font-family="Consolas, monospace" font-size="27" font-weight="800">1,142</text>
+  <text x="724" y="460" fill="#BAE6FD" font-family="Microsoft YaHei, sans-serif" font-size="13">离线词目 (100%覆盖)</text>
+</svg>

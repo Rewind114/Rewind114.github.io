@@ -1,0 +1,72 @@
+---
+import { formatDate, type ProjectEntry } from '../utils/content';
+
+interface Props {
+  project: ProjectEntry;
+  index?: number;
+}
+
+const { project, index } = Astro.props;
+const { data, id } = project;
+const codeTag = index !== undefined ? `PRJ-${String(index).padStart(2, '0')}` : null;
+const searchText = [
+  data.title,
+  data.summary,
+  data.category,
+  data.status,
+  ...data.techStack,
+  ...data.highlights,
+]
+  .join(' ')
+  .toLowerCase();
+---
+
+<a
+  class="card project-item"
+  href={`/projects/${id}`}
+  data-category={data.category}
+  data-search={searchText}
+>
+  {data.cover && (
+    <div class="card-cover">
+      <img src={data.cover} alt={`${data.title} 封面`} loading="lazy" />
+      {codeTag && <span class="card-code-tag">{codeTag}</span>}
+    </div>
+  )}
+
+  <div class="card-meta">
+    <span class="meta-left">
+      {!data.cover && codeTag && <span class="badge badge-sun">{codeTag}</span>}
+      {data.featured && <span class="badge badge-featured">★ 精选</span>}
+      <span class="badge badge-accent">{data.category}</span>
+      <span class:list={['badge', { 'badge-sun': data.status === '持续迭代', 'badge-coral': data.status === '实验探索' }]}>
+        <span class="status-dot" aria-hidden="true"></span>
+        {data.status}
+      </span>
+    </span>
+    <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
+  </div>
+
+  <div class="card-title-row">
+    <h3 class="card-title">{data.title}</h3>
+    <span class="card-arrow" aria-hidden="true">↗</span>
+  </div>
+
+  <p class="card-summary">{data.summary}</p>
+
+  {data.highlights.length > 0 && (
+    <ul class="card-highlights">
+      {data.highlights.slice(0, 2).map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+  )}
+
+  {data.techStack.length > 0 && (
+    <div class="tag-row">
+      {data.techStack.slice(0, 5).map((tech) => (
+        <span class="tag">{tech}</span>
+      ))}
+    </div>
+  )}
+</a>

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="hydroSky" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#07223B"/>
+      <stop offset="52%" stop-color="#0B4F71"/>
+      <stop offset="100%" stop-color="#0891B2"/>
+    </linearGradient>
+    <pattern id="hydroDots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#E0F7FF" fill-opacity="0.16"/>
+    </pattern>
+  </defs>
+
+  <rect width="960" height="540" fill="url(#hydroSky)"/>
+  <rect width="960" height="540" fill="url(#hydroDots)"/>
+
+  <!-- Top Arknights Summer Coastal Stripe -->
+  <rect x="0" y="0" width="640" height="6" fill="#22D3EE"/>
+  <rect x="640" y="0" width="200" height="6" fill="#FBBF24"/>
+  <rect x="840" y="0" width="120" height="6" fill="#FF6B57"/>
+
+  <!-- Soft Radar Rings & Hydro Wave Contours -->
+  <circle cx="866" cy="96" r="118" fill="#22D3EE" fill-opacity="0.11"/>
+  <circle cx="866" cy="96" r="154" fill="none" stroke="#67E8F9" stroke-opacity="0.30" stroke-width="1.5" stroke-dasharray="8 8"/>
+  <circle cx="866" cy="96" r="78" fill="none" stroke="#FDE047" stroke-opacity="0.28" stroke-width="1.2"/>
+  <path d="M0 468 C210 422 400 502 620 456 C780 422 880 472 960 442 L960 540 L0 540 Z" fill="#FFFFFF" fill-opacity="0.07"/>
+  <path d="M0 492 C240 454 420 518 660 478 C810 452 900 492 960 468" fill="none" stroke="#67E8F9" stroke-opacity="0.48" stroke-width="1.5"/>
+
+  <!-- Italic Magazine Watermark -->
+  <text x="488" y="136" fill="#FFFFFF" fill-opacity="0.07" font-family="Consolas, sans-serif" font-size="66" font-weight="900" font-style="italic">HYDRO CLOUD</text>
+
+  <!-- Soft Rounded Header Pill -->
+  <rect x="52" y="42" width="398" height="34" rx="17" fill="#071B2E" fill-opacity="0.72" stroke="#7DD3FC" stroke-opacity="0.7"/>
+  <circle cx="69" cy="59" r="4.5" fill="#FFCF40"/>
+  <text x="84" y="64" fill="#E0F7FF" font-family="Consolas, monospace" font-size="13" font-weight="700">CHALLENGE CUP · SMART WATER · AMAP + AXHUB</text>
+  <rect x="464" y="54" width="66" height="9" rx="4.5" fill="#FFCF40" fill-opacity="0.88"/>
+
+  <!-- Title -->
+  <text x="52" y="132" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="35" font-weight="800">智澜云枢 · 智慧水利可视化平台</text>
+  <text x="52" y="168" fill="#BAE6FD" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16.5">挑战杯多算法水资源协同配置 · 海口四区 GIS 联动 · 松涛水库洪水 AI 预警</text>
+
+  <!-- Three Core Cockpit Cards -->
+  <rect x="52" y="204" width="272" height="158" rx="16" fill="#081E33" fill-opacity="0.80" stroke="#7DD3FC" stroke-opacity="0.58" stroke-width="1.5"/>
+  <rect x="72" y="224" width="128" height="26" rx="13" fill="#0369A1" fill-opacity="0.76"/>
+  <text x="86" y="242" fill="#E0F2FE" font-family="Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700">① 供需水预测联动</text>
+  <!-- Mini Dual Line Sparkline -->
+  <polyline points="76,308 118,286 164,296 212,268 292,276" fill="none" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="76,302 118,278 164,290 212,258 292,264" fill="none" stroke="#34D399" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="212" cy="258" r="4" fill="#34D399"/>
+  <circle cx="212" cy="268" r="4" fill="#38BDF8"/>
+  <text x="72" y="340" fill="#BAE6FD" font-family="Microsoft YaHei, sans-serif" font-size="12.2">5大水源/产业对比 · 四区地图联动</text>
+
+  <rect x="344" y="204" width="272" height="158" rx="16" fill="#081E33" fill-opacity="0.80" stroke="#FDE047" stroke-opacity="0.68" stroke-width="1.5"/>
+  <rect x="364" y="224" width="142" height="26" rx="13" fill="#B45309" fill-opacity="0.78"/>
+  <text x="378" y="242" fill="#FEF08A" font-family="Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700">② 非常规水协同配置</text>
+  <rect x="364" y="266" width="84" height="24" rx="12" fill="#0F3554" stroke="#67E8F9" stroke-opacity="0.6"/>
+  <text x="383" y="283" fill="#67E8F9" font-family="Consolas, monospace" font-size="12.5" font-weight="700">95% 枯水</text>
+  <rect x="458" y="266" width="84" height="24" rx="12" fill="#14532D" stroke="#4ADE80" stroke-opacity="0.7"/>
+  <text x="477" y="283" fill="#86EFAC" font-family="Consolas, monospace" font-size="12.5" font-weight="700">75% 平水</text>
+  <text x="364" y="314" fill="#FDE047" font-family="Consolas, monospace" font-size="13.5" font-weight="700">占比 36.0% · 协调度 0.990</text>
+  <text x="364" y="340" fill="#FEF08A" font-family="Microsoft YaHei, sans-serif" font-size="12.2">INHCAM + 区间 TOPSIS 推荐方案</text>
+
+  <rect x="636" y="204" width="272" height="158" rx="16" fill="#081E33" fill-opacity="0.80" stroke="#FF8A7A" stroke-opacity="0.68" stroke-width="1.5"/>
+  <rect x="656" y="224" width="136" height="26" rx="13" fill="#9A3412" fill-opacity="0.80"/>
+  <text x="670" y="242" fill="#FFEDD5" font-family="Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700">③ 松涛水库洪水预警</text>
+  <text x="656" y="284" fill="#F0F9FF" font-family="Microsoft YaHei, sans-serif" font-size="13">50年一遇：<tspan fill="#67E8F9" font-family="Consolas, monospace" font-weight="700">184.8±0.3m</tspan></text>
+  <text x="656" y="310" fill="#F0F9FF" font-family="Microsoft YaHei, sans-serif" font-size="13">100年一遇：<tspan fill="#FF8A7A" font-family="Consolas, monospace" font-weight="700">186.2±0.5m</tspan></text>
+  <text x="656" y="340" fill="#FECDD3" font-family="Microsoft YaHei, sans-serif" font-size="12.2">库水位实时轮播 · 逼近 187m 警戒</text>
+
+  <!-- Bottom Telemetry KPI Strip -->
+  <rect x="52" y="388" width="856" height="98" rx="18" fill="#071829" fill-opacity="0.84" stroke="#7DD3FC" stroke-opacity="0.42"/>
+  <text x="86" y="432" fill="#22D3EE" font-family="Consolas, monospace" font-size="25" font-weight="800">1920×1080</text>
+  <text x="86" y="460" fill="#BAE6FD" font-family="Microsoft YaHei, sans-serif" font-size="13">全高清 GIS 驾驶舱</text>
+
+  <line x1="276" y1="408" x2="276" y2="466" stroke="#38BDF8" stroke-opacity="0.3"/>
+  <text x="310" y="432" fill="#FDE047" font-family="Consolas, monospace" font-size="27" font-weight="800">4 + 4</text>
+  <text x="310" y="460" fill="#BAE6FD" font-family="Microsoft YaHei, sans-serif" font-size="13">核心业务舱与海口四区</text>
+
+  <line x1="498" y1="408" x2="498" y2="466" stroke="#38BDF8" stroke-opacity="0.3"/>
+  <text x="532" y="432" fill="#FF8A7A" font-family="Consolas, monospace" font-size="27" font-weight="800">33.45亿</text>
+  <text x="532" y="460" fill="#BAE6FD" font-family="Microsoft YaHei, sans-serif" font-size="13">松涛水库监控库容(m³)</text>
+
+  <line x1="712" y1="408" x2="712" y2="466" stroke="#38BDF8" stroke-opacity="0.3"/>
+  <text x="744" y="432" fill="#67E8F9" font-family="Consolas, monospace" font-size="27" font-weight="800">0.990</text>
+  <text x="744" y="460" fill="#BAE6FD" font-family="Microsoft YaHei, sans-serif" font-size="13">推荐方案系统协调度</text>
+</svg>

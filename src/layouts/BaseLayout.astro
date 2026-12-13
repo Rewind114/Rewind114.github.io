@@ -1,0 +1,435 @@
+---
+import '../styles/global.css';
+import { SITE } from '../site.config';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = SITE.description } = Astro.props;
+const pageTitle = title ? `${title} · ${SITE.shortTitle}` : SITE.title;
+const pathname = Astro.url.pathname;
+
+function isActive(href: string): boolean {
+  if (href === '/') return pathname === '/';
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{pageTitle}</title>
+    <script is:inline>
+      (() => {
+        const stored = localStorage.getItem('blog-theme');
+        const theme = stored || 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="beach-backdrop" aria-hidden="true">
+      <div class="beach-layer beach-day"></div>
+      <div class="beach-layer beach-night"></div>
+      <div class="beach-scrim"></div>
+    </div>
+
+    <div class="coastal-ambient" aria-hidden="true">
+      <span class="orb orb-1"></span>
+      <span class="orb orb-2"></span>
+      <span class="orb orb-3"></span>
+    </div>
+
+    <canvas id="wave-splash-canvas" aria-hidden="true"></canvas>
+
+    <header class="site-header">
+      <div class="top-stripe" aria-hidden="true"></div>
+      <div class="container header-inner">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">P</span>
+          <span class="brand-text">
+            <span>{SITE.shortTitle}</span>
+            <span class="brand-sub">SUMMER CARNIVAL</span>
+          </span>
+        </a>
+
+        <div class="nav-group">
+          <nav class="nav-links" aria-label="主导航">
+            {SITE.nav.map((item) => (
+              <a
+                class:list={['nav-link', { active: isActive(item.href) }]}
+                href={item.href}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          <button
+            id="theme-toggle"
+            class="theme-toggle"
+            type="button"
+            aria-label="切换白昼海滩 / 霓虹夜宴主题"
+            title="切换白昼海滩 / 霓虹夜宴主题"
+          >
+            <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+            </svg>
+            <span class="label-night">夜宴</span>
+            <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+            <span class="label-day">白昼</span>
+          </button>
+        </div>
+      </div>
+      <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+    </header>
+
+    <main>
+      <div class="container">
+        <slot />
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span><span class="footer-tag">ARCHIVE // {new Date().getFullYear()}</span> · {SITE.author} · {SITE.shortTitle}</span>
+        <span>DOSSOLES COASTAL TERMINAL · ASTRO + MARKDOWN</span>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (() => {
+        const btn = document.getElementById('theme-toggle');
+        btn?.addEventListener('click', () => {
+          const current = document.documentElement.getAttribute('data-theme');
+          const next = current === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          localStorage.setItem('blog-theme', next);
+        });
+
+        // 顶部三色夏日滚动进度条
+        const progressEl = document.getElementById('scroll-progress');
+        const updateProgress = () => {
+          if (!progressEl) return;
+          const doc = document.documentElement;
+          const scrollable = doc.scrollHeight - window.innerHeight;
+          const pct = scrollable > 0 ? Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100)) : 0;
+          progressEl.style.width = `${pct}%`;
+        };
+        updateProgress();
+        window.addEventListener('scroll', updateProgress, { passive: true });
+        window.addEventListener('resize', updateProgress, { passive: true });
+
+        // Hero 与项目卡片的鼠标跟随琉璃光晕
+        document.querySelectorAll('.hero-banner, .card').forEach((el) => {
+          el.addEventListener('pointermove', (e) => {
+            const rect = el.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / rect.width) * 100;
+            const y = ((e.clientY - rect.top) / rect.height) * 100;
+            el.style.setProperty('--mx', `${x.toFixed(1)}%`);
+            el.style.setProperty('--my', `${y.toFixed(1)}%`);
+          });
+        });
+
+        // 为 Markdown 代码块自动添加复制按钮
+        document.querySelectorAll('.prose pre.astro-code').forEach((pre) => {
+          if (pre.parentElement?.classList.contains('code-wrap')) return;
+          const wrap = document.createElement('div');
+          wrap.className = 'code-wrap';
+          pre.parentNode?.insertBefore(wrap, pre);
+          wrap.appendChild(pre);
+
+          const copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'copy-code-btn';
+          copyBtn.textContent = 'COPY';
+          copyBtn.addEventListener('click', async () => {
+            try {
+              await navigator.clipboard.writeText(pre.innerText);
+              copyBtn.textContent = 'COPIED';
+              setTimeout(() => {
+                copyBtn.textContent = 'COPY';
+              }, 1600);
+            } catch {
+              copyBtn.textContent = 'FAILED';
+            }
+          });
+          wrap.appendChild(copyBtn);
+        });
+
+        // 专属莹润浪花点击特效（Canvas 2D，空闲自动停止渲染循环）
+        const splashCanvas = document.getElementById('wave-splash-canvas');
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (splashCanvas && splashCanvas.getContext && !prefersReducedMotion) {
+          const ctx = splashCanvas.getContext('2d');
+          let width = 0;
+          let height = 0;
+          let dpr = 1;
+          let rafId = 0;
+
+          const ripples = [];
+          const droplets = [];
+          const arcs = [];
+          const sparkles = [];
+
+          const resizeCanvas = () => {
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            width = window.innerWidth;
+            height = window.innerHeight;
+            splashCanvas.width = Math.floor(width * dpr);
+            splashCanvas.height = Math.floor(height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          };
+          resizeCanvas();
+          window.addEventListener('resize', resizeCanvas, { passive: true });
+
+          const getPalette = () => {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            return isDark
+              ? {
+                  ringMain: 'rgba(36, 229, 255, 0.85)',
+                  ringInner: 'rgba(224, 251, 255, 0.72)',
+                  arcColor: 'rgba(36, 247, 212, 0.78)',
+                  drops: ['#24e5ff', '#64f3ff', '#24f7d4', '#e0fbff', '#fde047'],
+                  spark: '#fef08a',
+                  glow: 'rgba(36, 229, 255, 0.45)',
+                }
+              : {
+                  ringMain: 'rgba(0, 174, 239, 0.72)',
+                  ringInner: 'rgba(255, 255, 255, 0.88)',
+                  arcColor: 'rgba(28, 200, 255, 0.76)',
+                  drops: ['#00a8e8', '#22c7ff', '#7ce4ff', '#ffffff', '#ffcf40'],
+                  spark: '#ffcf40',
+                  glow: 'rgba(28, 200, 255, 0.35)',
+                };
+          };
+
+          const spawnWaveSplash = (x, y) => {
+            const pal = getPalette();
+            const now = performance.now();
+
+            // 双层水波涟漪
+            ripples.push(
+              { x, y, start: now, dur: 580, r0: 6, r1: 58, lw: 2.6, color: pal.ringMain, glow: pal.glow },
+              { x, y, start: now + 75, dur: 520, r0: 4, r1: 42, lw: 1.8, color: pal.ringInner, glow: '' }
+            );
+
+            // 3 道飞散的浪峰弧线
+            const baseAngle = Math.random() * Math.PI * 2;
+            for (let i = 0; i < 3; i++) {
+              const ang = baseAngle + (i * Math.PI * 2) / 3 + (Math.random() - 0.5) * 0.45;
+              arcs.push({
+                x,
+                y,
+                start: now,
+                dur: 460 + Math.random() * 140,
+                r0: 10,
+                r1: 44 + Math.random() * 18,
+                ang,
+                span: 0.65 + Math.random() * 0.35,
+                lw: 2.4,
+                color: i === 2 ? pal.ringInner : pal.arcColor,
+              });
+            }
+
+            // 11 颗带抛物线重力的莹润浪花水珠
+            const count = 11;
+            for (let i = 0; i < count; i++) {
+              const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+              const speed = 1.9 + Math.random() * 2.9;
+              droplets.push({
+                x,
+                y,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed - (1.15 + Math.random() * 1.1),
+                gravity: 0.12 + Math.random() * 0.04,
+                drag: 0.968,
+                r: 2.6 + Math.random() * 3.4,
+                alpha: 0.95,
+                decay: 0.02 + Math.random() * 0.012,
+                color: pal.drops[i % pal.drops.length],
+              });
+            }
+
+            // 4 颗海面阳光 4 角微芒
+            for (let i = 0; i < 4; i++) {
+              const ang = Math.random() * Math.PI * 2;
+              const dist = 16 + Math.random() * 30;
+              sparkles.push({
+                x: x + Math.cos(ang) * dist,
+                y: y + Math.sin(ang) * dist,
+                start: now + i * 35,
+                dur: 420 + Math.random() * 160,
+                size: 5 + Math.random() * 4.5,
+                rot: Math.random() * Math.PI,
+                color: i % 2 === 0 ? pal.spark : '#ffffff',
+              });
+            }
+
+            // 防止连点时数组无限增长
+            if (droplets.length > 140) droplets.splice(0, droplets.length - 140);
+            if (ripples.length > 24) ripples.splice(0, ripples.length - 24);
+            if (arcs.length > 36) arcs.splice(0, arcs.length - 36);
+            if (sparkles.length > 36) sparkles.splice(0, sparkles.length - 36);
+
+            if (!rafId) rafId = requestAnimationFrame(tick);
+          };
+
+          const drawSparkle = (x, y, size, rot, alpha, color) => {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(rot);
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            for (let i = 0; i < 4; i++) {
+              const a = (i * Math.PI) / 2;
+              const aMid = a + Math.PI / 4;
+              const ox = Math.cos(a) * size;
+              const oy = Math.sin(a) * size;
+              const ix = Math.cos(aMid) * (size * 0.24);
+              const iy = Math.sin(aMid) * (size * 0.24);
+              if (i === 0) ctx.moveTo(ox, oy);
+              else ctx.lineTo(ox, oy);
+              ctx.lineTo(ix, iy);
+            }
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+          };
+
+          const tick = (now) => {
+            ctx.clearRect(0, 0, width, height);
+
+            // 1. 绘制水波涟漪
+            for (let i = ripples.length - 1; i >= 0; i--) {
+              const rp = ripples[i];
+              const elapsed = now - rp.start;
+              if (elapsed < 0) continue;
+              const t = elapsed / rp.dur;
+              if (t >= 1) {
+                ripples.splice(i, 1);
+                continue;
+              }
+              const ease = 1 - Math.pow(1 - t, 3);
+              const radius = rp.r0 + (rp.r1 - rp.r0) * ease;
+              const alpha = (1 - t) * (1 - t * 0.35);
+
+              ctx.save();
+              ctx.globalAlpha = alpha;
+              ctx.strokeStyle = rp.color;
+              ctx.lineWidth = Math.max(0.6, rp.lw * (1 - t * 0.6));
+              if (rp.glow) {
+                ctx.shadowColor = rp.glow;
+                ctx.shadowBlur = 10;
+              }
+              ctx.beginPath();
+              ctx.arc(rp.x, rp.y, radius, 0, Math.PI * 2);
+              ctx.stroke();
+              ctx.restore();
+            }
+
+            // 2. 绘制浪峰弧线
+            for (let i = arcs.length - 1; i >= 0; i--) {
+              const ar = arcs[i];
+              const t = (now - ar.start) / ar.dur;
+              if (t >= 1) {
+                arcs.splice(i, 1);
+                continue;
+              }
+              const ease = 1 - Math.pow(1 - t, 3);
+              const radius = ar.r0 + (ar.r1 - ar.r0) * ease;
+              ctx.save();
+              ctx.globalAlpha = (1 - t) * 0.9;
+              ctx.strokeStyle = ar.color;
+              ctx.lineWidth = Math.max(0.8, ar.lw * (1 - t * 0.55));
+              ctx.lineCap = 'round';
+              ctx.beginPath();
+              ctx.arc(ar.x, ar.y, radius, ar.ang - ar.span / 2, ar.ang + ar.span / 2);
+              ctx.stroke();
+              ctx.restore();
+            }
+
+            // 3. 绘制带高光点的莹润浪花水滴
+            for (let i = droplets.length - 1; i >= 0; i--) {
+              const d = droplets[i];
+              d.vx *= d.drag;
+              d.vy = d.vy * d.drag + d.gravity;
+              d.x += d.vx;
+              d.y += d.vy;
+              d.alpha -= d.decay;
+              d.r *= 0.986;
+
+              if (d.alpha <= 0.02 || d.r <= 0.4) {
+                droplets.splice(i, 1);
+                continue;
+              }
+
+              ctx.save();
+              ctx.globalAlpha = d.alpha;
+              ctx.fillStyle = d.color;
+              ctx.beginPath();
+              ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+              ctx.fill();
+
+              // 莹润水滴左上高光点
+              if (d.r > 1.6) {
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+                ctx.beginPath();
+                ctx.arc(d.x - d.r * 0.3, d.y - d.r * 0.3, d.r * 0.32, 0, Math.PI * 2);
+                ctx.fill();
+              }
+              ctx.restore();
+            }
+
+            // 4. 绘制海面阳光微芒
+            for (let i = sparkles.length - 1; i >= 0; i--) {
+              const sp = sparkles[i];
+              const elapsed = now - sp.start;
+              if (elapsed < 0) continue;
+              const t = elapsed / sp.dur;
+              if (t >= 1) {
+                sparkles.splice(i, 1);
+                continue;
+              }
+              const scale = Math.sin(t * Math.PI);
+              drawSparkle(sp.x, sp.y, sp.size * (0.45 + 0.65 * scale), sp.rot + t * 0.8, scale, sp.color);
+            }
+
+            if (ripples.length || droplets.length || arcs.length || sparkles.length) {
+              rafId = requestAnimationFrame(tick);
+            } else {
+              rafId = 0;
+              ctx.clearRect(0, 0, width, height);
+            }
+          };
+
+          window.addEventListener(
+            'pointerdown',
+            (e) => {
+              if (e.button !== undefined && e.button !== 0) return;
+              spawnWaveSplash(e.clientX, e.clientY);
+            },
+            { passive: true }
+          );
+        }
+      })();
+    </script>
+  </body>
+</html>

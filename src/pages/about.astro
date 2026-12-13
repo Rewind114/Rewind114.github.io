@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../site.config';
+import { getPublishedMisc, getPublishedPosts, getPublishedProjects } from '../utils/content';
+
+const projects = await getPublishedProjects();
+const miscItems = await getPublishedMisc();
+const posts = await getPublishedPosts();
+
+const techCounter = new Map<string, number>();
+for (const p of projects) {
+  for (const tech of p.data.techStack) {
+    techCounter.set(tech, (techCounter.get(tech) ?? 0) + 1);
+  }
+}
+const sortedTech = Array.from(techCounter.entries()).sort((a, b) => b[1] - a[1]);
+---
+
+<BaseLayout title="关于" description={`关于 ${SITE.author} 与本博客的介绍`}>
+  <div class="article-shell no-toc">
+    <article>
+      <header class="article-header">
+        <span class="badge badge-accent">About</span>
+        <h1>关于我与这个项目博客</h1>
+        <p class="article-lead">{SITE.tagline}</p>
+      </header>
+
+      <div class="prose">
+        <h2>我是谁</h2>
+        <p>
+          你好，我是 <strong>{SITE.author}</strong>（{SITE.role}）。{SITE.bio}
+        </p>
+        <p>
+          你可以直接打开 <code>src/site.config.ts</code> 和 <code>src/pages/about.astro</code>，
+          把这里的昵称、简介、个人经历与联系方式改成你自己的内容。
+        </p>
+
+        <h2>为什么写项目博客</h2>
+        <ul>
+          <li><strong>沉淀经验</strong>：做完一个项目如果不写下来，过三个月就会忘记当初为什么这么设计。</li>
+          <li><strong>形成作品集</strong>：面试、交流或展示成果时，一个链接就能讲清楚项目背景、架构与亮点。</li>
+          <li><strong>倒逼思考</strong>：能用清晰的文字与图示讲明白，才算真正吃透了技术细节。</li>
+        </ul>
+
+        <h2>当前站点统计</h2>
+        <p>
+          目前博客共收录了 <strong>{projects.length}</strong> 个项目展示、<strong>{miscItems.length}</strong> 道 CTF Misc 精炼题解与 <strong>{posts.length}</strong> 篇技术文章。
+        </p>
+
+        {sortedTech.length > 0 && (
+          <>
+            <h2>常用技术栈（自动从项目聚合）</h2>
+            <div class="tag-row" style="margin-bottom: 1.4em;">
+              {sortedTech.map(([tech, count]) => (
+                <span class="tag">{tech} · {count}</span>
+              ))}
+            </div>
+          </>
+        )}
+
+        {(SITE.links.github || SITE.links.email) && (
+          <>
+            <h2>联系与主页</h2>
+            <ul>
+              {SITE.links.github && (
+                <li>
+                  GitHub：<a href={SITE.links.github} target="_blank" rel="noreferrer">{SITE.links.github}</a>
+                </li>
+              )}
+              {SITE.links.email && (
+                <li>
+                  Email：<a href={`mailto:${SITE.links.email}`}>{SITE.links.email}</a>
+                </li>
+              )}
+            </ul>
+          </>
+        )}
+      </div>
+    </article>
+  </div>
+</BaseLayout>

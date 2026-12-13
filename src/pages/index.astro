@@ -1,0 +1,231 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import MiscCard from '../components/MiscCard.astro';
+import { SITE } from '../site.config';
+import {
+  formatDate,
+  getPublishedMisc,
+  getPublishedPosts,
+  getPublishedProjects,
+} from '../utils/content';
+
+const projects = await getPublishedProjects();
+const miscItems = await getPublishedMisc();
+const posts = await getPublishedPosts();
+
+const featuredProjects = projects.slice(0, 4);
+const featuredMisc = miscItems.slice(0, 4);
+const recentPosts = posts.slice(0, 5);
+const pad2 = (n: number) => String(n).padStart(2, '0');
+---
+
+<BaseLayout>
+  <section class="hero-banner">
+    <div class="hero-bg-art" aria-hidden="true">
+      <svg viewBox="0 0 1120 380" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="heroSunGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="var(--sun-bright)" stop-opacity="0.34" />
+            <stop offset="65%" stop-color="var(--coral)" stop-opacity="0.1" />
+            <stop offset="100%" stop-color="var(--sun-bright)" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <circle cx="948" cy="72" r="165" fill="url(#heroSunGlow)" />
+        <circle class="sun-ring-spin" cx="948" cy="72" r="126" fill="none" stroke="var(--sun-bright)" stroke-opacity="0.42" stroke-width="1.6" stroke-dasharray="10 8" />
+        <circle class="sun-ring-spin-rev" cx="948" cy="72" r="92" fill="none" stroke="var(--accent-bright)" stroke-opacity="0.45" stroke-width="1.3" stroke-dasharray="4 10" />
+        <circle cx="948" cy="72" r="56" fill="var(--sun-bright)" fill-opacity="0.16" />
+
+        <g class="wave-anim-1">
+          <path d="M-60 302 C140 250 320 340 540 292 C760 244 940 318 1180 268 L1180 390 L-60 390 Z" fill="var(--accent-bright)" fill-opacity="0.11" />
+          <path d="M-60 302 C140 250 320 340 540 292 C760 244 940 318 1180 268" fill="none" stroke="var(--accent-bright)" stroke-opacity="0.46" stroke-width="1.8" />
+        </g>
+        <g class="wave-anim-2">
+          <path d="M-60 328 C180 288 380 356 620 312 C840 272 990 338 1180 300 L1180 390 L-60 390 Z" fill="var(--accent)" fill-opacity="0.09" />
+          <path d="M-60 328 C180 288 380 356 620 312 C840 272 990 338 1180 300" fill="none" stroke="var(--sun-bright)" stroke-opacity="0.62" stroke-width="1.5" stroke-dasharray="12 7" />
+        </g>
+
+        <g fill="var(--sun-bright)" fill-opacity="0.6">
+          <circle cx="468" cy="284" r="2.6" />
+          <circle cx="642" cy="272" r="2.2" />
+          <circle cx="776" cy="296" r="3" />
+          <circle cx="290" cy="316" r="2" />
+        </g>
+      </svg>
+    </div>
+
+    <div class="hero-watermark" aria-hidden="true">DOSSOLES // 2026</div>
+
+    <div class="hero-telemetry">
+      <div class="telemetry-left">
+        <span class="telemetry-beacon" aria-hidden="true"></span>
+        <span>ONLINE // PROJECT TERMINAL</span>
+        <span>·</span>
+        <span class="telemetry-sun">CLEAR SKY 29°C · SUMMER CARNIVAL</span>
+        <span class="telemetry-coral">WAVE 0.6M</span>
+      </div>
+      <div class="telemetry-right">
+        <span>SECTOR 01</span>
+        <span class="hazard-bar" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div>
+        <div class="hero-kicker">
+          <span>{SITE.author}</span>
+          <span>//</span>
+          <span>{SITE.role}</span>
+        </div>
+        <h1>{SITE.tagline}</h1>
+        <p class="hero-bio">{SITE.bio}</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/projects">进入项目档案库 ↗</a>
+          <a class="btn btn-secondary" href="/misc">CTF Misc 专栏</a>
+          <a class="btn btn-secondary" href="/blog">技术日志</a>
+        </div>
+      </div>
+
+      <div class="hud-panel">
+        <div class="hud-strip">
+          <span>HUD // TIDE RISING</span>
+          <strong>SYNC 100%</strong>
+        </div>
+        <div class="hero-stats cols-3" aria-label="内容统计">
+          <div class="stat-box">
+            <div class="stat-code">PRJ</div>
+            <div class="stat-num">{pad2(projects.length)}</div>
+            <div class="stat-label">项目</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-code">MISC</div>
+            <div class="stat-num">{pad2(miscItems.length)}</div>
+            <div class="stat-label">题解</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-code">LOG</div>
+            <div class="stat-num">{pad2(posts.length)}</div>
+            <div class="stat-label">文章</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Arknights Summer Event Infinite Marquee Ribbon -->
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <span class="mq-chip">SUMMER ARCHIVE</span>
+        <span>{SITE.author} · {SITE.shortTitle}</span>
+        <span class="mq-sep">///</span>
+        <span>DOSSOLES COASTAL TERMINAL</span>
+        <span class="mq-sep">///</span>
+        <span class="mq-coral">CTF MISC {pad2(miscItems.length)} WRITEUPS</span>
+        <span class="mq-sep">///</span>
+        <span>PROJECTS {pad2(projects.length)} · LOGS {pad2(posts.length)}</span>
+        <span class="mq-sep">///</span>
+        <span>BUILD · MEASURE · SHIP · REPEAT</span>
+        <span class="mq-sep">///</span>
+      </div>
+      <div class="marquee-group">
+        <span class="mq-chip">SUMMER ARCHIVE</span>
+        <span>{SITE.author} · {SITE.shortTitle}</span>
+        <span class="mq-sep">///</span>
+        <span>DOSSOLES COASTAL TERMINAL</span>
+        <span class="mq-sep">///</span>
+        <span class="mq-coral">CTF MISC {pad2(miscItems.length)} WRITEUPS</span>
+        <span class="mq-sep">///</span>
+        <span>PROJECTS {pad2(projects.length)} · LOGS {pad2(posts.length)}</span>
+        <span class="mq-sep">///</span>
+        <span>BUILD · MEASURE · SHIP · REPEAT</span>
+        <span class="mq-sep">///</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="section-head">
+      <div class="section-head-left">
+        <span class="section-num" aria-hidden="true">01</span>
+        <div>
+          <span class="section-kicker">SECTOR 01 // FEATURED PROJECTS</span>
+          <h2 class="section-title">精选项目 <span class="title-slashes" aria-hidden="true">///</span></h2>
+        </div>
+      </div>
+      <a class="section-more" href="/projects">ALL {pad2(projects.length)} PROJECTS →</a>
+    </div>
+
+    {featuredProjects.length > 0 ? (
+      <div class="project-grid">
+        {featuredProjects.map((project, idx) => (
+          <ProjectCard project={project} index={idx + 1} />
+        ))}
+      </div>
+    ) : (
+      <div class="empty-state">
+        还没有发布项目，在 <code>src/content/projects/</code> 新建 Markdown 文件即可自动展示。
+      </div>
+    )}
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div class="section-head-left">
+        <span class="section-num" aria-hidden="true">02</span>
+        <div>
+          <span class="section-kicker">SECTOR 02 // CTF MISC ARCHIVE</span>
+          <h2 class="section-title">CTF Misc 专栏精选 <span class="title-slashes" aria-hidden="true">///</span></h2>
+        </div>
+      </div>
+      <a class="section-more" href="/misc">ALL {pad2(miscItems.length)} MISC →</a>
+    </div>
+
+    {featuredMisc.length > 0 ? (
+      <div class="project-grid">
+        {featuredMisc.map((item, idx) => (
+          <MiscCard item={item} index={idx + 1} />
+        ))}
+      </div>
+    ) : (
+      <div class="empty-state">
+        还没有 CTF Misc 题解，在 <code>src/content/misc/</code> 新建 Markdown 文件即可自动展示。
+      </div>
+    )}
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div class="section-head-left">
+        <span class="section-num" aria-hidden="true">03</span>
+        <div>
+          <span class="section-kicker">SECTOR 03 // FIELD NOTES &amp; POSTS</span>
+          <h2 class="section-title">最新文章与复盘 <span class="title-slashes" aria-hidden="true">///</span></h2>
+        </div>
+      </div>
+      <a class="section-more" href="/blog">ALL LOGS →</a>
+    </div>
+
+    {recentPosts.length > 0 ? (
+      <div class="post-list">
+        {recentPosts.map((post) => (
+          <a class="post-row" href={`/blog/${post.id}`}>
+            <time class="post-date" datetime={post.data.date.toISOString()}>
+              {formatDate(post.data.date)}
+            </time>
+            <div>
+              <h3 class="post-title">{post.data.title}</h3>
+              <p class="post-summary">{post.data.summary}</p>
+            </div>
+            <span class="post-go" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    ) : (
+      <div class="empty-state">
+        还没有技术文章，在 <code>src/content/posts/</code> 新建 Markdown 文件即可自动展示。
+      </div>
+    )}
+  </section>
+</BaseLayout>

@@ -1,0 +1,127 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TableOfContents from '../../components/TableOfContents.astro';
+import {
+  estimateReadingMinutes,
+  formatDate,
+  getPublishedProjects,
+  type ProjectEntry,
+} from '../../utils/content';
+
+export async function getStaticPaths() {
+  const projects = await getPublishedProjects();
+  return projects.map((project, index) => ({
+    params: { id: project.id },
+    props: {
+      project,
+      prevProject: index > 0 ? projects[index - 1] : null,
+      nextProject: index < projects.length - 1 ? projects[index + 1] : null,
+    },
+  }));
+}
+
+interface Props {
+  project: ProjectEntry;
+  prevProject: ProjectEntry | null;
+  nextProject: ProjectEntry | null;
+}
+
+const { project, prevProject, nextProject } = Astro.props;
+const { data } = project;
+const { Content, headings } = await render(project);
+const hasToc = headings.some((h) => h.depth >= 2 && h.depth <= 3);
+const readMinutes = estimateReadingMinutes(project.body);
+---
+
+<BaseLayout title={data.title} description={data.summary}>
+  <a class="back-link" href="/projects">← 返回项目库</a>
+
+  <div class:list={['article-shell', { 'no-toc': !hasToc }]}>
+    <article>
+      <header class="article-header">
+        <div class="meta-left">
+          <span class="badge badge-accent">{data.category}</span>
+          <span class="badge">{data.status}</span>
+          <span class="badge">{formatDate(data.date)}</span>
+          <span class="badge">约 {readMinutes} 分钟阅读</span>
+        </div>
+
+        <h1>{data.title}</h1>
+        <p class="article-lead">{data.summary}</p>
+
+        {data.techStack.length > 0 && (
+          <div class="tag-row" style="margin-top: 0; padding-top: 0;">
+            {data.techStack.map((tech) => (
+              <span class="tag">{tech}</span>
+            ))}
+          </div>
+        )}
+
+        {(data.repoUrl || data.demoUrl) && (
+          <div class="article-links">
+            {data.demoUrl && (
+              <a class="btn btn-primary" href={data.demoUrl} target="_blank" rel="noreferrer">
+                在线演示 ↗
+              </a>
+            )}
+            {data.repoUrl && (
+              <a class="btn btn-secondary" href={data.repoUrl} target="_blank" rel="noreferrer">
+                项目源码 ↗
+              </a>
+            )}
+          </div>
+        )}
+
+        {data.highlights.length > 0 && (
+          <div class="highlights-box">
+            <h2>核心亮点</h2>
+            <ul>
+              {data.highlights.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </header>
+
+      {data.cover && (
+        <div style="margin-bottom: 28px;">
+          <img
+            src={data.cover}
+            alt={`${data.title} 展示图`}
+            style="width: 100%; border-radius: var(--radius-md); border: 1px solid var(--border);"
+          />
+        </div>
+      )}
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      {(prevProject || nextProject) && (
+        <nav class="pager" aria-label="上下项目导航">
+          {prevProject ? (
+            <a class="pager-link" href={`/projects/${prevProject.id}`}>
+              <span class="pager-dir">← 上一个项目</span>
+              <span class="pager-title">{prevProject.data.title}</span>
+            </a>
+          ) : (
+            <div />
+          )}
+
+          {nextProject ? (
+            <a class="pager-link next" href={`/projects/${nextProject.id}`}>
+              <span class="pager-dir">下一个项目 →</span>
+              <span class="pager-title">{nextProject.data.title}</span>
+            </a>
+          ) : (
+            <div />
+          )}
+        </nav>
+      )}
+    </article>
+
+    {hasToc && <TableOfContents headings={headings} />}
+  </div>
+</BaseLayout>

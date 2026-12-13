@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="summerSkyB" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#09233D"/>
+      <stop offset="55%" stop-color="#0D436B"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <pattern id="gridB" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#E0F7FF" fill-opacity="0.16"/>
+    </pattern>
+    <pattern id="hazardB" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect width="6" height="12" fill="#FBBF24"/>
+    </pattern>
+  </defs>
+
+  <rect width="960" height="540" fill="url(#summerSkyB)"/>
+  <rect width="960" height="540" fill="url(#gridB)"/>
+
+  <!-- Top Arknights Summer Stripe -->
+  <rect x="0" y="0" width="640" height="6" fill="#22D3EE"/>
+  <rect x="640" y="0" width="200" height="6" fill="#FBBF24"/>
+  <rect x="840" y="0" width="120" height="6" fill="#FF6B57"/>
+
+  <!-- Sunburst rings & Coastal Wave Contours -->
+  <circle cx="875" cy="84" r="120" fill="#FBBF24" fill-opacity="0.12"/>
+  <circle cx="875" cy="84" r="158" fill="none" stroke="#FDE047" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="8 8"/>
+  <path d="M0 472 C220 428 410 506 640 460 C790 428 885 476 960 448 L960 540 L0 540 Z" fill="#FFFFFF" fill-opacity="0.07"/>
+  <path d="M0 496 C250 458 430 522 670 482 C815 456 905 496 960 472" fill="none" stroke="#67E8F9" stroke-opacity="0.48" stroke-width="1.5"/>
+
+  <!-- Italic Magazine Watermark -->
+  <text x="515" y="136" fill="#FFFFFF" fill-opacity="0.07" font-family="Consolas, sans-serif" font-size="68" font-weight="900" font-style="italic">SECTOR 36</text>
+
+  <!-- Soft Rounded Header Badge -->
+  <rect x="52" y="42" width="306" height="34" rx="17" fill="#071B2E" fill-opacity="0.68" stroke="#7DD3FC" stroke-opacity="0.7"/>
+  <circle cx="69" cy="59" r="4.5" fill="#FFCF40"/>
+  <text x="84" y="64" fill="#E0F7FF" font-family="Consolas, monospace" font-size="13" font-weight="700">ANDROID 16 (API 36) · CWE-926</text>
+  <rect x="372" y="54" width="66" height="9" rx="4.5" fill="#FFCF40" fill-opacity="0.88"/>
+
+  <!-- Main Title -->
+  <text x="52" y="132" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="35" font-weight="800">Activity 组件导出配置安全研究</text>
+  <text x="52" y="168" fill="#BAE6FD" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16.5">双应用受控单变量实验 · V1 越权闭环 vs V2 系统边界阻断（ATMS -92）</text>
+
+  <!-- Left Card: V1 Vulnerable (Sunset Coral) -->
+  <rect x="52" y="210" width="404" height="272" rx="18" fill="#081C30" fill-opacity="0.82" stroke="#FF7A70" stroke-opacity="0.7" stroke-width="1.5"/>
+  <rect x="74" y="232" width="150" height="28" rx="14" fill="#991B1B" fill-opacity="0.78"/>
+  <text x="88" y="251" fill="#FECACA" font-family="Consolas, monospace" font-size="13" font-weight="700">V1 · exported="true"</text>
+
+  <rect x="74" y="278" width="158" height="54" rx="12" fill="#0D2742" stroke="#7DD3FC" stroke-opacity="0.45"/>
+  <text x="90" y="301" fill="#F0F9FF" font-family="Consolas, monospace" font-size="13" font-weight="700">CallerApp</text>
+  <text x="90" y="320" fill="#93C5FD" font-family="Consolas, monospace" font-size="12">UID 10218 · 零权限</text>
+
+  <path d="M 232 305 L 266 305" stroke="#FF7A70" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="266,299 276,305 266,311" fill="#FF7A70"/>
+
+  <rect x="278" y="278" width="156" height="54" rx="12" fill="#0D2742" stroke="#FF7A70" stroke-opacity="0.68"/>
+  <text x="292" y="301" fill="#FECACA" font-family="Consolas, monospace" font-size="13" font-weight="700">SensitiveActivity</text>
+  <text x="292" y="320" fill="#93C5FD" font-family="Consolas, monospace" font-size="12">UID 10217 · 拉起</text>
+
+  <rect x="74" y="354" width="360" height="104" rx="14" fill="#3B151D" fill-opacity="0.72" stroke="#FF7A70" stroke-opacity="0.48"/>
+  <text x="92" y="382" fill="#FDA4AF" font-family="Consolas, monospace" font-size="13" font-weight="700">RESULT_OK · 越权回传成功</text>
+  <text x="92" y="408" fill="#FEF08A" font-family="Consolas, monospace" font-size="13">extra_secret_data = "TEST_SECRET_2026"</text>
+  <text x="92" y="438" fill="#E2E8F0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12.5">回调到达早于 onDestroy() 1.016 秒（控制流与数据流解耦）</text>
+
+  <!-- Center Arrow -->
+  <path d="M 468 346 L 494 346" stroke="#FFCF40" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <polygon points="494,340 504,346 494,352" fill="#FFCF40"/>
+
+  <!-- Right Card: V2 Fixed (Coastal Cyan + Sunburst) -->
+  <rect x="506" y="210" width="402" height="272" rx="18" fill="#081C30" fill-opacity="0.82" stroke="#67E8F9" stroke-opacity="0.72" stroke-width="1.5"/>
+  <rect x="528" y="232" width="156" height="28" rx="14" fill="#0369A1" fill-opacity="0.8"/>
+  <text x="542" y="251" fill="#CFFAFE" font-family="Consolas, monospace" font-size="13" font-weight="700">V2 · exported="false"</text>
+
+  <rect x="528" y="278" width="152" height="54" rx="12" fill="#0D2742" stroke="#7DD3FC" stroke-opacity="0.45"/>
+  <text x="544" y="301" fill="#F0F9FF" font-family="Consolas, monospace" font-size="13" font-weight="700">CallerApp</text>
+  <text x="544" y="320" fill="#93C5FD" font-family="Consolas, monospace" font-size="12">UID 10218 · 相同APK</text>
+
+  <path d="M 680 305 L 708 305" stroke="#67E8F9" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="718" cy="305" r="11" fill="#0096C7" stroke="#FEF08A" stroke-width="1.8"/>
+  <path d="M 713 300 L 723 310 M 723 300 L 713 310" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+
+  <rect x="738" y="278" width="148" height="54" rx="12" fill="#0D2742" stroke="#67E8F9" stroke-opacity="0.68"/>
+  <text x="752" y="301" fill="#67E8F9" font-family="Consolas, monospace" font-size="13" font-weight="700">ATMS (PID 703)</text>
+  <text x="752" y="320" fill="#FDE047" font-family="Consolas, monospace" font-size="12">result code = -92</text>
+
+  <rect x="528" y="354" width="358" height="104" rx="14" fill="#0B324C" fill-opacity="0.78" stroke="#67E8F9" stroke-opacity="0.45"/>
+  <text x="546" y="382" fill="#67E8F9" font-family="Consolas, monospace" font-size="13" font-weight="700">BLOCKED · ActivityNotFoundException</text>
+  <text x="546" y="408" fill="#FDE047" font-family="Consolas, monospace" font-size="13">START_CLASS_NOT_FOUND (-92)</text>
+  <text x="546" y="438" fill="#E0F2FE" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12.5">159s 未见目标进程唤醒 · 端内业务回归 100% 正常</text>
+</svg>

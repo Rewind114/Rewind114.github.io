@@ -1,0 +1,56 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+
+const { headings } = Astro.props;
+const tocItems = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+---
+
+{tocItems.length > 0 && (
+  <aside class="toc" aria-label="文章目录">
+    <p class="toc-title">目录导航</p>
+    <ul class="toc-list">
+      {tocItems.map((h) => (
+        <li>
+          <a
+            class:list={['toc-link', { 'toc-depth-3': h.depth === 3 }]}
+            href={`#${h.slug}`}
+            data-toc-slug={h.slug}
+          >
+            {h.text}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </aside>
+)}
+
+<script is:inline>
+  (() => {
+    const links = Array.from(document.querySelectorAll('[data-toc-slug]'));
+    if (links.length === 0) return;
+
+    const headingEls = links
+      .map((link) => document.getElementById(link.getAttribute('data-toc-slug') || ''))
+      .filter(Boolean);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            links.forEach((link) => {
+              link.classList.toggle('active', link.getAttribute('data-toc-slug') === id);
+            });
+          }
+        }
+      },
+      { rootMargin: '-84px 0px -70% 0px', threshold: 0.1 }
+    );
+
+    headingEls.forEach((el) => observer.observe(el));
+  })();
+</script>

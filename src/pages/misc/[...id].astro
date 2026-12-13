@@ -1,0 +1,149 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TableOfContents from '../../components/TableOfContents.astro';
+import {
+  estimateReadingMinutes,
+  formatDate,
+  getPublishedMisc,
+  type MiscEntry,
+} from '../../utils/content';
+
+export async function getStaticPaths() {
+  const items = await getPublishedMisc();
+  return items.map((item, index) => ({
+    params: { id: item.id },
+    props: {
+      item,
+      prevItem: index > 0 ? items[index - 1] : null,
+      nextItem: index < items.length - 1 ? items[index + 1] : null,
+    },
+  }));
+}
+
+interface Props {
+  item: MiscEntry;
+  prevItem: MiscEntry | null;
+  nextItem: MiscEntry | null;
+}
+
+const { item, prevItem, nextItem } = Astro.props;
+const { data } = item;
+const { Content, headings } = await render(item);
+const hasToc = headings.some((h) => h.depth >= 2 && h.depth <= 3);
+const readMinutes = estimateReadingMinutes(item.body);
+const diffClass =
+  data.difficulty === '高难'
+    ? 'badge-coral'
+    : data.difficulty === '进阶'
+      ? 'badge-sun'
+      : 'badge';
+---
+
+<BaseLayout title={`${data.title} · Misc`} description={data.summary}>
+  <a class="back-link" href="/misc">← 返回 CTF Misc 专栏</a>
+
+  <div class:list={['article-shell', { 'no-toc': !hasToc }]}>
+    <article>
+      <header class="article-header">
+        <div class="meta-left">
+          <span class="badge badge-sun">{data.event}</span>
+          <span class="badge badge-accent">{data.category}</span>
+          <span class:list={['badge', diffClass]}>{data.difficulty}</span>
+          <span class="badge">{formatDate(data.date)}</span>
+          <span class="badge">约 {readMinutes} 分钟阅读</span>
+        </div>
+
+        <h1>{data.title}</h1>
+        <p class="article-lead">{data.summary}</p>
+
+        {data.tools.length > 0 && (
+          <div class="tag-row" style="margin-top: 0; padding-top: 0;">
+            {data.tools.map((tool) => (
+              <span class="tag">{tool}</span>
+            ))}
+          </div>
+        )}
+
+        <div class="highlights-box">
+          <h2>核心解题链路 // PIPELINE</h2>
+          <p style="margin: 0; font-family: var(--font-mono); font-size: 0.88rem; color: var(--text);">
+            {data.keyChain}
+          </p>
+        </div>
+
+        {data.flag && (
+          <div class="flag-box">
+            <span class="flag-label">FLAG</span>
+            <code id="flag-secret" class="flag-value masked" data-flag={data.flag}>
+              ••••••••••••••••••••••••••••••••
+            </code>
+            <div class="flag-actions">
+              <button id="toggle-flag-btn" class="flag-btn" type="button">显示 Flag</button>
+              <button id="copy-flag-btn" class="flag-btn" type="button">复制</button>
+            </div>
+          </div>
+        )}
+      </header>
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      {(prevItem || nextItem) && (
+        <nav class="pager" aria-label="上下题解导航">
+          {prevItem ? (
+            <a class="pager-link" href={`/misc/${prevItem.id}`}>
+              <span class="pager-dir">← 上一道题</span>
+              <span class="pager-title">{prevItem.data.event} · {prevItem.data.title}</span>
+            </a>
+          ) : (
+            <div />
+          )}
+
+          {nextItem ? (
+            <a class="pager-link next" href={`/misc/${nextItem.id}`}>
+              <span class="pager-dir">下一道题 →</span>
+              <span class="pager-title">{nextItem.data.event} · {nextItem.data.title}</span>
+            </a>
+          ) : (
+            <div />
+          )}
+        </nav>
+      )}
+    </article>
+
+    {hasToc && <TableOfContents headings={headings} />}
+  </div>
+
+  <script is:inline>
+    (() => {
+      const secretEl = document.getElementById('flag-secret');
+      const toggleBtn = document.getElementById('toggle-flag-btn');
+      const copyBtn = document.getElementById('copy-flag-btn');
+      if (!secretEl) return;
+
+      const realFlag = secretEl.getAttribute('data-flag') || '';
+      let revealed = false;
+
+      toggleBtn?.addEventListener('click', () => {
+        revealed = !revealed;
+        secretEl.textContent = revealed ? realFlag : '••••••••••••••••••••••••••••••••';
+        secretEl.classList.toggle('masked', !revealed);
+        toggleBtn.textContent = revealed ? '隐藏' : '显示 Flag';
+      });
+
+      copyBtn?.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(realFlag);
+          copyBtn.textContent = '已复制';
+          setTimeout(() => {
+            copyBtn.textContent = '复制';
+          }, 1500);
+        } catch {
+          copyBtn.textContent = '失败';
+        }
+      });
+    })();
+  </script>
+</BaseLayout>
