@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="agentSky" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#08203E"/>
+      <stop offset="52%" stop-color="#0C4A6E"/>
+      <stop offset="100%" stop-color="#0E7490"/>
+    </linearGradient>
+    <pattern id="agentDots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#E0F7FF" fill-opacity="0.16"/>
+    </pattern>
+  </defs>
+
+  <rect width="960" height="540" fill="url(#agentSky)"/>
+  <rect width="960" height="540" fill="url(#agentDots)"/>
+
+  <!-- Top Arknights Summer Coastal Stripe -->
+  <rect x="0" y="0" width="640" height="6" fill="#22D3EE"/>
+  <rect x="640" y="0" width="200" height="6" fill="#FBBF24"/>
+  <rect x="840" y="0" width="120" height="6" fill="#FF6B57"/>
+
+  <!-- Sunburst Rings & Wave Contours -->
+  <circle cx="870" cy="92" r="118" fill="#FBBF24" fill-opacity="0.13"/>
+  <circle cx="870" cy="92" r="154" fill="none" stroke="#FDE047" stroke-opacity="0.30" stroke-width="1.5" stroke-dasharray="8 8"/>
+  <path d="M0 468 C210 422 400 502 620 456 C780 422 880 472 960 442 L960 540 L0 540 Z" fill="#FFFFFF" fill-opacity="0.07"/>
+  <path d="M0 492 C240 454 420 518 660 478 C810 452 900 492 960 468" fill="none" stroke="#67E8F9" stroke-opacity="0.48" stroke-width="1.5"/>
+
+  <!-- Italic Magazine Watermark -->
+  <text x="458" y="136" fill="#FFFFFF" fill-opacity="0.07" font-family="Consolas, sans-serif" font-size="64" font-weight="900" font-style="italic">AGENT LAB v4</text>
+
+  <!-- Soft Rounded Header Pill -->
+  <rect x="52" y="42" width="446" height="34" rx="17" fill="#071B2E" fill-opacity="0.72" stroke="#FDE047" stroke-opacity="0.72"/>
+  <circle cx="69" cy="59" r="4.5" fill="#FFCF40"/>
+  <text x="84" y="64" fill="#FEF08A" font-family="Consolas, monospace" font-size="13" font-weight="700">IN PROGRESS · FASTAPI · MCP 2.x · LANGGRAPH · RAG</text>
+  <rect x="512" y="54" width="66" height="9" rx="4.5" fill="#22D3EE" fill-opacity="0.88"/>
+
+  <!-- Title -->
+  <text x="52" y="132" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="34" font-weight="800">AI Agent 工程化学习体系与工作台 v4.0</text>
+  <text x="52" y="168" fill="#BAE6FD" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16.5">手写原生 Loop → MCP / LangGraph / RAG → 网安沙箱防护（持续更新）</text>
+
+  <!-- Three Pillar Cards -->
+  <rect x="52" y="204" width="272" height="158" rx="16" fill="#081E33" fill-opacity="0.80" stroke="#7DD3FC" stroke-opacity="0.60" stroke-width="1.5"/>
+  <rect x="72" y="224" width="144" height="26" rx="13" fill="#0369A1" fill-opacity="0.78"/>
+  <text x="86" y="242" fill="#E0F2FE" font-family="Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700">① 六阶段双轨路线</text>
+  <text x="72" y="280" fill="#F0F9FF" font-family="Microsoft YaHei, sans-serif" font-size="13">30 天实战 / 45 天全栈进阶</text>
+  <text x="72" y="305" fill="#67E8F9" font-family="Consolas, monospace" font-size="13" font-weight="700">P1-P2 &amp; Lab 1-6 Ready</text>
+  <text x="72" y="340" fill="#BAE6FD" font-family="Microsoft YaHei, sans-serif" font-size="12">P3-P5 随每日进度逐步亲手实现</text>
+
+  <rect x="344" y="204" width="272" height="158" rx="16" fill="#081E33" fill-opacity="0.80" stroke="#FDE047" stroke-opacity="0.65" stroke-width="1.5"/>
+  <rect x="364" y="224" width="148" height="26" rx="13" fill="#B45309" fill-opacity="0.78"/>
+  <text x="378" y="242" fill="#FEF08A" font-family="Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700">② v4.0 本地工作台</text>
+  <text x="364" y="280" fill="#F0F9FF" font-family="Microsoft YaHei, sans-serif" font-size="13">FastAPI + SQLite + SSE 助教</text>
+  <text x="364" y="305" fill="#FDE047" font-family="Consolas, monospace" font-size="13" font-weight="700">10 Tools · HITL · BM25</text>
+  <text x="364" y="340" fill="#FEF08A" font-family="Microsoft YaHei, sans-serif" font-size="12">成对裁剪 · 双重熔断 · 沙箱 403</text>
+
+  <rect x="636" y="204" width="272" height="158" rx="16" fill="#081E33" fill-opacity="0.80" stroke="#67E8F9" stroke-opacity="0.65" stroke-width="1.5"/>
+  <rect x="656" y="224" width="144" height="26" rx="13" fill="#0E7490" fill-opacity="0.82"/>
+  <text x="670" y="242" fill="#CFFAFE" font-family="Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700">③ 实跑测试基线</text>
+  <text x="656" y="280" fill="#86EFAC" font-family="Consolas, monospace" font-size="13.5" font-weight="700">8/8 单测 · 20/20 集成</text>
+  <text x="656" y="305" fill="#67E8F9" font-family="Consolas, monospace" font-size="13.5" font-weight="700">6/6 真脚本 · 双端 E2E</text>
+  <text x="656" y="340" fill="#CFFAFE" font-family="Microsoft YaHei, sans-serif" font-size="12">四层证据分离 · 零伪造验证分</text>
+
+  <!-- Bottom Telemetry KPI Strip -->
+  <rect x="52" y="388" width="856" height="98" rx="18" fill="#071829" fill-opacity="0.84" stroke="#7DD3FC" stroke-opacity="0.42"/>
+  <text x="90" y="432" fill="#FDE047" font-family="Consolas, monospace" font-size="27" font-weight="800">v4.0</text>
+  <text x="90" y="460" fill="#BAE6FD" font-family="Microsoft YaHei, sans-serif" font-size="13">全栈本地学习工作台</text>
+
+  <line x1="258" y1="408" x2="258" y2="466" stroke="#38BDF8" stroke-opacity="0.3"/>
+  <text x="294" y="432" fill="#22D3EE" font-family="Consolas, monospace" font-size="27" font-weight="800">6 Stages</text>
+  <text x="294" y="460" fill="#BAE6FD" font-family="Microsoft YaHei, sans-serif" font-size="13">P1-P5 渐进实战路线</text>
+
+  <line x1="490" y1="408" x2="490" y2="466" stroke="#38BDF8" stroke-opacity="0.3"/>
+  <text x="526" y="432" fill="#67E8F9" font-family="Consolas, monospace" font-size="27" font-weight="800">34 PASS</text>
+  <text x="526" y="460" fill="#BAE6FD" font-family="Microsoft YaHei, sans-serif" font-size="13">单测 / 脚本 / 集成基线</text>
+
+  <line x1="712" y1="408" x2="712" y2="466" stroke="#38BDF8" stroke-opacity="0.3"/>
+  <text x="746" y="432" fill="#FF8A7A" font-family="Consolas, monospace" font-size="27" font-weight="800">Day 1</text>
+  <text x="746" y="460" fill="#BAE6FD" font-family="Microsoft YaHei, sans-serif" font-size="13">持续迭代记录中</text>
+</svg>
