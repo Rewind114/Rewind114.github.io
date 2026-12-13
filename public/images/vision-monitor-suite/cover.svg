@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="vmsSky" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0A1F38"/>
+      <stop offset="52%" stop-color="#0D4265"/>
+      <stop offset="100%" stop-color="#0891B2"/>
+    </linearGradient>
+    <pattern id="vmsDots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#E0F7FF" fill-opacity="0.16"/>
+    </pattern>
+  </defs>
+
+  <rect width="960" height="540" fill="url(#vmsSky)"/>
+  <rect width="960" height="540" fill="url(#vmsDots)"/>
+
+  <!-- Top Arknights Summer Coastal Stripe -->
+  <rect x="0" y="0" width="640" height="6" fill="#22D3EE"/>
+  <rect x="640" y="0" width="200" height="6" fill="#FBBF24"/>
+  <rect x="840" y="0" width="120" height="6" fill="#FF6B57"/>
+
+  <!-- Telemetry Sunburst & Coastal Wave Contours -->
+  <circle cx="872" cy="92" r="116" fill="#38BDF8" fill-opacity="0.12"/>
+  <circle cx="872" cy="92" r="154" fill="none" stroke="#FDE047" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="8 8"/>
+  <path d="M0 468 C210 422 400 502 620 456 C780 422 880 472 960 442 L960 540 L0 540 Z" fill="#FFFFFF" fill-opacity="0.07"/>
+  <path d="M0 492 C240 454 420 518 660 478 C810 452 900 492 960 468" fill="none" stroke="#67E8F9" stroke-opacity="0.48" stroke-width="1.5"/>
+
+  <!-- Italic Magazine Watermark -->
+  <text x="454" y="136" fill="#FFFFFF" fill-opacity="0.07" font-family="Consolas, sans-serif" font-size="64" font-weight="900" font-style="italic">READ-ONLY VMS</text>
+
+  <!-- Soft Rounded Header Pill -->
+  <rect x="52" y="42" width="424" height="34" rx="17" fill="#071B2E" fill-opacity="0.72" stroke="#7DD3FC" stroke-opacity="0.7"/>
+  <circle cx="69" cy="59" r="4.5" fill="#FFCF40"/>
+  <text x="84" y="64" fill="#E0F7FF" font-family="Consolas, monospace" font-size="13" font-weight="700">PYTHON · PYSIDE6 · BOUNDED RAPIDOCR · 6-LAYER DAG</text>
+  <rect x="490" y="54" width="66" height="9" rx="4.5" fill="#FF6B57" fill-opacity="0.88"/>
+
+  <!-- Title -->
+  <text x="52" y="132" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="34" font-weight="800">Vision Monitor Suite 通用视觉监控底座</text>
+  <text x="52" y="168" fill="#BAE6FD" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16.5">触发 ACE 安全警告后主动止损 · 剥离游戏操控 · 抽离只读 OCR 遥测与 8 类诊断引擎</text>
+
+  <!-- Three Pillar Cards -->
+  <rect x="52" y="204" width="272" height="158" rx="16" fill="#081E33" fill-opacity="0.80" stroke="#FF8A7A" stroke-opacity="0.65" stroke-width="1.5"/>
+  <rect x="72" y="224" width="136" height="26" rx="13" fill="#9A3412" fill-opacity="0.78"/>
+  <text x="86" y="242" fill="#FFEDD5" font-family="Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700">① 安全红线止损</text>
+  <text x="72" y="280" fill="#F0F9FF" font-family="Microsoft YaHei, sans-serif" font-size="13">实机触发 ACE 检测警告</text>
+  <text x="72" y="304" fill="#FECDD3" font-family="Microsoft YaHei, sans-serif" font-size="12.5">不绕过 · 不篡改 · 零操控链路</text>
+  <text x="72" y="340" fill="#BAE6FD" font-family="Microsoft YaHei, sans-serif" font-size="12">资产保全重构，原工程哈希零改动</text>
+
+  <rect x="344" y="204" width="272" height="158" rx="16" fill="#081E33" fill-opacity="0.80" stroke="#7DD3FC" stroke-opacity="0.62" stroke-width="1.5"/>
+  <rect x="364" y="224" width="150" height="26" rx="13" fill="#0369A1" fill-opacity="0.78"/>
+  <text x="378" y="242" fill="#E0F2FE" font-family="Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700">② 有界 OCR + 防泄漏</text>
+  <text x="364" y="280" fill="#67E8F9" font-family="Consolas, monospace" font-size="14" font-weight="700">5.68s → 410ms (P95 674ms)</text>
+  <text x="364" y="305" fill="#FDE047" font-family="Consolas, monospace" font-size="14" font-weight="700">831.8MB → 55.2MB</text>
+  <text x="364" y="340" fill="#BAE6FD" font-family="Microsoft YaHei, sans-serif" font-size="12">多带 ROI 逆映射 · 单帧强引用 = 1</text>
+
+  <rect x="636" y="204" width="272" height="158" rx="16" fill="#081E33" fill-opacity="0.80" stroke="#FDE047" stroke-opacity="0.65" stroke-width="1.5"/>
+  <rect x="656" y="224" width="150" height="26" rx="13" fill="#B45309" fill-opacity="0.78"/>
+  <text x="670" y="242" fill="#FEF08A" font-family="Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700">③ 6 层无环 DAG 底座</text>
+  <text x="656" y="280" fill="#F0F9FF" font-family="Microsoft YaHei, sans-serif" font-size="13">8 类诊断 · 事实与「推测」分离</text>
+  <text x="656" y="304" fill="#86EFAC" font-family="Consolas, monospace" font-size="13.5" font-weight="700">AST Zero-Cycle · 32/32 PASS</text>
+  <text x="656" y="340" fill="#FEF08A" font-family="Microsoft YaHei, sans-serif" font-size="12">PySide6 非阻塞控制台 · 0 残留线程</text>
+
+  <!-- Bottom Telemetry KPI Strip -->
+  <rect x="52" y="388" width="856" height="98" rx="18" fill="#071829" fill-opacity="0.84" stroke="#7DD3FC" stroke-opacity="0.42"/>
+  <text x="86" y="432" fill="#22D3EE" font-family="Consolas, monospace" font-size="26" font-weight="800">674.7ms</text>
+  <text x="86" y="460" fill="#BAE6FD" font-family="Microsoft YaHei, sans-serif" font-size="13">30m 长测 OCR P95</text>
+
+  <line x1="274" y1="408" x2="274" y2="466" stroke="#38BDF8" stroke-opacity="0.3"/>
+  <text x="308" y="432" fill="#FDE047" font-family="Consolas, monospace" font-size="26" font-weight="800">55.15 MB</text>
+  <text x="308" y="460" fill="#BAE6FD" font-family="Microsoft YaHei, sans-serif" font-size="13">30m 内存收敛基线</text>
+
+  <line x1="496" y1="408" x2="496" y2="466" stroke="#38BDF8" stroke-opacity="0.3"/>
+  <text x="530" y="432" fill="#FF8A7A" font-family="Consolas, monospace" font-size="26" font-weight="800">38.89%</text>
+  <text x="530" y="460" fill="#BAE6FD" font-family="Microsoft YaHei, sans-serif" font-size="13">ONNX 有界 CPU 均值</text>
+
+  <line x1="704" y1="408" x2="704" y2="466" stroke="#38BDF8" stroke-opacity="0.3"/>
+  <text x="738" y="432" fill="#67E8F9" font-family="Consolas, monospace" font-size="26" font-weight="800">32 / 32</text>
+  <text x="738" y="460" fill="#BAE6FD" font-family="Microsoft YaHei, sans-serif" font-size="13">全量自动化验收通过</text>
+</svg>
