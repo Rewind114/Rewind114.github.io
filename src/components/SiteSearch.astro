@@ -1,0 +1,164 @@
+---
+import Icon from './Icon.astro';
+---
+<button id="open-search" class="search-trigger" type="button" aria-label="搜索全站" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">
+  <Icon name="search" size={19} /><span>搜索</span><kbd>Ctrl K</kbd>
+</button>
+<dialog id="site-search" aria-label="搜索全站">
+  <div class="search-line">
+    <Icon name="search" />
+    <input type="search" placeholder="搜索项目、文章和题解" aria-label="搜索项目、文章和题解" autofocus />
+    <button type="button" aria-label="关闭搜索"><Icon name="close" /></button>
+  </div>
+  <p role="status"></p>
+  <div class="results"></div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#site-search')!;
+  const input = dialog.querySelector('input')!;
+  const status = dialog.querySelector<HTMLElement>('[role=status]')!;
+  const results = dialog.querySelector<HTMLElement>('.results')!;
+  type Entry = { title: string; type: string; url: string; keywords: string };
+  let index: Entry[] | undefined;
+  let loading = false;
+
+  function update() {
+    if (!index) return;
+    const query = input.value.toLowerCase().trim();
+    const words = query.split(/\s+/);
+    const matches = index.filter(({ title, keywords, type }) => {
+      const text = [title, keywords, type].join(' ').toLowerCase();
+      return words.every(word => text.includes(word));
+    });
+    if (query) {
+      const inTitle = (item: Entry) => Number(item.title.toLowerCase().includes(query));
+      matches.sort((a, b) => inTitle(b) - inTitle(a));
+    }
+    status.textContent = matches.length ? `共 ${matches.length} 条结果` : '没有匹配的内容，试试其他关键词。';
+    results.replaceChildren(...matches.map(item => {
+      const link = document.createElement('a');
+      const tag = document.createElement('span');
+      link.href = item.url;
+      tag.textContent = item.type;
+      link.append(tag, item.title);
+      return link;
+    }));
+    results.scrollTop = 0;
+  }
+
+  async function openSearch() {
+    if (document.querySelector('dialog[open]')) return;
+    dialog.showModal();
+    input.select();
+    if (index || loading) return;
+    loading = true;
+    status.textContent = '正在加载…';
+    try {
+      const response = await fetch('/search.json');
+      if (!response.ok) throw new Error();
+      index = await response.json();
+      update();
+    } catch {
+      status.textContent = '暂时无法加载，请关闭搜索后重试。';
+    } finally {
+      loading = false;
+    }
+  }
+
+  document.querySelector('#open-search')!.addEventListener('click', openSearch);
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      openSearch();
+    }
+  });
+  input.addEventListener('input', update);
+  dialog.querySelector('button')!.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', e => {
+    if (e.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('keydown', e => {
+    if (e.isComposing) return;
+    const entries = Array.from(results.querySelectorAll('a'));
+    if (e.key === 'Enter' && e.target === input) entries[0]?.click();
+    if (!['ArrowDown', 'ArrowUp'].includes(e.key)) return;
+    e.preventDefault();
+    const current = entries.findIndex(a => a === e.target);
+    const next = current + (e.key === 'ArrowDown' ? 1 : -1);
+    (entries[next] ?? input).focus();
+  });
+</script>
+
+<style>
+  .search-trigger, .search-line, .search-line button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-secondary);
+  }
+  .search-trigger {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-strong);
+    padding: 0 10px 0 13px;
+    border-radius: 30px;
+    height: 39px;
+    font: 500 .88rem var(--font-sans);
+  }
+  kbd {
+    margin-left: 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: 5px;
+    padding: 2px 5px;
+    font: 600 .7rem var(--font-mono);
+    background: var(--bg-solid);
+  }
+  .search-trigger:hover, .search-line button:hover { color: var(--accent-soft-text); }
+  #site-search {
+    white-space: normal;
+    width: min(610px, 94vw);
+    padding: 0;
+    margin: min(12dvh, 96px) auto auto;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--text);
+    box-shadow: var(--shadow-md);
+    border-radius: 20px;
+  }
+  .search-line { border-bottom: 1px solid var(--border-strong); padding: 12px 14px 12px 20px; }
+  .search-line input {
+    font: inherit;
+    min-width: 0;
+    flex: 1;
+    padding: 6px;
+    color: var(--text);
+    border: none;
+    outline: none;
+    background: transparent;
+  }
+  .search-line:focus-within { border-color: var(--accent); }
+  .search-line button { padding: 10px; background: none; border: none; }
+  [role=status] { padding: 10px 20px; margin: 0; font-size: .85rem; color: var(--text-secondary); }
+  .results { max-height: 52dvh; overflow: auto; padding: 0 10px 10px; }
+  .results :global(a) {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    font-size: .93rem;
+    overflow-wrap: anywhere;
+    padding: 12px;
+    border-radius: 12px;
+    line-height: 1.5;
+  }
+  .results :global(span) {
+    flex: none;
+    color: var(--accent-soft-text);
+    font-size: .78rem;
+    font-weight: 700;
+  }
+  .results :global(a:is(:hover,:focus-visible)) { background: var(--accent-soft); }
+  @media (max-width: 950px) {
+    .search-trigger { background: transparent; border: 0; padding: 0; width: 40px; justify-content: center; }
+    kbd, .search-trigger span { display: none; }
+  }
+</style>

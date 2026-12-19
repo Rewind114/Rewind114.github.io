@@ -1,0 +1,98 @@
+---
+import Icon from './Icon.astro';
+---
+<button type="button" class="btn btn-primary" id="open-gallery" aria-haspopup="dialog" hidden>
+  <Icon name="image" size={18} /><span>项目预览</span>
+</button>
+<dialog class="gallery" aria-label="项目图片预览">
+  <div class="controls">
+    <span class="counter" aria-live="polite"></span>
+    <a target="_blank" rel="noreferrer">打开原图 <Icon name="out" size={16} /></a>
+    <button aria-label="关闭预览" type="button" autofocus><Icon name="close" /></button>
+  </div>
+  <figure>
+    <img alt="" />
+    <figcaption></figcaption>
+  </figure>
+  <div class="slides">
+    <button aria-label="上一张" type="button"><Icon name="prev" /></button>
+    <button aria-label="下一张" type="button"><Icon name="next" /></button>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('.gallery')!;
+  const open = document.querySelector<HTMLButtonElement>('#open-gallery')!;
+  const shots = Array.from(document.querySelectorAll<HTMLImageElement>('.prose .shot-card a img'));
+  const cover = document.querySelector<HTMLImageElement>('.project-cover');
+  const screenshots = shots.length > 0;
+  if (!screenshots && cover) shots.push(cover);
+  const image = dialog.querySelector('img')!;
+  const caption = dialog.querySelector('figcaption')!;
+  const [close, prev, next] = dialog.querySelectorAll('button');
+  let current = 0;
+
+  function show(index: number) {
+    current = (index + shots.length) % shots.length;
+    const shot = shots[current];
+    image.src = shot.src;
+    image.alt = shot.alt;
+    caption.textContent = shot.alt;
+    dialog.querySelector('.counter')!.textContent = `${current + 1} / ${shots.length}`;
+    dialog.querySelector('a')!.href = shot.closest('a')?.href ?? shot.src;
+    if (!dialog.open) dialog.showModal();
+  }
+
+  if (shots.length) {
+    open.hidden = false;
+    open.querySelector('span')!.textContent = screenshots ? `实机截图（${shots.length}）` : '查看项目图解';
+    if (shots.length === 1) dialog.querySelector('.slides')!.remove();
+    open.addEventListener('click', () => show(0));
+    shots.forEach((shot, index) => {
+      shot.closest('a')?.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        show(index);
+      });
+    });
+    close.addEventListener('click', () => dialog.close());
+    prev.addEventListener('click', () => show(current - 1));
+    next.addEventListener('click', () => show(current + 1));
+    dialog.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft') show(current - 1);
+      if (event.key === 'ArrowRight') show(current + 1);
+    });
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }
+</script>
+
+<style>
+  #open-gallery[hidden] { display: none; }
+  .gallery {
+    width: min(94vw, 1140px);
+    max-height: 94dvh;
+    border: none;
+    color: var(--text);
+    background: var(--panel);
+    border-radius: var(--radius-md);
+    padding: 0;
+  }
+  .controls, .slides, button, a { display: flex; align-items: center; gap: 10px; }
+  .controls { padding: 8px 14px 8px 22px; font-size: .88rem; }
+  .counter { font: 600 .9rem var(--font-mono); margin-right: auto; }
+  a { gap: 4px; color: var(--action); }
+  .gallery button {
+    border: 0;
+    border-radius: 50%;
+    background: var(--bg-subtle);
+    color: var(--text);
+    padding: 11px;
+  }
+  .gallery button:hover { color: var(--action); }
+  .slides { justify-content: center; padding-bottom: 12px; gap: 28px; }
+  figure { margin: 0; }
+  img { width: 100%; max-height: 61dvh; object-fit: contain; background: var(--bg); }
+  figcaption { text-align: center; font-size: .9rem; padding: 12px 18px; color: var(--text-secondary); }
+</style>

@@ -1,11 +1,14 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import ProjectGallery from '../../components/ProjectGallery.astro';
 import TableOfContents from '../../components/TableOfContents.astro';
 import {
   estimateReadingMinutes,
   formatDate,
   getPublishedProjects,
+  getPublishedPosts,
   type ProjectEntry,
 } from '../../utils/content';
 
@@ -29,6 +32,7 @@ interface Props {
 
 const { project, prevProject, nextProject } = Astro.props;
 const { data } = project;
+const related = (await getPublishedPosts()).filter(post => post.data.project === project.id);
 const { Content, headings } = await render(project);
 const hasToc = headings.some((h) => h.depth >= 2 && h.depth <= 3);
 const readMinutes = estimateReadingMinutes(project.body);
@@ -58,20 +62,24 @@ const readMinutes = estimateReadingMinutes(project.body);
           </div>
         )}
 
-        {(data.repoUrl || data.demoUrl) && (
-          <div class="article-links">
-            {data.demoUrl && (
-              <a class="btn btn-primary" href={data.demoUrl} target="_blank" rel="noreferrer">
-                在线演示 ↗
-              </a>
-            )}
-            {data.repoUrl && (
-              <a class="btn btn-secondary" href={data.repoUrl} target="_blank" rel="noreferrer">
-                项目源码 ↗
-              </a>
-            )}
-          </div>
-        )}
+        <div class="article-links">
+          <ProjectGallery />
+          {related.length > 0 && (
+            <a class="btn btn-secondary" href={related.length === 1 ? `/blog/${related[0].id}/` : '#related'}>
+              <Icon name="book" size={18} />配套文章（{related.length}）
+            </a>
+          )}
+          {data.demoUrl && (
+            <a class="btn btn-primary" href={data.demoUrl} target="_blank" rel="noreferrer">
+              在线演示 ↗
+            </a>
+          )}
+          {data.repoUrl && (
+            <a class="btn btn-secondary" href={data.repoUrl} target="_blank" rel="noreferrer">
+              项目源码 ↗
+            </a>
+          )}
+        </div>
 
         {data.highlights.length > 0 && (
           <div class="highlights-box">
@@ -88,6 +96,7 @@ const readMinutes = estimateReadingMinutes(project.body);
       {data.cover && (
         <div style="margin-bottom: 28px;">
           <img
+            class="project-cover"
             src={data.cover}
             alt={`${data.title} 展示图`}
             style="width: 100%; border-radius: var(--radius-md); border: 1px solid var(--border);"
@@ -98,6 +107,15 @@ const readMinutes = estimateReadingMinutes(project.body);
       <div class="prose">
         <Content />
       </div>
+
+      {related.length > 1 && (
+        <section class="related" id="related">
+          <h2>配套文章</h2>
+          {related.map(post => (
+            <a href={`/blog/${post.id}/`}>{post.data.title} <Icon name="arrow" size={18} /></a>
+          ))}
+        </section>
+      )}
 
       {(prevProject || nextProject) && (
         <nav class="pager" aria-label="上下项目导航">
@@ -125,3 +143,21 @@ const readMinutes = estimateReadingMinutes(project.body);
     {hasToc && <TableOfContents headings={headings} />}
   </div>
 </BaseLayout>
+
+<style>
+  .related { scroll-margin-top: 90px; }
+  .related h2 { font-size: 1.2rem; }
+  .related a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: var(--bg-subtle);
+    margin-bottom: 10px;
+    border-radius: 12px;
+    color: var(--action);
+    padding: 14px 18px;
+  }
+  .related a:hover { text-decoration: underline; }
+  .related :global(svg) { flex: none; }
+</style>

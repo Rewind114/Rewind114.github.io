@@ -1,81 +1,59 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
 import { SITE } from '../site.config';
 import { getPublishedMisc, getPublishedPosts, getPublishedProjects } from '../utils/content';
 
-const projects = await getPublishedProjects();
-const miscItems = await getPublishedMisc();
-const posts = await getPublishedPosts();
-
-const techCounter = new Map<string, number>();
-for (const p of projects) {
-  for (const tech of p.data.techStack) {
-    techCounter.set(tech, (techCounter.get(tech) ?? 0) + 1);
-  }
-}
-const sortedTech = Array.from(techCounter.entries()).sort((a, b) => b[1] - a[1]);
+const [projects, misc, posts] = await Promise.all([
+  getPublishedProjects(), getPublishedMisc(), getPublishedPosts(),
+]);
+const listening = projects.find(p => p.id === 'cet6-listening-lab');
+const workbench = projects.find(p => p.id === 'ai-agent-workbench');
+const tech = new Set(projects.flatMap(p => p.data.techStack));
 ---
 
-<BaseLayout title="关于" description={`关于 ${SITE.author} 与本博客的介绍`}>
+<BaseLayout title="关于我" description={`关于 ${SITE.author} 和项目志`}>
   <div class="article-shell no-toc">
     <article>
       <header class="article-header">
-        <span class="badge badge-accent">About</span>
-        <h1>关于我与这个项目博客</h1>
-        <p class="article-lead">{SITE.tagline}</p>
+        <span class="signature"><img src="/favicon.svg" alt="" width="38" height="38" />{SITE.role}</span>
+        <h1>你好，我是 {SITE.author}</h1>
+        <p class="article-lead">{SITE.tagline}{SITE.bio}</p>
+        <div class="profile-links">
+          <a href="/projects/">{projects.length} 个项目</a>
+          <a href="/misc/">{misc.length} 道题解</a>
+          <a href="/blog/">{posts.length} 篇文章</a>
+        </div>
       </header>
-
       <div class="prose">
-        <h2>我是谁</h2>
-        <p>
-          你好，我是 <strong>{SITE.author}</strong>（{SITE.role}）。{SITE.bio}
-        </p>
-        <p>
-          你可以直接打开 <code>src/site.config.ts</code> 和 <code>src/pages/about.astro</code>，
-          把这里的昵称、简介、个人经历与联系方式改成你自己的内容。
-        </p>
-
-        <h2>为什么写项目博客</h2>
-        <ul>
-          <li><strong>沉淀经验</strong>：做完一个项目如果不写下来，过三个月就会忘记当初为什么这么设计。</li>
-          <li><strong>形成作品集</strong>：面试、交流或展示成果时，一个链接就能讲清楚项目背景、架构与亮点。</li>
-          <li><strong>倒逼思考</strong>：能用清晰的文字与图示讲明白，才算真正吃透了技术细节。</li>
-        </ul>
-
-        <h2>当前站点统计</h2>
-        <p>
-          目前博客共收录了 <strong>{projects.length}</strong> 个项目展示、<strong>{miscItems.length}</strong> 道 CTF Misc 精炼题解与 <strong>{posts.length}</strong> 篇技术文章。
-        </p>
-
-        {sortedTech.length > 0 && (
-          <>
-            <h2>常用技术栈（自动从项目聚合）</h2>
-            <div class="tag-row" style="margin-bottom: 1.4em;">
-              {sortedTech.map(([tech, count]) => (
-                <span class="tag">{tech} · {count}</span>
-              ))}
-            </div>
-          </>
+        <h2>为什么写项目志</h2>
+        <p>一个项目做完，过几个月再打开，我最容易忘的就是当初为什么这么设计。所以我想把做项目时遇到的麻烦、试过的办法，还有最后做出来的样子，一起记下来。</p>
+        {listening && (
+          <p>比如备考六级时，想反复听清一句话，却总要来回拖进度条。我就做了一个<a href={`/projects/${listening.id}/`}>逐句精听工具</a>，后来又加上了隐藏题干和离线查词。换到手机上试，才发现点第八句也会从头播放。光是这个小问题，就值得单独写一篇笔记。</p>
         )}
-
-        {(SITE.links.github || SITE.links.email) && (
-          <>
-            <h2>联系与主页</h2>
-            <ul>
-              {SITE.links.github && (
-                <li>
-                  GitHub：<a href={SITE.links.github} target="_blank" rel="noreferrer">{SITE.links.github}</a>
-                </li>
-              )}
-              {SITE.links.email && (
-                <li>
-                  Email：<a href={`mailto:${SITE.links.email}`}>{SITE.links.email}</a>
-                </li>
-              )}
-            </ul>
-          </>
+        <h2>最近在折腾什么</h2>
+        {workbench && (
+          <p>我在用<a href={`/projects/${workbench.id}/`}>本地工作台</a>学习怎么搭建 AI Agent。从写一个能调用工具的循环开始，再把人工审批、资料检索和测试一点点加进去。</p>
         )}
+        <p>比赛里遇到的有趣题目，我放在了 <a href="/misc/">CTF Misc 专栏</a>。如果你也喜欢拆解问题，可以按赛事或方向找一篇感兴趣的看看。</p>
+        {tech.size > 0 && (
+          <details>
+            <summary>项目里用过的技术</summary>
+            <div class="tag-row">{Array.from(tech).map(t => <span class="tag">{t}</span>)}</div>
+          </details>
+        )}
+        <h2>联系我</h2>
+        {SITE.links.github && <p><a href={SITE.links.github} target="_blank" rel="noreferrer">GitHub <Icon name="out" size={14} /></a></p>}
+        {SITE.links.email && <p><a href={`mailto:${SITE.links.email}`}>{SITE.links.email}</a></p>}
       </div>
     </article>
   </div>
 </BaseLayout>
+
+<style>
+  .signature, .profile-links { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .signature { font-size: .9rem; font-weight: 600; color: var(--text-secondary); }
+  .profile-links a { color: var(--action); font-weight: 700; }
+  .profile-links a:hover { text-decoration: underline; }
+  summary { color: var(--text-secondary); cursor: pointer; font-weight: 600; }
+</style>

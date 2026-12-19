@@ -29,7 +29,14 @@ npm.cmd run new:post -- my-note "文章标题"
 
 打开 `src/site.config.ts`，修改 `title`、`author`、`role`、`tagline`、`bio` 和外链即可同步全站。
 
-### 4. 构建静态网站（准备上线时使用）
+### 4. 首页和项目预览
+
+- 首页按 `featured` 优先、发布日期倒序展示前三个项目。列表可单独设置 `cardTitle`、`cardSummary` 和 `cardCover`（建议比例 480 × 224），不填时使用详情页的标题、摘要和封面。
+- 项目页会收集正文中 `.shot-card` 下带链接的截图作为预览，缺少截图时展示封面。公开的源码和演示链接可分别填入 `repoUrl` 和 `demoUrl`。
+- 在技术文章的 `project` 字段写入项目文件名（不含 `.md`），对应项目页会自动显示配套文章。
+- 全站搜索可按 `Ctrl + K` 或 `⌘ + K` 打开。索引由 `src/pages/search.json.ts` 在构建时生成，只包含已发布内容。
+
+### 5. 构建静态网站（准备上线时使用）
 
 ```powershell
 npm.cmd run build

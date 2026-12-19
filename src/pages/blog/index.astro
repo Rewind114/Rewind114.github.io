@@ -8,20 +8,21 @@ const allTags = ['全部', ...Array.from(new Set(posts.flatMap((p) => p.data.tag
 
 <BaseLayout title="技术文章" description="开发复盘、踩坑记录与技术随笔。">
   <header class="page-hero-bar">
-    <span class="section-kicker">SECTOR 02 // FIELD LOGS</span>
+    <span class="section-kicker">开发笔记</span>
     <h1>技术文章与复盘</h1>
     <p class="article-lead">
-      共 {posts.length} 篇技术日志。适合记录关键技术排错、架构分析与工程实践复盘。
+      共 {posts.length} 篇文章，记录项目里遇到的问题、排查过程和解决办法。
     </p>
   </header>
 
   {allTags.length > 1 && (
     <div class="filter-bar">
-      <div class="filter-pills" role="tablist" aria-label="按标签筛选文章">
+      <div class="filter-pills" role="group" aria-label="按标签筛选文章">
         {allTags.map((tag, index) => (
           <button
             type="button"
             class:list={['filter-pill', { active: index === 0 }]}
+            aria-pressed={index === 0}
             data-filter-tag={tag}
           >
             {tag}
@@ -64,7 +65,10 @@ const allTags = ['全部', ...Array.from(new Set(posts.flatMap((p) => p.data.tag
       pills.forEach((pill) => {
         pill.addEventListener('click', () => {
           const activeTag = pill.getAttribute('data-filter-tag') || '全部';
-          pills.forEach((p) => p.classList.toggle('active', p === pill));
+          pills.forEach((p) => {
+            p.classList.toggle('active', p === pill);
+            p.setAttribute('aria-pressed', String(p === pill));
+          });
           rows.forEach((row) => {
             const tags = (row.getAttribute('data-tags') || '').split(',').filter(Boolean);
             const show = activeTag === '全部' || tags.includes(activeTag);

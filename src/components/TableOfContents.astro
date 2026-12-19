@@ -1,56 +1,146 @@
 ---
 import type { MarkdownHeading } from 'astro';
+import Icon from './Icon.astro';
 
 interface Props {
   headings: MarkdownHeading[];
 }
-
 const { headings } = Astro.props;
-const tocItems = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+const tocItems = headings.filter(h => h.depth === 2 || h.depth === 3);
 ---
 
-{tocItems.length > 0 && (
-  <aside class="toc" aria-label="文章目录">
-    <p class="toc-title">目录导航</p>
-    <ul class="toc-list">
-      {tocItems.map((h) => (
-        <li>
-          <a
-            class:list={['toc-link', { 'toc-depth-3': h.depth === 3 }]}
-            href={`#${h.slug}`}
-            data-toc-slug={h.slug}
-          >
-            {h.text}
-          </a>
-        </li>
-      ))}
-    </ul>
-  </aside>
-)}
+<aside class="toc" aria-label="文章目录">
+  <button class="toc-toggle" aria-label="文章目录" aria-controls="toc-list" aria-expanded="false" type="button">
+    <Icon name="list" size={18} /><span>目录</span>
+  </button>
+  <p class="toc-title">文章目录</p>
+  <ul class="toc-list" id="toc-list">
+    {tocItems.map(h => (
+      <li>
+        <a class:list={['toc-link', { 'toc-depth-3': h.depth === 3 }]} href={`#${h.slug}`} data-toc-slug={h.slug}>
+          {h.text}
+        </a>
+      </li>
+    ))}
+  </ul>
+</aside>
 
-<script is:inline>
-  (() => {
-    const links = Array.from(document.querySelectorAll('[data-toc-slug]'));
-    if (links.length === 0) return;
+<script>
+  const toc = document.querySelector<HTMLElement>('.toc')!;
+  const toggle = toc.querySelector('button')!;
+  const list = toc.querySelector('ul')!;
+  const links = Array.from(toc.querySelectorAll<HTMLAnchorElement>('[data-toc-slug]'));
+  const headings = links.map(link => document.getElementById(link.dataset.tocSlug!));
+  const mobile = matchMedia('(max-width: 860px)');
+  let active = -1;
 
-    const headingEls = links
-      .map((link) => document.getElementById(link.getAttribute('data-toc-slug') || ''))
-      .filter(Boolean);
+  function revealActive() {
+    const link = links[active];
+    if (!link || !list.clientHeight) return;
+    const offset = link.getBoundingClientRect().top - list.getBoundingClientRect().top;
+    if (offset < 0 || offset + link.offsetHeight > list.clientHeight) {
+      list.scrollTop += offset - list.clientHeight / 3;
+    }
+  }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            const id = entry.target.id;
-            links.forEach((link) => {
-              link.classList.toggle('active', link.getAttribute('data-toc-slug') === id);
-            });
-          }
-        }
-      },
-      { rootMargin: '-84px 0px -70% 0px', threshold: 0.1 }
-    );
+  function update() {
+    let index = -1;
+    for (const [i, el] of headings.entries()) {
+      if (el && el.getBoundingClientRect().top <= 110) index = i;
+    }
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+      index = links.length - 1;
+    }
+    if (active === index) return;
+    links[active]?.classList.remove('active');
+    links[active]?.removeAttribute('aria-current');
+    active = index;
+    links[active]?.classList.add('active');
+    links[active]?.setAttribute('aria-current', 'location');
+    revealActive();
+  }
 
-    headingEls.forEach((el) => observer.observe(el));
-  })();
+  function expand(open: boolean) {
+    toggle.setAttribute('aria-expanded', String(open));
+    if (open) revealActive();
+  }
+  toggle.addEventListener('click', () => expand(toggle.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('click', e => {
+    if (!toggle.contains(e.target as Node)) expand(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      expand(false);
+      toggle.focus();
+    }
+  });
+  toc.addEventListener('focusout', e => {
+    if (e.relatedTarget && !toc.contains(e.relatedTarget as Node)) expand(false);
+  });
+  // Keep the same set of links in the desktop sidebar and mobile header.
+  const article = toc.parentElement!;
+  const controls = document.querySelector('.nav-group')!;
+  function placeContents() {
+    expand(false);
+    if (mobile.matches) controls.prepend(toc);
+    else article.append(toc);
+    revealActive();
+  }
+  placeContents();
+  mobile.addEventListener('change', placeContents);
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
 </script>
+
+<style>
+  .toc-toggle { display: none; }
+  .toc-list { max-height: calc(100dvh - 178px); overflow-y: auto; scrollbar-width: thin; }
+  @media (width > 860px) {
+    :global(.nav-group) .toc { display: none; }
+  }
+  @media (max-width: 860px) {
+    .toc {
+      position: static;
+      white-space: normal;
+      padding: 0;
+      border: 0;
+      background: none;
+      backdrop-filter: none;
+      box-shadow: none;
+    }
+    .toc-title, .toc-list { display: none; }
+    .toc-toggle {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 9px;
+      border-radius: 28px;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
+      color: var(--action);
+      background: var(--panel);
+      font-size: .88rem;
+      font-weight: 700;
+    }
+    .toc-toggle[aria-expanded=true] ~ .toc-list {
+      display: flex;
+      gap: 0;
+      position: absolute;
+      right: 14px;
+      top: calc(100% + 6px);
+      width: min(350px, 90vw);
+      max-height: min(60dvh, 450px);
+      background: var(--panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: var(--shadow-md);
+      overscroll-behavior: contain;
+    }
+    .toc-link { padding-block: 11px; }
+  }
+  @media (max-width: 360px) {
+    .toc-toggle span { display: none; }
+  }
+</style>

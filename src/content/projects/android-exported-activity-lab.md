@@ -1,5 +1,8 @@
 ---
 title: "Android 16 Activity 导出配置安全研究与双应用实验平台（CWE-926）"
+cardCover: "/images/android-exported-activity-lab/card.svg"
+cardTitle: "Android 组件安全实验"
+cardSummary: "用两个小应用对照测试 Android 16 的组件访问权限，记录配置变化带来的影响。"
 summary: "在 Android 16（API 36）环境下搭建零权限双应用受控实验平台，通过单一变量对照验证 android:exported 缺陷引发的跨应用越权与数据回传时序，并完成四层核验与系统级阻断实证。"
 date: 2026-11-15
 updatedDate: 2026-12-13

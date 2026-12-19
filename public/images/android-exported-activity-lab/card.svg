@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 224" fill="none">
+  <defs>
+    <linearGradient id="sky" x2=".9" y2="1">
+      <stop stop-color="#c8fae9"/><stop offset="1" stop-color="#58d4b5"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="0.7" y2="1">
+      <stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity=".15"/>
+    </linearGradient>
+    <filter id="drop" x="-50%" y="-50%" width="200%" height="220%">
+      <feDropShadow dx="0" dy="12" stdDeviation="9" flood-color="#018464" flood-opacity=".38"/>
+    </filter>
+    <path id="star" d="M0-10Q1-1 9 0Q1 1 0 10Q-1 1-9 0Q-1-1 0-10" fill="white"/>
+    <linearGradient id="mint" x2=".6" y2="1">
+      <stop stop-color="#40f8c6"/><stop offset=".52" stop-color="#05be99"/><stop offset="1" stop-color="#008b7c"/>
+    </linearGradient>
+    <pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.25" fill="#fff" opacity=".42"/>
+    </pattern>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H480V224H0Z"/>
+  <path fill="url(#dots)" d="M0 0H480V224H0Z"/>
+  <g stroke="white" stroke-width="2" opacity=".64">
+    <path d="M0 53H84L116 85H170M0 158H109L132 135H180M480 160H393L359 126H299M480 75H378L354 99H306"/>
+    <circle cx="84" cy="53" r="6" fill="#1dbe98"/><circle cx="109" cy="158" r="6" fill="#85ecd6"/>
+    <circle cx="393" cy="160" r="6" fill="#03b08f"/><circle cx="378" cy="75" r="6" fill="#85ecd6"/>
+    <circle cx="240" cy="112" r="98" stroke-dasharray="8 9"/>
+  </g>
+  <g transform="rotate(-8 240 110)" filter="url(#drop)">
+    <path id="shield" d="M240 22Q281 45 321 50C321 133 301 172 240 201C179 172 159 133 159 50Q199 45 240 22Z" fill="url(#glass)" stroke="#f1ffff" stroke-width="4"/>
+    <path d="M240 36Q275 55 307 61C307 127 294 157 240 186C186 157 173 127 173 61Q205 55 240 36Z" fill="url(#mint)" stroke="#009685" stroke-width="2"/>
+    <path d="M240 36Q275 55 307 61C307 127 294 157 240 186Z" fill="#066977" opacity=".22"/>
+    <path d="M217 84l-10-15M263 84l10-15" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    <path d="M194 124A46 46 0 0 1 286 124Z" fill="#fff"/>
+    <g fill="#04ac90"><circle cx="219" cy="106" r="4"/><circle cx="261" cy="106" r="4"/></g>
+    <path d="M218 139H262" stroke="#99ffe6" stroke-linecap="round" stroke-width="4"/>
+  </g>
+  <use href="#star" x="113" y="108"/><use href="#star" x="359" y="49"/>
+</svg>

@@ -9,19 +9,20 @@ const categories = ['全部', ...Array.from(new Set(projects.map((p) => p.data.c
 
 <BaseLayout title="项目库" description="按分类与技术栈浏览我的所有项目作品。">
   <header class="page-hero-bar">
-    <span class="section-kicker">SECTOR 01 // PORTFOLIO ARCHIVE</span>
+    <span class="section-kicker">项目库</span>
     <h1>全部项目</h1>
     <p class="article-lead">
-      共收录 {projects.length} 个项目档案。每个页面均由 <code>src/content/projects/</code> 下的 Markdown 文件自动生成。
+      这里有 {projects.length} 个项目。选一个感兴趣的方向，看看设计思路、实际效果和开发中遇到的问题。
     </p>
   </header>
 
   <div class="filter-bar">
-    <div class="filter-pills" role="tablist" aria-label="按分类筛选项目">
+    <div class="filter-pills" role="group" aria-label="按分类筛选项目">
       {categories.map((cat, index) => (
         <button
           type="button"
           class:list={['filter-pill', { active: index === 0 }]}
+          aria-pressed={index === 0}
           data-filter-cat={cat}
         >
           {cat}
@@ -38,13 +39,13 @@ const categories = ['全部', ...Array.from(new Set(projects.map((p) => p.data.c
     />
   </div>
 
-  <div id="project-grid" class="project-grid">
-    {projects.map((project, idx) => (
-      <ProjectCard project={project} index={idx + 1} />
+  <div id="project-grid" class="project-grid portfolio">
+    {projects.map((project) => (
+      <ProjectCard project={project} />
     ))}
   </div>
 
-  <div id="project-empty" class="empty-state" style="display: none; margin-top: 16px;">
+  <div id="project-empty" role="status" class="empty-state" style="display: none; margin-top: 16px;">
     没有找到匹配的项目，试试切换分类或清空搜索词。
   </div>
 
@@ -79,7 +80,10 @@ const categories = ['全部', ...Array.from(new Set(projects.map((p) => p.data.c
       pills.forEach((pill) => {
         pill.addEventListener('click', () => {
           activeCat = pill.getAttribute('data-filter-cat') || '全部';
-          pills.forEach((p) => p.classList.toggle('active', p === pill));
+          pills.forEach((p) => {
+            p.classList.toggle('active', p === pill);
+            p.setAttribute('aria-pressed', String(p === pill));
+          });
           applyFilter();
         });
       });

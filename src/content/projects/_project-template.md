@@ -20,6 +20,10 @@ repoUrl: ""
 demoUrl: ""
 # 可选：把图片放到 public/images/项目名/cover.png，这里填 "/images/项目名/cover.png"
 cover: ""
+# 可选，列表使用短标题、简短介绍和宽幅插图。省略后沿用标题、摘要和封面
+# cardTitle: "精听工具"
+# cardSummary: "把听力材料拆成单句，离线也能练习。"
+# cardCover: "/images/项目名/card.svg"
 # 草稿设为 true 时不会在列表中展示，写完再改为 false
 draft: false
 ---
