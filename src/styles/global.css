@@ -89,6 +89,7 @@ html {
 }
 
 body {
+  isolation: isolate;
   margin: 0;
   min-height: 100vh;
   display: flex;
@@ -99,6 +100,51 @@ body {
   transition: color 0.25s ease;
   overflow-x: clip;
   overflow-wrap: anywhere;
+}
+
+/* Keep the island on the horizon while the cards scroll past it. */
+body::before {
+  --shore: url('/images/shore-day.png');
+  --beacon: url('/images/beacon-day.png');
+  --balloon: url('/images/balloon-day.png');
+  --sail: url('/images/sail-day.png');
+  --gutter: calc((100vw - var(--max-width)) / 2 + 24px);
+  --island: min(var(--gutter) * 1.26, 350px, 34vh);
+  --balloon-size: min(var(--gutter) * .46, 125px, 14vh);
+  --boat: min(var(--gutter) * .62, 166px, 20vh);
+  --fade: calc(var(--gutter) + 30px);
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  image-rendering: pixelated;
+  background:
+    var(--balloon) right calc((var(--gutter) - var(--balloon-size)) * .54) top 27% / var(--balloon-size) auto,
+    var(--beacon) left 0 top calc(60% - var(--island) * .2) / var(--island) auto,
+    var(--sail) right calc((var(--gutter) - var(--boat)) * .43) top 75% / var(--boat) auto,
+    var(--shore) center / 100% 100%;
+  background-repeat: no-repeat;
+  mask-image: linear-gradient(to right, #000c, #000b calc(var(--fade) * .48),
+    #0002 var(--fade), #0002 calc(100% - var(--fade)), #000b calc(100% - var(--fade) * .48), #000c);
+}
+
+html[data-theme='dark'] body::before {
+  --shore: url('/images/shore-night.png');
+  --beacon: url('/images/beacon-night.png');
+  --balloon: url('/images/balloon-night.png');
+  --sail: url('/images/sail-night.png');
+}
+
+@media (max-width: 1220px) {
+  body::before {
+    background: var(--shore) center / max(100%, 155vh) 100% no-repeat;
+    mask-image: linear-gradient(to right, #0008, #0002 14%, #0002 86%, #0008);
+  }
+}
+
+@media print, (forced-colors: active) {
+  body::before { display: none; }
 }
 
 .pixel-burst {
