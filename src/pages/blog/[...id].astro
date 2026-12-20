@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content';
+import Icon from '../../components/Icon.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TableOfContents from '../../components/TableOfContents.astro';
 import {
@@ -35,7 +36,7 @@ const readMinutes = estimateReadingMinutes(post.body);
 ---
 
 <BaseLayout title={data.title} description={data.summary}>
-  <a class="back-link" href="/blog">← 返回文章列表</a>
+  <a class="back-link" href="/blog"><Icon name="rewind" size={16} />返回文章列表</a>
 
   <div class:list={['article-shell', { 'no-toc': !hasToc }]}>
     <article>

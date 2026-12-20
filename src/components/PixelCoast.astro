@@ -1,0 +1,77 @@
+---
+interface Props {
+  banner?: boolean;
+  pose?: 'desk' | 'book' | 'flag';
+}
+const { banner = false, pose = 'desk' } = Astro.props;
+---
+<div class:list={['panorama', { banner }]} aria-hidden="true">
+  <div class="horizon">
+    <img src={`/images/rewind-${pose}.png`} width="158" height="120" alt="" />
+  </div>
+</div>
+
+<style>
+  .panorama, .horizon {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    image-rendering: pixelated;
+  }
+  .panorama {
+    background: #bdeaff;
+    z-index: -1;
+    overflow: hidden;
+  }
+  .horizon {
+    background: url('/images/pixel-day.png') center / 100% 100% no-repeat;
+    min-width: 1120px;
+    left: 50%;
+    width: 100%;
+    transform: translateX(-50%);
+  }
+  .horizon img {
+    position: absolute;
+    height: 73%;
+    width: auto;
+    left: 70%;
+    bottom: 4%;
+    transform: translateX(-50%);
+  }
+  :global(html[data-theme=dark]) .panorama { background: #15234c; }
+  :global(html[data-theme=dark]) .horizon { background-image: url('/images/pixel-night.png'); }
+  .banner .horizon {
+    left: auto;
+    right: 0;
+    transform: none;
+    width: clamp(480px, 53%, 560px);
+    min-width: 0;
+    mask-image: linear-gradient(90deg, transparent, black 47%);
+  }
+  .banner { background: var(--banner); }
+  .banner .horizon img { height: 74%; left: 68%; }
+  @media (min-width: 701px) and (max-width: 960px) {
+    .panorama:not(.banner) .horizon { transform: translateX(-52%); min-width: 1060px; }
+    .horizon img { height: clamp(224px, 31vw, 270px); }
+  }
+  @media (max-width: 700px) {
+    .panorama:not(.banner) .horizon {
+      width: max(720px, 170%);
+      min-width: 0;
+      height: clamp(232px, 55vw, 330px);
+      left: auto;
+      right: clamp(-55px, 100vw - 420px, 0px);
+      top: auto;
+      transform: none;
+      mask-image: linear-gradient(transparent, black 24%);
+    }
+    .horizon img { height: 76%; }
+    .banner .horizon {
+      width: max(440px, 104%);
+      height: var(--banner-height);
+      top: auto;
+      right: -4%;
+      mask-image: linear-gradient(transparent, black 26%);
+    }
+  }
+</style>

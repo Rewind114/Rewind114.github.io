@@ -1,25 +1,27 @@
 ---
-const paths = {
-  search: 'M21 21l-5-5 M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z',
-  menu: 'M3 5.5h18M3 12h18M3 18.5h18',
-  close: 'M5 5l14 14M5 19 19 5',
-  folder: 'M3 19V5a1 1 0 0 1 1-1h5l2.5 3H20a1 1 0 0 1 1 1v2M3 19l2.6-8h16.2l-2.5 8a1 1 0 0 1-1 .7H4a1 1 0 0 1-1-.7Z',
-  arrow: 'M3 12h17m-6-6 6 6-6 6',
-  next: 'm9 6 6 6-6 6',
-  prev: 'm15 6-6 6 6 6',
-  up: 'M12 21V4m-7 7 7-7 7 7',
-  out: 'M5 19 19 5M7 5h12v12',
-  image: 'M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2Zm-2 15 6-6 5 5 3-3 4 4M17 8a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z',
-  book: 'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1Zm0 0v14',
-  waves: 'M2 7q2.5 2.7 5 0t5 0 5 0 5 0M2 12q2.5 2.7 5 0t5 0 5 0 5 0M2 17q2.5 2.7 5 0t5 0 5 0 5 0',
-  list: 'M8 6h13M8 12h13M8 18h13M3 6h.1M3 12h.1M3 18h.1',
+const icons = {
+  search: 'M4 1h6v2H4zM2 3h2v2H2zM1 5h2v5H1zM3 10h2v2H3zM5 11h5v2H5zM10 3h2v2h-2zM11 5h2v5h-2zM10 10h2v2h-2zM12 12h2v2h-2zM14 14h2v2h-2z',
+  menu: 'M1 2h14v2H1zM1 7h14v2H1zM1 12h14v2H1z',
+  close: 'M2 2h2v2H2zm2 2h2v2H4zm2 2h4v4H6zm4 4h2v2h-2zm2 2h2v2h-2zM2 12h2v2H2zm2-2h2v2H4zm6-6h2v2h-2zm2-2h2v2h-2z',
+  folder: 'M1 2h6v1h2v1h6v1h1v8h-1v1H1v-1H0V3h1zM2 4v2h12V5H8V4zM2 8v4h12V8z',
+  arrow: 'M8 2h2v2H8zm2 2h2v2h-2zm2 2h2v1h2v2h-2v1h-2V9H1V7h11zm-2 4h2v2h-2zm-2 2h2v2H8z',
+  next: 'M5 2h2v2H5zm2 2h2v2H7zm2 2h2v4H9zm-2 4h2v2H7zm-2 2h2v2H5z',
+  prev: 'M9 2h2v2H9zM7 4h2v2H7zM5 6h2v4H5zm2 4h2v2H7zm2 2h2v2H9z',
+  up: 'M7 1h2v2h2v2H9v10H7V5H5V3h2zM3 5h2v2H3zM1 7h2v2H1zm10-2h2v2h-2zm2 2h2v2h-2z',
+  out: 'M5 2h9v9h-2V6h-2V4H5zM8 6h2v2H8zM6 8h2v2H6zm-2 2h2v2H4zm-2 2h2v2H2z',
+  image: 'M1 2h14v12H1zM3 4v6h1V8h2v2h2V8h2V6h2v2h1V4zM4 5h2v2H4z',
+  book: 'M0 2h6v1h4V2h6v12h-6v1H6v-1H0zm2 2v8h5V5H6V4zm12 0h-4v1H9v7h5z',
+  list: 'M1 2h2v2H1zm4 0h10v2H5zM1 7h2v2H1zm4 0h10v2H5zM1 12h2v2H1zm4 0h10v2H5z',
+  sun: 'M7 0h2v3H7zM7 13h2v3H7zM0 7h3v2H0zm13 0h3v2h-3zM2 2h2v2H2zm10 0h2v2h-2zM2 12h2v2H2zm10 0h2v2h-2zM6 4h4v1h1v1h1v4h-1v1h-1v1H6v-1H5v-1H4V6h1V5h1z',
+  moon: 'M6 1h4v1H8v2H7v4h1v2h2v1h4v-1h1v2h-2v2h-2v1H5v-1H3v-2H2v-2H1V6h1V4h1V3h1V2h2zM12 2h1v2h2v1h-2v2h-1V5h-2V4h2z',
+  rewind: 'M6 3h1v10H6v-1H4v-2H2V9H0V7h2V6h2V4h2zm8 0h1v10h-1v-1h-2v-2h-2V9H8V7h2V6h2V4h2z',
 };
 interface Props {
-  name: keyof typeof paths;
+  name: keyof typeof icons;
   size?: number;
 }
 const { name, size = 20 } = Astro.props;
 ---
-<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-  <path d={paths[name]} />
+<svg class={`icon-${name}`} width={size} height={size} viewBox="0 0 16 16" fill="currentColor" fill-rule="evenodd" shape-rendering="crispEdges" aria-hidden="true">
+  <path d={icons[name]} />
 </svg>

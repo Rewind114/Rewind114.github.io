@@ -101,7 +101,7 @@ import Icon from './Icon.astro';
     background: var(--bg-subtle);
     border: 1px solid var(--border-strong);
     padding: 0 10px 0 13px;
-    border-radius: 30px;
+    border-radius: 6px;
     height: 39px;
     font: 500 .88rem var(--font-sans);
   }
@@ -119,11 +119,11 @@ import Icon from './Icon.astro';
     width: min(610px, 94vw);
     padding: 0;
     margin: min(12dvh, 96px) auto auto;
-    border: 1px solid var(--border);
+    border: 2px solid var(--ink);
     background: var(--panel);
     color: var(--text);
     box-shadow: var(--shadow-md);
-    border-radius: 20px;
+    border-radius: var(--radius-lg);
   }
   .search-line { border-bottom: 1px solid var(--border-strong); padding: 12px 14px 12px 20px; }
   .search-line input {
@@ -147,7 +147,7 @@ import Icon from './Icon.astro';
     font-size: .93rem;
     overflow-wrap: anywhere;
     padding: 12px;
-    border-radius: 12px;
+    border-radius: var(--radius-sm);
     line-height: 1.5;
   }
   .results :global(span) {

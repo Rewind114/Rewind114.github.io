@@ -1,6 +1,6 @@
 ---
 title: "AI Agent 工程化学习体系与本地工作台 v4.0（持续更新）"
-cardCover: "/images/ai-agent-workbench/card.svg"
+cardCover: "/images/ai-agent-workbench/pixel.png"
 cardTitle: "AI Agent 学习工作台"
 cardSummary: "在本地练习工具调用、人工审批和资料检索，用实验记录每一步的学习进度。"
 summary: "从 0 到 1 搭建 AI Agent 工程开发与安全防护能力的长期实战项目：涵盖 6 阶段双轨学习路线、FastAPI + SQLite 本地工作台（SSE 助教、10 个校验工具、HITL 审批与 BM25 溯源）以及 34 项实跑自动化基线，当前处于 Day 1 持续推进中。"

@@ -1,4 +1,6 @@
 ---
+import PixelCoast from '../../components/PixelCoast.astro';
+import SectionIcon from '../../components/SectionIcon.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { getPublishedProjects } from '../../utils/content';
@@ -9,10 +11,10 @@ const categories = ['全部', ...Array.from(new Set(projects.map((p) => p.data.c
 
 <BaseLayout title="项目库" description="按分类与技术栈浏览我的所有项目作品。">
   <header class="page-hero-bar">
-    <span class="section-kicker">项目库</span>
-    <h1>全部项目</h1>
+    <PixelCoast banner />
+    <h1><SectionIcon section="projects" />项目库</h1>
     <p class="article-lead">
-      这里有 {projects.length} 个项目。选一个感兴趣的方向，看看设计思路、实际效果和开发中遇到的问题。
+      共 {projects.length} 个项目，从设计思路、实机效果到开发复盘。
     </p>
   </header>
 

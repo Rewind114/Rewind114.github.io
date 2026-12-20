@@ -1,6 +1,6 @@
 ---
 title: "从桌面视觉实验到通用只读监控底座：Vision Monitor Suite"
-cardCover: "/images/vision-monitor-suite/card.svg"
+cardCover: "/images/vision-monitor-suite/pixel.png"
 cardTitle: "Vision Monitor Suite"
 cardSummary: "用 OCR 读取桌面画面，在同一个控制台查看识别结果、性能指标和异常记录。"
 summary: "记录一个桌面视觉辅助原型的真实演进：实机阶段触发 ACE 反作弊安全警告后主动止损封存，随后彻底剥离全部游戏操控与敏感链路，将有界多线程 RapidOCR、单帧防泄漏遥测、8 类事实/推测分离故障诊断与 PySide6 控制台抽离重构为 6 层无环通用底座 Vision Monitor Suite。"

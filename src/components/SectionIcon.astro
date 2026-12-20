@@ -1,0 +1,31 @@
+---
+interface Props {
+  section: 'projects' | 'misc' | 'blog';
+}
+const { section } = Astro.props;
+---
+<svg width="32" height="32" viewBox="0 0 20 20" shape-rendering="crispEdges" fill="#172c50" aria-hidden="true">
+  {section === 'projects' && <>
+    <path d="M1 3h7v1h2v1h8v1h1v11H1v-1H0V4h1z"/>
+    <path fill="#ee8a2e" d="M1 4h6v1h2v1h8v9H1z"/>
+    <path fill="#fff9d9" d="M3 7h13v4H3z"/>
+    <path d="M2 8h6V7h11v1h1v6h-1v2h-1v1H1v-6h1z"/>
+    <path fill="#ffbf39" d="M3 9h6V8h10v4h-1v3h-1v1H2v-4h1z"/>
+    <path fill="#ffe998" d="M3 9h6V8h9v1H9v1H3z"/>
+    <path fill="#ec8729" d="M3 14h14v1H3z"/>
+  </>}
+  {section === 'misc' && <>
+    <path d="M3 2h3v1h9v1h2v1h2v8h-2v2h-2v-1H6v4H3z"/>
+    <path fill="#ff826a" d="M6 4h8v1h2v1h2v6h-3v1H6z"/>
+    <path fill="#ffcd63" d="M6 4h6v1H6zm0 2h2v6H6z"/>
+    <path fill="white" d="M10 6h2v2h2V6h2v2h-2v2h2v2h-2v-2h-2v2h-2v-2h2V8h-2z"/>
+    <path fill="#68c8f8" d="M4 3h1v14H4z"/>
+  </>}
+  {section === 'blog' && <>
+    <path d="M3 1h11v1h1v1h1v1h1v1h1v13H3v-1H2V2h1z"/>
+    <path fill="#65a2fe" d="M3 2h10v4h4v11H3z"/>
+    <path fill="#d7f7ff" d="M5 2h8v4h3v10H5z"/>
+    <path d="M7 7h7v1H7zm0 3h7v1H7zm0 3h4v1H7z"/>
+    <path fill="#449aef" d="M14 3h1v1h1v1h-2z"/>
+  </>}
+</svg>

@@ -1,4 +1,7 @@
 ---
+import PixelCoast from '../../components/PixelCoast.astro';
+import SectionIcon from '../../components/SectionIcon.astro';
+import Icon from '../../components/Icon.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatDate, getPublishedPosts } from '../../utils/content';
 
@@ -8,8 +11,8 @@ const allTags = ['全部', ...Array.from(new Set(posts.flatMap((p) => p.data.tag
 
 <BaseLayout title="技术文章" description="开发复盘、踩坑记录与技术随笔。">
   <header class="page-hero-bar">
-    <span class="section-kicker">开发笔记</span>
-    <h1>技术文章与复盘</h1>
+    <PixelCoast banner pose="book" />
+    <h1><SectionIcon section="blog" />技术文章与复盘</h1>
     <p class="article-lead">
       共 {posts.length} 篇文章，记录项目里遇到的问题、排查过程和解决办法。
     </p>
@@ -53,7 +56,7 @@ const allTags = ['全部', ...Array.from(new Set(posts.flatMap((p) => p.data.tag
             </div>
           )}
         </div>
-        <span class="post-go" aria-hidden="true">→</span>
+        <span class="post-go"><Icon name="arrow" /></span>
       </a>
     ))}
   </div>

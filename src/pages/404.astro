@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import PixelCoast from '../components/PixelCoast.astro';
+---
+
+<BaseLayout title="404 · 页面未找到">
+  <section class="page-hero-bar">
+    <PixelCoast banner pose="book" />
+    <h1>404 · 页面未找到</h1>
+    <p class="article-lead">这条链接可能已经失效。试试搜索标题，或者回首页逛逛。</p>
+    <a class="btn btn-primary" href="/"><Icon name="rewind" size={18} />返回首页</a>
+  </section>
+</BaseLayout>
+
+<style>
+  .btn { margin: 18px 0 8px; justify-self: start; }
+</style>

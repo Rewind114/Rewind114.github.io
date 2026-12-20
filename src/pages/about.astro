@@ -16,8 +16,9 @@ const tech = new Set(projects.flatMap(p => p.data.techStack));
   <div class="article-shell no-toc">
     <article>
       <header class="article-header">
-        <span class="signature"><img src="/favicon.svg" alt="" width="38" height="38" />{SITE.role}</span>
-        <h1>你好，我是 {SITE.author}</h1>
+        <img class="avatar" src="/images/rewind-desk.png" width="158" height="120" alt="" />
+        <span class="signature"><Icon name="rewind" size={17} />{SITE.role}</span>
+        <h1>你好，我是 <span>{SITE.author}</span></h1>
         <p class="article-lead">{SITE.tagline}{SITE.bio}</p>
         <div class="profile-links">
           <a href="/projects/">{projects.length} 个项目</a>
@@ -51,6 +52,14 @@ const tech = new Set(projects.flatMap(p => p.data.techStack));
 </BaseLayout>
 
 <style>
+  .avatar { float: right; width: 25%; margin: 0 0 12px 22px; image-rendering: pixelated; }
+  .article-header { display: flow-root; }
+  h1 span { display: inline-block; font-weight: 900; transform: skew(-10deg); }
+  h1 span::after { content: ''; display: inline-block; width: .4em; height: .13em; background: var(--action); }
+  @media (max-width: 560px) {
+    .avatar { width: 80px; margin-left: 6px; }
+    .article-lead { clear: both; }
+  }
   .signature, .profile-links { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
   .signature { font-size: .9rem; font-weight: 600; color: var(--text-secondary); }
   .profile-links a { color: var(--action); font-weight: 700; }

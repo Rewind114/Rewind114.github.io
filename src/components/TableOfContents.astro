@@ -13,7 +13,7 @@ const tocItems = headings.filter(h => h.depth === 2 || h.depth === 3);
   <button class="toc-toggle" aria-label="文章目录" aria-controls="toc-list" aria-expanded="false" type="button">
     <Icon name="list" size={18} /><span>目录</span>
   </button>
-  <p class="toc-title">文章目录</p>
+  <p class="toc-title"><Icon name="list" size={16} />文章目录</p>
   <ul class="toc-list" id="toc-list">
     {tocItems.map(h => (
       <li>
@@ -115,7 +115,7 @@ const tocItems = headings.filter(h => h.depth === 2 || h.depth === 3);
       align-items: center;
       gap: 6px;
       padding: 7px 9px;
-      border-radius: 28px;
+      border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
       box-shadow: var(--shadow-sm);
       color: var(--action);
@@ -133,7 +133,7 @@ const tocItems = headings.filter(h => h.depth === 2 || h.depth === 3);
       max-height: min(60dvh, 450px);
       background: var(--panel);
       border: 1px solid var(--border-strong);
-      border-radius: 18px;
+      border-radius: var(--radius-lg);
       padding: 12px;
       box-shadow: var(--shadow-md);
       overscroll-behavior: contain;

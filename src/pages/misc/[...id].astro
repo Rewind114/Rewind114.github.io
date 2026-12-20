@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content';
+import Icon from '../../components/Icon.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TableOfContents from '../../components/TableOfContents.astro';
 import {
@@ -41,7 +42,7 @@ const diffClass =
 ---
 
 <BaseLayout title={`${data.title} · Misc`} description={data.summary}>
-  <a class="back-link" href="/misc">← 返回 CTF Misc 专栏</a>
+  <a class="back-link" href="/misc"><Icon name="rewind" size={16} />返回 CTF Misc 专栏</a>
 
   <div class:list={['article-shell', { 'no-toc': !hasToc }]}>
     <article>

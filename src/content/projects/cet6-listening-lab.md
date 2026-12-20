@@ -1,6 +1,6 @@
 ---
 title: "六级听力拆分精听小程序（零依赖 PWA + 离线单文件版）"
-cardCover: "/images/cet6-listening-lab/card.svg"
+cardCover: "/images/cet6-listening-lab/pixel.png"
 cardTitle: "六级听力精听工具"
 cardSummary: "逐句盲听、挖空练习，再对照双语字幕。把音频和词典装进一个离线网页。"
 summary: "零第三方前端依赖、纯原生 HTML/CSS/JS + Python 音频数据管线打造的六级听力双端精听工具：涵盖三段式盲听挖空、隐藏题干仿真听题、100% 覆盖离线点词查义与浏览器端 VAD 自动拆句。"

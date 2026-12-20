@@ -1,4 +1,6 @@
 ---
+import PixelCoast from '../../components/PixelCoast.astro';
+import SectionIcon from '../../components/SectionIcon.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import MiscCard from '../../components/MiscCard.astro';
 import { getPublishedMisc } from '../../utils/content';
@@ -10,10 +12,10 @@ const categories = ['全部方向', ...Array.from(new Set(items.map((x) => x.dat
 
 <BaseLayout title="CTF Misc 专栏" description="2026 御网杯与 ISCC 2026 精炼 CTF Misc 题解合集，涵盖流量分析、隐写取证、音频信号与 VM 杂项。">
   <header class="page-hero-bar">
-    <span class="section-kicker">比赛笔记</span>
-    <h1>CTF Misc 专栏</h1>
+    <PixelCoast banner pose="flag" />
+    <h1><SectionIcon section="misc" />CTF Misc 专栏</h1>
     <p class="article-lead">
-      收录 <strong>{items.length}</strong> 道题解，涵盖 <strong>{events.length - 1}</strong> 个赛段和 <strong>{categories.length - 1}</strong> 个方向。选择赛事或输入关键词，找到你想看的题目。
+      收录 <strong>{items.length}</strong> 道题解，涵盖 <strong>{events.length - 1}</strong> 个赛段和 <strong>{categories.length - 1}</strong> 个方向。
     </p>
   </header>
 

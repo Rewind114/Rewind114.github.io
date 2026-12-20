@@ -1,6 +1,6 @@
 ---
 title: "智澜云枢 · 智慧水利可视化决策大屏（挑战杯项目）"
-cardCover: "/images/zhilan-yunshu-smart-water/card.svg"
+cardCover: "/images/zhilan-yunshu-smart-water/pixel.png"
 cardTitle: "智澜云枢 · 智慧水利大屏"
 cardSummary: "在一张海口地图上联动查看供需预测、区域用水、资源配置和洪水预警。"
 summary: "挑战杯项目「智澜云枢——基于多重算法与综合治理的协同配置」的交互式智慧水利可视化平台：以 1920×1080 全屏高德 GIS 地图为底座，落地供需水预测、海口四区空间联动、常规/非常规水协同配置优选与南渡江松涛水库洪水 AI 预警四大业务舱。"

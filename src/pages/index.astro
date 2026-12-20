@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CoastHero from '../components/CoastHero.astro';
+import SectionIcon from '../components/SectionIcon.astro';
 import Icon from '../components/Icon.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import MiscCard from '../components/MiscCard.astro';
@@ -18,7 +19,7 @@ const [projects, miscItems, posts] = await Promise.all([
   {projects.length > 0 && (
     <section class="section">
       <div class="section-head">
-        <h2 class="section-title"><Icon name="waves" size={28} />精选项目</h2>
+        <h2 class="section-title"><SectionIcon section="projects" />精选项目</h2>
         <a class="section-more" href="/projects/">全部 {projects.length} 个项目 <Icon name="arrow" size={18} /></a>
       </div>
       <div class="project-grid portfolio">
@@ -30,7 +31,7 @@ const [projects, miscItems, posts] = await Promise.all([
   {miscItems.length > 0 && (
     <section class="section">
       <div class="section-head">
-        <h2 class="section-title"><Icon name="waves" size={28} />CTF Misc</h2>
+        <h2 class="section-title"><SectionIcon section="misc" />CTF Misc</h2>
         <a class="section-more" href="/misc/">全部 {miscItems.length} 道题解 <Icon name="arrow" size={18} /></a>
       </div>
       <div class="project-grid">
@@ -42,7 +43,7 @@ const [projects, miscItems, posts] = await Promise.all([
   {posts.length > 0 && (
     <section class="section">
       <div class="section-head">
-        <h2 class="section-title"><Icon name="waves" size={28} />技术文章</h2>
+        <h2 class="section-title"><SectionIcon section="blog" />技术文章</h2>
         <a class="section-more" href="/blog/">全部 {posts.length} 篇文章 <Icon name="arrow" size={18} /></a>
       </div>
       <div class="post-list">
@@ -55,7 +56,7 @@ const [projects, miscItems, posts] = await Promise.all([
               <h3 class="post-title">{post.data.title}</h3>
               <p class="post-summary">{post.data.summary}</p>
             </div>
-            <span class="post-go" aria-hidden="true">→</span>
+            <span class="post-go"><Icon name="arrow" /></span>
           </a>
         ))}
       </div>

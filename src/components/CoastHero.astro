@@ -1,15 +1,13 @@
 ---
 import { SITE } from '../site.config';
+import PixelCoast from './PixelCoast.astro';
 import Icon from './Icon.astro';
 ---
 <section class="coast" aria-labelledby="intro">
-  <div class="beach-layer beach-day" aria-hidden="true"></div>
-  <div class="beach-layer beach-night" aria-hidden="true"></div>
+  <PixelCoast />
   <div class="container">
     <div class="intro">
-      <h1 id="intro">你好，我是 <span>{SITE.author}<svg class="brush" viewBox="0 0 250 24" aria-hidden="true">
-        <path d="M2 18Q63 -2 233 5Q260 8 239 13Q122 8 13 23Q-1 24 2 18ZM146 19Q179 12 217 17L229 20Q194 18 146 22Z" fill="currentColor"/>
-      </svg></span></h1>
+      <h1 id="intro">你好，我是 <span>{SITE.author}</span></h1>
       <p>{SITE.tagline}<br />{SITE.bio}</p>
       <div class="intro-actions">
         <a class="btn btn-primary" href="/projects/"><Icon name="folder"/>浏览项目</a>
@@ -22,93 +20,57 @@ import Icon from './Icon.astro';
         )}
       </div>
     </div>
-    <svg class="flight" viewBox="0 0 490 248" fill="none" aria-hidden="true">
-      <path d="M4 226C89 219 207 174 206 114C205 69 151 86 163 129C182 199 311 153 387 68" stroke="white" stroke-width="2.7" stroke-linecap="round" stroke-dasharray="8 10"/>
-      <g class="plane">
-        <path fill="#f9fdff" d="m349 37 125-29-86 53Z"/>
-        <path fill="#64b1ee" d="m388 61 86-53-70 57-6 29Z"/>
-        <path fill="#267bc7" d="m398 94 6-29 21 9Z"/>
-        <path fill="#fff" d="m404 65 70-57-22 84Z"/>
-        <path fill="#c8e8ff" d="m404 65 70-57-31 65Z"/>
-      </g>
-    </svg>
   </div>
-  <svg class="shore" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
-    <path fill="var(--bg)" opacity=".48" d="M0 14C284 103 471 -6 755 28S1242 66 1440 4V70H0Z"/>
-    <path fill="var(--bg)" opacity=".58" d="M0 30Q209 -12 504 37T930 31T1440 39V70H0Z"/>
-    <path fill="var(--bg)" d="M0 40C220 84 495 6 733 40S1210 72 1440 29V70H0Z"/>
-  </svg>
 </section>
 
 <style>
-  .coast { position: relative; isolation: isolate; overflow: hidden; }
-  .beach-layer { background-position: center 51%; z-index: -2; }
-  .coast::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(95deg, rgba(238,249,255,.93), rgba(239,250,255,.78) 30%, rgba(235,249,255,.03) 68%);
+  .coast {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: center;
+    min-height: clamp(388px, 30.8vw, 540px);
+    border-bottom: 3px solid var(--ink);
+    background: var(--banner);
   }
-  :global(html[data-theme='dark']) .coast::before {
-    background: linear-gradient(95deg, rgba(7,21,44,.88), rgba(7,21,44,.6) 36%, transparent 72%);
-  }
-  .container { position: relative; }
-  .intro { padding: clamp(64px, 5.8vw, 100px) 0 clamp(92px, 8vw, 132px); }
+  .intro { padding: 54px 0 76px; width: 57%; }
   h1 {
     margin: 0;
-    font-size: clamp(2.5rem, 4.4vw, 4rem);
-    letter-spacing: -.045em;
-    font-weight: 850;
-    line-height: 1.17;
+    font-size: clamp(2rem, 4.05vw, 3.75rem);
+    letter-spacing: -.055em;
+    font-weight: 900;
+    line-height: 1.2;
   }
   h1 span {
     display: inline-block;
-    position: relative;
-    font: 800 1.16em/1.1 'Segoe UI', Arial, sans-serif;
-    letter-spacing: -.04em;
+    transform: skew(-10deg);
+    font: 900 1.18em/1.12 'Segoe UI', 'Arial Black', sans-serif;
+    letter-spacing: -.06em;
   }
-  .brush { width: 104%; left: -1%; bottom: -.17em; color: #ffbd18; position: absolute; z-index: -1; }
+  h1 span::after { content: ''; display: inline-block; height: .13em; width: .41em; margin-left: .06em; background: var(--action); }
   .intro p {
-    color: #213f60;
+    max-width: 34em;
+    margin: 20px 0 28px;
+    color: var(--text);
+    font-size: clamp(1rem, 1.19vw, 1.14rem);
     font-weight: 500;
-    font-size: clamp(1rem, 1.21vw, 1.15rem);
     line-height: 1.95;
-    margin: 26px 0 28px;
   }
-  :global(html[data-theme='dark']) .intro p { color: #d4e8f9; }
-  .intro-actions { display: flex; gap: 16px; }
-  .btn { min-height: 48px; justify-content: center; font-size: .98rem; }
-  .flight {
-    width: 38%;
-    position: absolute;
-    top: 10%;
-    right: 5%;
-    filter: drop-shadow(0 6px 9px #076bcc3d);
+  .intro-actions { display: flex; flex-wrap: wrap; gap: 18px; }
+  .btn { font-size: .98rem; }
+  @media (min-width: 701px) and (max-width: 960px) {
+    .intro { width: 56%; padding-bottom: 62px; }
+    .intro p { font-size: .94rem; margin: 14px 0 20px; }
+    .btn { padding: 9px 16px; }
   }
-  .plane { transition: transform .45s var(--ease-silky); }
-  .flight:hover .plane { transform: translate(8px,-6px); }
-  .shore { position: absolute; left: 0; width: 100%; height: 60px; bottom: -1px; }
-  @media (max-width: 920px) {
-    .intro p { max-width: 58%; }
-    .flight { right: 3%; top: 13%; }
+  @media (max-width: 800px) {
+    .intro p br { display: none; }
   }
   @media (max-width: 700px) {
-    .coast::before {
-      background: linear-gradient(180deg, #eaf8ffef 5%, #ecfaffc9 34%, #e8fcff05 87%);
-    }
-    :global(html[data-theme='dark']) .coast::before {
-      background: linear-gradient(180deg, #07152cde 0%, #07152c94 43%, transparent 100%);
-    }
-    .beach-layer { background-position: 57% center; }
-    .flight > path { stroke-width: 4; }
-    .intro { padding: 43px 0 158px; }
-    h1 { font-size: clamp(1.65rem, 8.45vw, 2.65rem); }
-    .intro p { max-width: 32em; font-size: .95rem; margin: 19px 0 21px; line-height: 1.8; }
-    .intro p br { display: none; }
-    .intro-actions { gap: 10px; }
-    .btn { min-height: 44px; padding: 8px 17px; font-size: .91rem; }
-    .flight { width: 44%; max-width: 195px; top: auto; bottom: 54px; right: 6%; }
-    .shore { height: 38px; }
+    .intro { padding: 34px 0 clamp(213px, 51vw, 304px); width: 100%; }
+    h1 { font-size: clamp(1.5rem, 8.1vw, 2.8rem); }
+    .intro p { font-size: .94rem; margin: 14px 0 18px; line-height: 1.78; }
+    .intro-actions { gap: 13px; }
+    .btn { font-size: .91rem; padding: 8px 16px; }
   }
 </style>

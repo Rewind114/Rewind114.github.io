@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import type { MiscEntry } from '../utils/content';
 
 interface Props {
@@ -47,7 +48,7 @@ const searchText = [
 
   <div class="card-title-row">
     <h3 class="card-title">{data.title}</h3>
-    <span class="card-arrow" aria-hidden="true">↗</span>
+    <span class="card-arrow"><Icon name="out" size={18} /></span>
   </div>
 
   <div class="misc-chain">
