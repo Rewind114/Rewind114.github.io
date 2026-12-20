@@ -103,7 +103,7 @@ body {
 }
 
 /* Keep the island on the horizon while the cards scroll past it. */
-body::before {
+.coast-backdrop {
   --shore: url('/images/shore-day.png');
   --beacon: url('/images/beacon-day.png');
   --balloon: url('/images/balloon-day.png');
@@ -113,38 +113,83 @@ body::before {
   --balloon-size: min(var(--gutter) * .46, 125px, 14vh);
   --boat: min(var(--gutter) * .62, 166px, 20vh);
   --fade: calc(var(--gutter) + 30px);
-  content: '';
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
   image-rendering: pixelated;
   background:
-    var(--balloon) right calc((var(--gutter) - var(--balloon-size)) * .54) top 27% / var(--balloon-size) auto,
     var(--beacon) left 0 top calc(60% - var(--island) * .2) / var(--island) auto,
-    var(--sail) right calc((var(--gutter) - var(--boat)) * .43) top 75% / var(--boat) auto,
     var(--shore) center / 100% 100%;
   background-repeat: no-repeat;
   mask-image: linear-gradient(to right, #000c, #000b calc(var(--fade) * .48),
     #0002 var(--fade), #0002 calc(100% - var(--fade)), #000b calc(100% - var(--fade) * .48), #000c);
 }
 
-html[data-theme='dark'] body::before {
+html[data-theme='dark'] .coast-backdrop {
   --shore: url('/images/shore-night.png');
   --beacon: url('/images/beacon-night.png');
   --balloon: url('/images/balloon-night.png');
   --sail: url('/images/sail-night.png');
 }
 
+/* Only the two small sprites move. The horizon and the reading area stay still. */
+@media (width > 1220px) {
+  .coast-backdrop::before,
+  .coast-backdrop::after {
+    content: '';
+    position: absolute;
+  }
+
+  .coast-backdrop::before {
+    width: var(--balloon-size);
+    aspect-ratio: 48 / 60;
+    top: 27%;
+    right: calc((var(--gutter) - var(--balloon-size)) * .54);
+    translate: 0 -27%;
+    transform-origin: 50% 38%;
+    background: var(--balloon) center / contain no-repeat;
+    animation: balloon-rise 8s ease-in-out -1s infinite, balloon-sway 16s ease-in-out -6s infinite;
+  }
+
+  .coast-backdrop::after {
+    width: var(--boat);
+    aspect-ratio: 64 / 54;
+    top: 75%;
+    right: calc((var(--gutter) - var(--boat)) * .43);
+    translate: 0 -75%;
+    transform-origin: 50% 80%;
+    background: var(--sail) center / contain no-repeat;
+    animation: sail-drift 16s ease-in-out -3s infinite, sail-bob 4s ease-in-out -1s infinite;
+  }
+}
+
+@keyframes balloon-rise {
+  0%, 100% { translate: 0 -16%; }
+  50% { translate: 0 -40%; }
+}
+@keyframes balloon-sway {
+  0%, 100% { transform: translateX(-12%) rotate(-2deg); }
+  50% { transform: translateX(12%) rotate(2deg); }
+}
+@keyframes sail-drift {
+  0%, 100% { translate: -18% -75%; }
+  50% { translate: 15% -75%; }
+}
+@keyframes sail-bob {
+  0%, 100% { transform: translateY(2.5%) rotate(1.6deg); }
+  50% { transform: translateY(-2.5%) rotate(-1.6deg); }
+}
+
 @media (max-width: 1220px) {
-  body::before {
+  .coast-backdrop {
     background: var(--shore) center / max(100%, 155vh) 100% no-repeat;
     mask-image: linear-gradient(to right, #0008, #0002 14%, #0002 86%, #0008);
   }
 }
 
 @media print, (forced-colors: active) {
-  body::before { display: none; }
+  .coast-backdrop { display: none; }
 }
 
 .pixel-burst {
