@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
+import SeaSurface from '../components/SeaSurface.astro';
 import SiteSearch from '../components/SiteSearch.astro';
 import { SITE } from '../site.config';
 
@@ -44,7 +45,9 @@ function isActive(href: string): boolean {
   </head>
   <body id="top" class:list={{ home }}>
     <a class="skip-link" href="#main">跳到正文</a>
-    <div class="coast-backdrop" aria-hidden="true"></div>
+    <div class="coast-backdrop" aria-hidden="true">
+      <SeaSurface />
+    </div>
     <header class="site-header">
       <div class="top-stripe" aria-hidden="true"></div>
       <div class="container header-inner">

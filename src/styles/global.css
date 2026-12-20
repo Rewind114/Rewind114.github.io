@@ -133,7 +133,7 @@ html[data-theme='dark'] .coast-backdrop {
   --sail: url('/images/sail-night.png');
 }
 
-/* Only the two small sprites move. The horizon and the reading area stay still. */
+/* Keep the balloon and sailboat in the gutters on wide screens. */
 @media (width > 1220px) {
   .coast-backdrop::before,
   .coast-backdrop::after {
@@ -183,7 +183,8 @@ html[data-theme='dark'] .coast-backdrop {
 
 @media (max-width: 1220px) {
   .coast-backdrop {
-    background: var(--shore) center / max(100%, 155vh) 100% no-repeat;
+    --shore-width: max(100%, 155vh);
+    background: var(--shore) center / var(--shore-width) 100% no-repeat;
     mask-image: linear-gradient(to right, #0008, #0002 14%, #0002 86%, #0008);
   }
 }

@@ -1,0 +1,122 @@
+---
+interface Props {
+  panorama?: boolean;
+}
+
+const { panorama = false } = Astro.props;
+---
+
+<canvas
+  class:list={['sea-surface', { panorama }]}
+  width={panorama ? 560 : 650}
+  height={panorama ? 71 : 138}
+  aria-hidden="true"
+></canvas>
+
+<style>
+  /* Match the water below row 209 of shore-*.png and row 104 of pixel-*.png.
+     Trace the shore, pier and small boats so only open water catches the light. */
+  .sea-surface {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: var(--shore-width, 100%);
+    height: calc(100% * 138 / 348);
+    image-rendering: pixelated;
+    pointer-events: none;
+    clip-path: polygon(0 10%, 17% 10%, 17% 0, 100% 0, 100% 22%, 94% 41%,
+      83% 100%, 19% 100%, 10% 64%, 4% 43%, 0 32%);
+  }
+
+  .sea-surface.panorama {
+    height: calc(100% * 71 / 176);
+    clip-path: polygon(5% 0, 7% 0, 7% 11%, 10% 11%, 10% 0, 50% 0, 50% 20%,
+      56% 20%, 56% 0, 79% 0, 79% 13%, 88% 13%, 84% 36%, 54% 36%,
+      54% 22%, 50% 22%, 50% 61%, 47% 61%, 44% 78%, 44% 93%, 41% 93%,
+      41% 100%, 18% 100%, 18% 73%, 12% 64%, 12% 39%);
+  }
+
+  @media (prefers-reduced-motion: reduce), (forced-colors: active), print {
+    .sea-surface { display: none; }
+  }
+</style>
+
+<script>
+  // Draw in the original artwork's pixel grid, independent of screen resolution.
+  function createSurface(canvas: HTMLCanvasElement) {
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const { width, height } = canvas;
+    const reflection = canvas.classList.contains('panorama') ? 454 : 34;
+    const waves = Array.from({ length: Math.round(width * height / 140) }, () => ({
+      x: Math.random() * width,
+      depth: Math.random(),
+      phase: Math.random(),
+      cycles: 2 + Math.floor(Math.random() * 3),
+      light: Math.random(),
+    }));
+
+    return (time: number, night: boolean) => {
+      ctx.clearRect(0, 0, width, height);
+      for (const { x, depth, phase, cycles, light } of waves) {
+        // A crest grows, travels towards shore, then fades before it wraps.
+        const t = (time * cycles + phase) % 1;
+        const swell = Math.sin(t * Math.PI);
+        const scale = .45 + depth;
+        const left = Math.round(x + (t - .5) * 22 * scale);
+        // The longer swells share the sailboat's four-second rhythm.
+        const lift = Math.sin(time * 4 * Math.PI + x * .04 - depth * 24);
+        const y = Math.round(depth * height + ((t - .5) * 5 + lift) * scale);
+        const length = Math.round((8 + 12 * light) * scale * swell);
+        const moonlit = night && Math.abs(x - reflection) < 6 + depth * 28;
+
+        ctx.globalAlpha = swell * swell * .37;
+        ctx.fillStyle = night ? '#08163e' : '#087cc4';
+        ctx.fillRect(left - 3, y + 1, length + 3, 1);
+        ctx.globalAlpha = swell * swell * (night ? .52 : .72);
+        ctx.fillStyle = moonlit ? '#ffc878' : night ? '#5cbcff' : '#ceffff';
+        ctx.fillRect(left, y, length, 1);
+
+        // Short, brighter glints ride the crest instead of blinking in place.
+        if (light > .68 || moonlit) {
+          const center = left + Math.round(length * t);
+          const radius = Math.round(4 * swell * scale);
+          ctx.globalAlpha = swell ** 6;
+          ctx.fillStyle = moonlit ? '#fff1bc' : night ? '#b9eaff' : '#ffffff';
+          ctx.fillRect(center - radius, y, radius * 2 + 1, 1);
+          if (light > .95) ctx.fillRect(center, y - 2, 1, 5);
+        }
+      }
+    };
+  }
+
+  const visible = new Set<HTMLCanvasElement>();
+  const surfaces = new Map<HTMLCanvasElement, ReturnType<typeof createSurface>>();
+  let frame = 0;
+  let previous = -Infinity;
+  function animate(now: number) {
+    if (now - previous >= 1000 / 16) {
+      const night = document.documentElement.dataset.theme === 'dark';
+      for (const canvas of visible) surfaces.get(canvas)?.(now / 8000, night);
+      previous = now;
+    }
+    frame = requestAnimationFrame(animate);
+  }
+
+  // Hidden canvases (including reduced motion) leave the original still art visible.
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const canvas = entry.target as HTMLCanvasElement;
+      if (entry.isIntersecting) {
+        if (!surfaces.has(canvas)) surfaces.set(canvas, createSurface(canvas));
+        visible.add(canvas);
+      } else {
+        visible.delete(canvas);
+      }
+    }
+    cancelAnimationFrame(frame);
+    if (visible.size) frame = requestAnimationFrame(animate);
+  });
+  document.querySelectorAll('.sea-surface').forEach(canvas => observer.observe(canvas));
+</script>

@@ -1,4 +1,6 @@
 ---
+import SeaSurface from './SeaSurface.astro';
+
 interface Props {
   banner?: boolean;
   pose?: 'desk' | 'book' | 'flag';
@@ -7,6 +9,7 @@ const { banner = false, pose = 'desk' } = Astro.props;
 ---
 <div class:list={['panorama', { banner }]} aria-hidden="true">
   <div class="horizon">
+    <SeaSurface panorama />
     <img src={`/images/rewind-${pose}.png`} width="158" height="120" alt="" />
   </div>
 </div>
