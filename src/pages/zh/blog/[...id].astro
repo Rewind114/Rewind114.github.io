@@ -1,0 +1,25 @@
+---
+import BlogDetailView from '../../../views/BlogDetailView.astro';
+import { getPublishedPosts, getSlug, type PostEntry } from '../../../utils/content';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts('zh');
+  return posts.map((post, index) => ({
+    params: { id: getSlug(post) },
+    props: {
+      post,
+      prevPost: index > 0 ? posts[index - 1] : null,
+      nextPost: index < posts.length - 1 ? posts[index + 1] : null,
+    },
+  }));
+}
+
+interface Props {
+  post: PostEntry;
+  prevPost: PostEntry | null;
+  nextPost: PostEntry | null;
+}
+
+const { post, prevPost, nextPost } = Astro.props;
+---
+<BlogDetailView locale="zh" post={post} prevPost={prevPost} nextPost={nextPost} />

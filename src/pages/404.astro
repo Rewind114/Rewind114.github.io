@@ -2,17 +2,23 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import PixelCoast from '../components/PixelCoast.astro';
+import { UI } from '../i18n/ui';
+
+const t = UI.en;
 ---
 
-<BaseLayout title="404 · 页面未找到">
+<BaseLayout locale="en" title={t.notFoundTitle}>
   <section class="page-hero-bar">
     <PixelCoast banner pose="book" />
-    <h1>404 · 页面未找到</h1>
-    <p class="article-lead">这条链接可能已经失效。试试搜索标题，或者回首页逛逛。</p>
-    <a class="btn btn-primary" href="/"><Icon name="rewind" size={18} />返回首页</a>
+    <h1>{t.notFoundTitle}</h1>
+    <p class="article-lead">{t.notFoundLead}</p>
+    <div class="nf-actions">
+      <a class="btn btn-primary" href="/"><Icon name="rewind" size={18} />{t.notFoundHome}</a>
+      <a class="btn btn-secondary" href="/zh/"><Icon name="globe" size={17} />中文首页</a>
+    </div>
   </section>
 </BaseLayout>
 
 <style>
-  .btn { margin: 18px 0 8px; justify-self: start; }
+  .nf-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0 8px; }
 </style>

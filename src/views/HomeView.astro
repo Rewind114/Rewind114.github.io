@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CoastHero from '../components/CoastHero.astro';
+import SectionIcon from '../components/SectionIcon.astro';
+import Icon from '../components/Icon.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import MiscCard from '../components/MiscCard.astro';
+import { UI, localePath, type Locale } from '../i18n/ui';
+import {
+  formatDate,
+  getPublishedMisc,
+  getPublishedPosts,
+  getPublishedProjects,
+  getSlug,
+} from '../utils/content';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI[locale];
+const [projects, miscItems, posts] = await Promise.all([
+  getPublishedProjects(locale),
+  getPublishedMisc(locale),
+  getPublishedPosts(locale),
+]);
+---
+
+<BaseLayout locale={locale}>
+  <CoastHero slot="hero" locale={locale} />
+  {projects.length > 0 && (
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title"><SectionIcon section="projects" />{t.featuredProjects}</h2>
+        <a class="section-more" href={localePath(locale, '/projects/')}>
+          {t.allProjectsLink(projects.length)} <Icon name="arrow" size={18} />
+        </a>
+      </div>
+      <div class="project-grid portfolio">
+        {projects.slice(0, 3).map(project => <ProjectCard project={project} locale={locale} />)}
+      </div>
+    </section>
+  )}
+
+  {miscItems.length > 0 && (
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title"><SectionIcon section="misc" />{t.ctfMiscHeading}</h2>
+        <a class="section-more" href={localePath(locale, '/misc/')}>
+          {t.allMiscLink(miscItems.length)} <Icon name="arrow" size={18} />
+        </a>
+      </div>
+      <div class="project-grid">
+        {miscItems.slice(0, 4).map((item, idx) => <MiscCard item={item} index={idx + 1} locale={locale} />)}
+      </div>
+    </section>
+  )}
+
+  {posts.length > 0 && (
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title"><SectionIcon section="blog" />{t.postsHeading}</h2>
+        <a class="section-more" href={localePath(locale, '/blog/')}>
+          {t.allPostsLink(posts.length)} <Icon name="arrow" size={18} />
+        </a>
+      </div>
+      <div class="post-list">
+        {posts.slice(0, 5).map(post => (
+          <a class="post-row" href={localePath(locale, `/blog/${getSlug(post)}/`)}>
+            <time class="post-date" datetime={post.data.date.toISOString()}>
+              {formatDate(post.data.date)}
+            </time>
+            <div>
+              <h3 class="post-title">{post.data.title}</h3>
+              <p class="post-summary">{post.data.summary}</p>
+            </div>
+            <span class="post-go"><Icon name="arrow" /></span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+</BaseLayout>

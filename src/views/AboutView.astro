@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../site.config';
+import { UI, localePath, type Locale } from '../i18n/ui';
+import {
+  getPublishedMisc,
+  getPublishedPosts,
+  getPublishedProjects,
+  getSlug,
+} from '../utils/content';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI[locale];
+const [projects, misc, posts] = await Promise.all([
+  getPublishedProjects(locale),
+  getPublishedMisc(locale),
+  getPublishedPosts(locale),
+]);
+const listening = projects.find(p => getSlug(p) === 'cet6-listening-lab');
+const workbench = projects.find(p => getSlug(p) === 'ai-agent-workbench');
+const tech = new Set(projects.flatMap(p => p.data.techStack));
+---
+
+<BaseLayout locale={locale} title={t.aboutTitle} description={t.aboutDesc(SITE.author)}>
+  <div class="article-shell no-toc">
+    <article>
+      <header class="article-header">
+        <img class="avatar" src="/images/rewind-desk.png" width="158" height="120" alt="" />
+        <span class="signature"><Icon name="rewind" size={17} />{t.role}</span>
+        <h1>{t.heroGreeting}<span>{SITE.author}</span></h1>
+        <p class="article-lead">{t.tagline} {t.bio}</p>
+        <div class="profile-links">
+          <a href={localePath(locale, '/projects/')}>{t.aboutProjectsCount(projects.length)}</a>
+          <a href={localePath(locale, '/misc/')}>{t.aboutMiscCount(misc.length)}</a>
+          <a href={localePath(locale, '/blog/')}>{t.aboutPostsCount(posts.length)}</a>
+        </div>
+      </header>
+      <div class="prose">
+        <h2>{t.aboutWhyHeading}</h2>
+        <p>{t.aboutWhyP1}</p>
+        {listening && (
+          <p>
+            {t.aboutListeningBefore}
+            <a href={localePath(locale, `/projects/${getSlug(listening)}/`)}>{t.aboutListeningLink}</a>
+            {t.aboutListeningAfter}
+          </p>
+        )}
+        <h2>{t.aboutNowHeading}</h2>
+        {workbench && (
+          <p>
+            {t.aboutWorkbenchBefore}
+            <a href={localePath(locale, `/projects/${getSlug(workbench)}/`)}>{t.aboutWorkbenchLink}</a>
+            {t.aboutWorkbenchAfter}
+          </p>
+        )}
+        <p>
+          {t.aboutMiscBefore}
+          <a href={localePath(locale, '/misc/')}>{t.aboutMiscLink}</a>
+          {t.aboutMiscAfter}
+        </p>
+        {tech.size > 0 && (
+          <details>
+            <summary>{t.aboutTechSummary}</summary>
+            <div class="tag-row">{Array.from(tech).map(item => <span class="tag">{item}</span>)}</div>
+          </details>
+        )}
+        <h2>{t.aboutContactHeading}</h2>
+        {SITE.links.github && <p><a href={SITE.links.github} target="_blank" rel="noreferrer">GitHub <Icon name="out" size={14} /></a></p>}
+        {SITE.links.email && <p><a href={`mailto:${SITE.links.email}`}>{SITE.links.email}</a></p>}
+      </div>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .avatar { float: right; width: 25%; margin: 0 0 12px 22px; image-rendering: pixelated; }
+  .article-header { display: flow-root; }
+  h1 span { display: inline-block; font-weight: 900; transform: skew(-10deg); }
+  h1 span::after { content: ''; display: inline-block; width: .4em; height: .13em; background: var(--action); }
+  @media (max-width: 560px) {
+    .avatar { width: 80px; margin-left: 6px; }
+    .article-lead { clear: both; }
+  }
+  .signature, .profile-links { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .signature { font-size: .9rem; font-weight: 600; color: var(--text-secondary); }
+  .profile-links a { color: var(--action); font-weight: 700; }
+  .profile-links a:hover { text-decoration: underline; }
+  summary { color: var(--text-secondary); cursor: pointer; font-weight: 600; }
+</style>

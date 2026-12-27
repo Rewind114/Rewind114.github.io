@@ -1,0 +1,162 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import ProjectGallery from '../components/ProjectGallery.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import { UI, localePath, type Locale } from '../i18n/ui';
+import {
+  estimateReadingMinutes,
+  formatDate,
+  getPublishedPosts,
+  getSlug,
+  type ProjectEntry,
+} from '../utils/content';
+
+interface Props {
+  locale: Locale;
+  project: ProjectEntry;
+  prevProject: ProjectEntry | null;
+  nextProject: ProjectEntry | null;
+}
+
+const { locale, project, prevProject, nextProject } = Astro.props;
+const t = UI[locale];
+const { data } = project;
+const slug = getSlug(project);
+const related = (await getPublishedPosts(locale)).filter(post => post.data.project === slug);
+const { Content, headings } = await render(project);
+const hasToc = headings.some((h) => h.depth >= 2 && h.depth <= 3);
+const readMinutes = estimateReadingMinutes(project.body);
+---
+
+<BaseLayout locale={locale} title={data.title} description={data.summary}>
+  <a class="back-link" href={localePath(locale, '/projects/')}>
+    <Icon name="rewind" size={16} />{t.backToProjects}
+  </a>
+
+  <div class:list={['article-shell', { 'no-toc': !hasToc }]}>
+    <article>
+      <header class="article-header">
+        <div class="meta-left">
+          <span class="badge badge-accent">{data.category}</span>
+          <span class="badge">{data.status}</span>
+          <span class="badge">{formatDate(data.date)}</span>
+          <span class="badge">{t.readingMinutes(readMinutes)}</span>
+        </div>
+
+        <h1>{data.title}</h1>
+        <p class="article-lead">{data.summary}</p>
+
+        {data.techStack.length > 0 && (
+          <div class="tag-row" style="margin-top: 0; padding-top: 0;">
+            {data.techStack.map((tech) => (
+              <span class="tag">{tech}</span>
+            ))}
+          </div>
+        )}
+
+        <div class="article-links">
+          <ProjectGallery locale={locale} />
+          {related.length > 0 && (
+            <a
+              class="btn btn-secondary"
+              href={related.length === 1 ? localePath(locale, `/blog/${getSlug(related[0])}/`) : '#related'}
+            >
+              <Icon name="book" size={18} />{t.relatedPostsBtn(related.length)}
+            </a>
+          )}
+          {data.demoUrl && (
+            <a class="btn btn-primary" href={data.demoUrl} target="_blank" rel="noreferrer">
+              {t.demoBtn}
+            </a>
+          )}
+          {data.repoUrl && (
+            <a class="btn btn-secondary" href={data.repoUrl} target="_blank" rel="noreferrer">
+              {t.repoBtn}
+            </a>
+          )}
+        </div>
+
+        {data.highlights.length > 0 && (
+          <div class="highlights-box">
+            <h2>{t.highlightsHeading}</h2>
+            <ul>
+              {data.highlights.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </header>
+
+      {data.cover && (
+        <div style="margin-bottom: 28px;">
+          <img
+            class="project-cover"
+            src={data.cover}
+            alt={t.coverAlt(data.title)}
+            style="width: 100%; border-radius: var(--radius-md); border: 1px solid var(--border);"
+          />
+        </div>
+      )}
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      {related.length > 1 && (
+        <section class="related" id="related">
+          <h2>{t.relatedPostsHeading}</h2>
+          {related.map(post => (
+            <a href={localePath(locale, `/blog/${getSlug(post)}/`)}>
+              {post.data.title} <Icon name="arrow" size={18} />
+            </a>
+          ))}
+        </section>
+      )}
+
+      {(prevProject || nextProject) && (
+        <nav class="pager" aria-label={t.projectPagerAria}>
+          {prevProject ? (
+            <a class="pager-link" href={localePath(locale, `/projects/${getSlug(prevProject)}/`)}>
+              <span class="pager-dir">{t.prevProject}</span>
+              <span class="pager-title">{prevProject.data.title}</span>
+            </a>
+          ) : (
+            <div />
+          )}
+
+          {nextProject ? (
+            <a class="pager-link next" href={localePath(locale, `/projects/${getSlug(nextProject)}/`)}>
+              <span class="pager-dir">{t.nextProject}</span>
+              <span class="pager-title">{nextProject.data.title}</span>
+            </a>
+          ) : (
+            <div />
+          )}
+        </nav>
+      )}
+    </article>
+
+    {hasToc && <TableOfContents headings={headings} locale={locale} />}
+  </div>
+</BaseLayout>
+
+<style>
+  .related { scroll-margin-top: 90px; }
+  .related h2 { font-size: 1.2rem; }
+  .related a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: var(--bg-subtle);
+    margin-bottom: 10px;
+    border-radius: var(--radius-md);
+    color: var(--action);
+    padding: 14px 18px;
+  }
+  .related a:hover { text-decoration: underline; }
+  .related :global(svg) { flex: none; }
+</style>

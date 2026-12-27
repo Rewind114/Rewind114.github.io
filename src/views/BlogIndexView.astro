@@ -1,0 +1,91 @@
+---
+import PixelCoast from '../components/PixelCoast.astro';
+import SectionIcon from '../components/SectionIcon.astro';
+import Icon from '../components/Icon.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { UI, localePath, type Locale } from '../i18n/ui';
+import { formatDate, getPublishedPosts, getSlug } from '../utils/content';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI[locale];
+const posts = await getPublishedPosts(locale);
+const allTags = [t.blogFilterAll, ...Array.from(new Set(posts.flatMap((p) => p.data.tags)))];
+---
+
+<BaseLayout locale={locale} title={t.blogTitle} description={t.blogDesc}>
+  <header class="page-hero-bar">
+    <PixelCoast banner pose="book" />
+    <h1><SectionIcon section="blog" />{t.blogHeading}</h1>
+    <p class="article-lead">{t.blogLead(posts.length)}</p>
+  </header>
+
+  {allTags.length > 1 && (
+    <div class="filter-bar" data-all-label={t.blogFilterAll}>
+      <div class="filter-pills" role="group" aria-label={t.blogFilterAria}>
+        {allTags.map((tag, index) => (
+          <button
+            type="button"
+            class:list={['filter-pill', { active: index === 0 }]}
+            aria-pressed={index === 0}
+            data-filter-tag={tag}
+          >
+            {tag}
+          </button>
+        ))}
+      </div>
+    </div>
+  )}
+
+  <div class="post-list">
+    {posts.map((post) => (
+      <a
+        class="post-row post-item"
+        href={localePath(locale, `/blog/${getSlug(post)}/`)}
+        data-tags={post.data.tags.join(',')}
+      >
+        <time class="post-date" datetime={post.data.date.toISOString()}>
+          {formatDate(post.data.date)}
+        </time>
+        <div>
+          <h3 class="post-title">{post.data.title}</h3>
+          <p class="post-summary">{post.data.summary}</p>
+          {post.data.tags.length > 0 && (
+            <div class="tag-row" style="margin-top: 8px; padding-top: 0;">
+              {post.data.tags.map((tag) => (
+                <span class="tag">#{tag}</span>
+              ))}
+            </div>
+          )}
+        </div>
+        <span class="post-go"><Icon name="arrow" /></span>
+      </a>
+    ))}
+  </div>
+
+  <script is:inline>
+    (() => {
+      const bar = document.querySelector('.filter-bar');
+      const allLabel = bar?.getAttribute('data-all-label') || 'All';
+      const pills = Array.from(document.querySelectorAll('[data-filter-tag]'));
+      const rows = Array.from(document.querySelectorAll('.post-item'));
+      pills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const activeTag = pill.getAttribute('data-filter-tag') || allLabel;
+          pills.forEach((p) => {
+            p.classList.toggle('active', p === pill);
+            p.setAttribute('aria-pressed', String(p === pill));
+          });
+          rows.forEach((row) => {
+            const tags = (row.getAttribute('data-tags') || '').split(',').filter(Boolean);
+            const show = activeTag === allLabel || tags.includes(activeTag);
+            row.style.display = show ? '' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

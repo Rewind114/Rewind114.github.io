@@ -1,0 +1,88 @@
+---
+import { render } from 'astro:content';
+import Icon from '../components/Icon.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import { UI, localePath, type Locale } from '../i18n/ui';
+import {
+  estimateReadingMinutes,
+  formatDate,
+  getSlug,
+  type PostEntry,
+} from '../utils/content';
+
+interface Props {
+  locale: Locale;
+  post: PostEntry;
+  prevPost: PostEntry | null;
+  nextPost: PostEntry | null;
+}
+
+const { locale, post, prevPost, nextPost } = Astro.props;
+const t = UI[locale];
+const { data } = post;
+const { Content, headings } = await render(post);
+const hasToc = headings.some((h) => h.depth >= 2 && h.depth <= 3);
+const readMinutes = estimateReadingMinutes(post.body);
+---
+
+<BaseLayout locale={locale} title={data.title} description={data.summary}>
+  <a class="back-link" href={localePath(locale, '/blog/')}>
+    <Icon name="rewind" size={16} />{t.backToBlog}
+  </a>
+
+  <div class:list={['article-shell', { 'no-toc': !hasToc }]}>
+    <article>
+      <header class="article-header">
+        <div class="meta-left">
+          <span class="badge">{formatDate(data.date)}</span>
+          <span class="badge">{t.readingMinutes(readMinutes)}</span>
+          {data.project && (
+            <a class="badge badge-accent" href={localePath(locale, `/projects/${data.project}/`)}>
+              {t.linkedProject}
+            </a>
+          )}
+        </div>
+
+        <h1>{data.title}</h1>
+        <p class="article-lead">{data.summary}</p>
+
+        {data.tags.length > 0 && (
+          <div class="tag-row" style="margin-top: 0; padding-top: 0;">
+            {data.tags.map((tag) => (
+              <span class="tag">#{tag}</span>
+            ))}
+          </div>
+        )}
+      </header>
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      {(prevPost || nextPost) && (
+        <nav class="pager" aria-label={t.postPagerAria}>
+          {prevPost ? (
+            <a class="pager-link" href={localePath(locale, `/blog/${getSlug(prevPost)}/`)}>
+              <span class="pager-dir">{t.prevPost}</span>
+              <span class="pager-title">{prevPost.data.title}</span>
+            </a>
+          ) : (
+            <div />
+          )}
+
+          {nextPost ? (
+            <a class="pager-link next" href={localePath(locale, `/blog/${getSlug(nextPost)}/`)}>
+              <span class="pager-dir">{t.nextPost}</span>
+              <span class="pager-title">{nextPost.data.title}</span>
+            </a>
+          ) : (
+            <div />
+          )}
+        </nav>
+      )}
+    </article>
+
+    {hasToc && <TableOfContents headings={headings} locale={locale} />}
+  </div>
+</BaseLayout>

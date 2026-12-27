@@ -159,4 +159,4 @@ draft: false
 
 关于 **iOS Safari 206 字节流排坑、8.45 MB 单文件 Blob 内存优化、防乱码/防剧透点词分词与前端 20ms RMS 静音拆句** 的完整源码剖析，欢迎阅读配套深度技术文章：
 
-- 👉 [零依赖手搓六级听力精听工具：iOS 206 字节流、前端 VAD 拆句与 8.45 MB 单文件离线打包实践](/blog/cet6-listening-zero-dep-architecture)
+- 👉 [零依赖手搓六级听力精听工具：iOS 206 字节流、前端 VAD 拆句与 8.45 MB 单文件离线打包实践](/zh/blog/cet6-listening-zero-dep-architecture/)

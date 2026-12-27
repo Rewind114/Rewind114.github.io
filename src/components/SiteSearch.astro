@@ -1,14 +1,42 @@
 ---
 import Icon from './Icon.astro';
+import { UI, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'en' } = Astro.props;
+const t = UI[locale];
 ---
-<button id="open-search" class="search-trigger" type="button" aria-label="搜索全站" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">
-  <Icon name="search" size={19} /><span>搜索</span><kbd>Ctrl K</kbd>
+<button
+  id="open-search"
+  class="search-trigger"
+  type="button"
+  aria-label={t.searchTriggerAria}
+  aria-haspopup="dialog"
+  aria-keyshortcuts="Control+k Meta+k"
+>
+  <Icon name="search" size={19} /><span>{t.searchTriggerLabel}</span><kbd>Ctrl K</kbd>
 </button>
-<dialog id="site-search" aria-label="搜索全站">
+<dialog
+  id="site-search"
+  aria-label={t.searchTriggerAria}
+  data-locale={locale}
+  data-search-url={t.searchUrl}
+  data-msg-loading={t.searchLoading}
+  data-msg-error={t.searchError}
+  data-msg-empty={t.searchEmpty}
+>
   <div class="search-line">
     <Icon name="search" />
-    <input type="search" placeholder="搜索项目、文章和题解" aria-label="搜索项目、文章和题解" autofocus />
-    <button type="button" aria-label="关闭搜索"><Icon name="close" /></button>
+    <input
+      type="search"
+      placeholder={t.searchPlaceholder}
+      aria-label={t.searchPlaceholder}
+      autofocus
+    />
+    <button type="button" aria-label={t.searchCloseAria}><Icon name="close" /></button>
   </div>
   <p role="status"></p>
   <div class="results"></div>
@@ -19,14 +47,25 @@ import Icon from './Icon.astro';
   const input = dialog.querySelector('input')!;
   const status = dialog.querySelector<HTMLElement>('[role=status]')!;
   const results = dialog.querySelector<HTMLElement>('.results')!;
+  const locale = dialog.dataset.locale || 'en';
+  const searchUrl = dialog.dataset.searchUrl || '/search.json';
+  const msgLoading = dialog.dataset.msgLoading || 'Loading…';
+  const msgError = dialog.dataset.msgError || 'Could not load search index.';
+  const msgEmpty = dialog.dataset.msgEmpty || 'No matching results.';
+
   type Entry = { title: string; type: string; url: string; keywords: string };
   let index: Entry[] | undefined;
   let loading = false;
 
+  function formatCount(n: number) {
+    if (locale === 'zh') return `共 ${n} 条结果`;
+    return `${n} result${n === 1 ? '' : 's'}`;
+  }
+
   function update() {
     if (!index) return;
     const query = input.value.toLowerCase().trim();
-    const words = query.split(/\s+/);
+    const words = query ? query.split(/\s+/) : [];
     const matches = index.filter(({ title, keywords, type }) => {
       const text = [title, keywords, type].join(' ').toLowerCase();
       return words.every(word => text.includes(word));
@@ -35,7 +74,7 @@ import Icon from './Icon.astro';
       const inTitle = (item: Entry) => Number(item.title.toLowerCase().includes(query));
       matches.sort((a, b) => inTitle(b) - inTitle(a));
     }
-    status.textContent = matches.length ? `共 ${matches.length} 条结果` : '没有匹配的内容，试试其他关键词。';
+    status.textContent = matches.length ? formatCount(matches.length) : msgEmpty;
     results.replaceChildren(...matches.map(item => {
       const link = document.createElement('a');
       const tag = document.createElement('span');
@@ -53,14 +92,14 @@ import Icon from './Icon.astro';
     input.select();
     if (index || loading) return;
     loading = true;
-    status.textContent = '正在加载…';
+    status.textContent = msgLoading;
     try {
-      const response = await fetch('/search.json');
+      const response = await fetch(searchUrl);
       if (!response.ok) throw new Error();
       index = await response.json();
       update();
     } catch {
-      status.textContent = '暂时无法加载，请关闭搜索后重试。';
+      status.textContent = msgError;
     } finally {
       loading = false;
     }

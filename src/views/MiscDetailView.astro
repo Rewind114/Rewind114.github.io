@@ -1,0 +1,156 @@
+---
+import { render } from 'astro:content';
+import Icon from '../components/Icon.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import { UI, localePath, type Locale } from '../i18n/ui';
+import {
+  estimateReadingMinutes,
+  formatDate,
+  getSlug,
+  type MiscEntry,
+} from '../utils/content';
+
+interface Props {
+  locale: Locale;
+  item: MiscEntry;
+  prevItem: MiscEntry | null;
+  nextItem: MiscEntry | null;
+}
+
+const { locale, item, prevItem, nextItem } = Astro.props;
+const t = UI[locale];
+const { data } = item;
+const { Content, headings } = await render(item);
+const hasToc = headings.some((h) => h.depth >= 2 && h.depth <= 3);
+const readMinutes = estimateReadingMinutes(item.body);
+const diffClass =
+  data.difficulty === '高难' || data.difficulty === 'Insane'
+    ? 'badge-coral'
+    : data.difficulty === '进阶' || data.difficulty === 'Hard'
+      ? 'badge-sun'
+      : 'badge';
+---
+
+<BaseLayout locale={locale} title={`${data.title} · Misc`} description={data.summary}>
+  <a class="back-link" href={localePath(locale, '/misc/')}>
+    <Icon name="rewind" size={16} />{t.backToMisc}
+  </a>
+
+  <div class:list={['article-shell', { 'no-toc': !hasToc }]}>
+    <article>
+      <header class="article-header">
+        <div class="meta-left">
+          <span class="badge badge-sun">{data.event}</span>
+          <span class="badge badge-accent">{data.category}</span>
+          <span class:list={['badge', diffClass]}>{data.difficulty}</span>
+          <span class="badge">{formatDate(data.date)}</span>
+          <span class="badge">{t.readingMinutes(readMinutes)}</span>
+        </div>
+
+        <h1>{data.title}</h1>
+        <p class="article-lead">{data.summary}</p>
+
+        {data.tools.length > 0 && (
+          <div class="tag-row" style="margin-top: 0; padding-top: 0;">
+            {data.tools.map((tool) => (
+              <span class="tag">{tool}</span>
+            ))}
+          </div>
+        )}
+
+        <div class="highlights-box">
+          <h2>{t.miscPipelineHeading}</h2>
+          <p style="margin: 0; font-family: var(--font-mono); font-size: 0.88rem; color: var(--text);">
+            {data.keyChain}
+          </p>
+        </div>
+
+        {data.flag && (
+          <div
+            class="flag-box"
+            data-show-label={t.flagShow}
+            data-hide-label={t.flagHide}
+            data-copy-label={t.flagCopy}
+            data-copied-label={t.flagCopied}
+            data-failed-label={t.flagCopyFailed}
+          >
+            <span class="flag-label">FLAG</span>
+            <code id="flag-secret" class="flag-value masked" data-flag={data.flag}>
+              ••••••••••••••••••••••••••••••••
+            </code>
+            <div class="flag-actions">
+              <button id="toggle-flag-btn" class="flag-btn" type="button">{t.flagShow}</button>
+              <button id="copy-flag-btn" class="flag-btn" type="button">{t.flagCopy}</button>
+            </div>
+          </div>
+        )}
+      </header>
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      {(prevItem || nextItem) && (
+        <nav class="pager" aria-label={t.miscPagerAria}>
+          {prevItem ? (
+            <a class="pager-link" href={localePath(locale, `/misc/${getSlug(prevItem)}/`)}>
+              <span class="pager-dir">{t.prevMisc}</span>
+              <span class="pager-title">{prevItem.data.event} · {prevItem.data.title}</span>
+            </a>
+          ) : (
+            <div />
+          )}
+
+          {nextItem ? (
+            <a class="pager-link next" href={localePath(locale, `/misc/${getSlug(nextItem)}/`)}>
+              <span class="pager-dir">{t.nextMisc}</span>
+              <span class="pager-title">{nextItem.data.event} · {nextItem.data.title}</span>
+            </a>
+          ) : (
+            <div />
+          )}
+        </nav>
+      )}
+    </article>
+
+    {hasToc && <TableOfContents headings={headings} locale={locale} />}
+  </div>
+
+  <script is:inline>
+    (() => {
+      const box = document.querySelector('.flag-box');
+      const secretEl = document.getElementById('flag-secret');
+      const toggleBtn = document.getElementById('toggle-flag-btn');
+      const copyBtn = document.getElementById('copy-flag-btn');
+      if (!secretEl || !box) return;
+
+      const realFlag = secretEl.getAttribute('data-flag') || '';
+      const showLabel = box.getAttribute('data-show-label') || 'Reveal Flag';
+      const hideLabel = box.getAttribute('data-hide-label') || 'Hide';
+      const copyLabel = box.getAttribute('data-copy-label') || 'Copy';
+      const copiedLabel = box.getAttribute('data-copied-label') || 'Copied';
+      const failedLabel = box.getAttribute('data-failed-label') || 'Failed';
+      let revealed = false;
+
+      toggleBtn?.addEventListener('click', () => {
+        revealed = !revealed;
+        secretEl.textContent = revealed ? realFlag : '••••••••••••••••••••••••••••••••';
+        secretEl.classList.toggle('masked', !revealed);
+        toggleBtn.textContent = revealed ? hideLabel : showLabel;
+      });
+
+      copyBtn?.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(realFlag);
+          copyBtn.textContent = copiedLabel;
+          setTimeout(() => {
+            copyBtn.textContent = copyLabel;
+          }, 1500);
+        } catch {
+          copyBtn.textContent = failedLabel;
+        }
+      });
+    })();
+  </script>
+</BaseLayout>

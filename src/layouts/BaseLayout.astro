@@ -4,33 +4,46 @@ import Icon from '../components/Icon.astro';
 import SeaSurface from '../components/SeaSurface.astro';
 import SiteSearch from '../components/SiteSearch.astro';
 import { SITE } from '../site.config';
+import { UI, localePath, switchLocalePath, type Locale } from '../i18n/ui';
 
 interface Props {
   title?: string;
   description?: string;
+  locale?: Locale;
 }
 
-const { title, description = SITE.description } = Astro.props;
-const pageTitle = title ? `${title} · ${SITE.shortTitle}` : SITE.title;
+const { locale = 'en', title, description } = Astro.props;
+const t = UI[locale];
+const metaDesc = description ?? t.description;
+const pageTitle = title ? `${title} · ${t.shortTitle}` : t.siteTitle;
 const pathname = Astro.url.pathname;
-const home = pathname === '/';
+const home = pathname === '/' || pathname === '/zh' || pathname === '/zh/';
+const altLocale: Locale = locale === 'en' ? 'zh' : 'en';
+const altHref = switchLocalePath(pathname, locale);
+const enHref = locale === 'en' ? pathname : altHref;
+const zhHref = locale === 'zh' ? pathname : altHref;
 
 function isActive(href: string): boolean {
-  if (href === '/') return pathname === '/';
-  return pathname === href || pathname.startsWith(`${href}/`);
+  const cleanCurrent = pathname.replace(/\/+$/, '') || '/';
+  const cleanHref = href.replace(/\/+$/, '') || '/';
+  if (cleanHref === '/' || cleanHref === '/zh') return cleanCurrent === cleanHref;
+  return cleanCurrent === cleanHref || cleanCurrent.startsWith(`${cleanHref}/`);
 }
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang={t.htmlLang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content={description} />
+    <meta name="description" content={metaDesc} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={new URL(pathname, Astro.site)} />
+    <link rel="alternate" hreflang="en" href={new URL(enHref, Astro.site)} />
+    <link rel="alternate" hreflang="zh-CN" href={new URL(zhHref, Astro.site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL(enHref, Astro.site)} />
     <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={metaDesc} />
     <meta property="og:image" content={new URL('/images/pixel-day.png', Astro.site)} />
     <title>{pageTitle}</title>
     <script is:inline>
@@ -43,40 +56,57 @@ function isActive(href: string): boolean {
       })();
     </script>
   </head>
-  <body id="top" class:list={{ home }}>
-    <a class="skip-link" href="#main">跳到正文</a>
+  <body
+    id="top"
+    class:list={{ home }}
+    data-copy-code={t.copyCode}
+    data-copied={t.copied}
+    data-copy-failed={t.copyFailed}
+  >
+    <a class="skip-link" href="#main">{t.skipToContent}</a>
     <div class="coast-backdrop" aria-hidden="true">
       <SeaSurface />
     </div>
     <header class="site-header">
       <div class="top-stripe" aria-hidden="true"></div>
       <div class="container header-inner">
-        <a class="brand" href="/" aria-label={`${SITE.author} · ${SITE.shortTitle} 首页`}>
+        <a class="brand" href={localePath(locale, '/')} aria-label={t.brandAria}>
           <img src="/favicon.svg" width="46" height="46" alt="" />
           <span>{SITE.author}</span>
         </a>
 
         <div class="nav-group">
-          <SiteSearch />
+          <SiteSearch locale={locale} />
+          <a
+            id="lang-toggle"
+            class="lang-toggle"
+            href={altHref}
+            hreflang={altLocale === 'zh' ? 'zh-CN' : 'en'}
+            aria-label={t.langSwitchAria}
+            title={t.langSwitchAria}
+          >
+            <Icon name="globe" size={17} />
+            <span>{t.langSwitchLabel}</span>
+          </a>
           <button
             id="theme-toggle"
             class="theme-toggle"
             type="button"
-            aria-label="切换白昼海滩 / 霓虹夜宴主题"
-            title="切换白昼海滩 / 霓虹夜宴主题"
+            aria-label={t.themeAria}
+            title={t.themeAria}
           >
             <Icon name="moon" />
-            <span class="label-night">夜宴</span>
+            <span class="label-night">{t.themeNight}</span>
             <Icon name="sun" />
-            <span class="label-day">白昼</span>
+            <span class="label-day">{t.themeDay}</span>
           </button>
-          <button class="menu-toggle" aria-label="主菜单" aria-expanded="false" aria-controls="site-nav" type="button">
+          <button class="menu-toggle" aria-label={t.menuAria} aria-expanded="false" aria-controls="site-nav" type="button">
             <Icon name="menu" size={23} />
             <Icon name="close" size={23} />
           </button>
         </div>
-        <nav id="site-nav" class="nav-links" aria-label="主导航">
-          {SITE.nav.map((item) => (
+        <nav id="site-nav" class="nav-links" aria-label={t.navAria}>
+          {t.nav.map((item) => (
             <a class:list={['nav-link', { active: isActive(item.href) }]}
                href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
               {item.label}
@@ -96,11 +126,11 @@ function isActive(href: string): boolean {
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <span class="credit"><img src="/favicon.svg" alt="" width="27" height="27" /> © {new Date().getFullYear()} {SITE.author} · {SITE.shortTitle}</span>
+        <span class="credit"><img src="/favicon.svg" alt="" width="27" height="27" /> © {new Date().getFullYear()} {SITE.author} · {t.shortTitle}</span>
         <div class="footer-links">
           {SITE.links.github && <a href={SITE.links.github} target="_blank" rel="noreferrer">GitHub</a>}
-          <a href="/about">关于我</a>
-          <a href="#top">返回顶部 <Icon name="up" size={14} /></a>
+          <a href={localePath(locale, '/about/')}>{t.footerAbout}</a>
+          <a href="#top">{t.backToTop} <Icon name="up" size={14} /></a>
         </div>
       </div>
     </footer>
@@ -137,7 +167,7 @@ function isActive(href: string): boolean {
         });
         window.matchMedia('(max-width: 860px)').addEventListener('change', () => setMenu(false));
 
-        // 阅读进度
+        // Reading progress bar
         const progressEl = document.getElementById('scroll-progress');
         const updateProgress = () => {
           if (!progressEl) return;
@@ -158,7 +188,10 @@ function isActive(href: string): boolean {
           scroll.append(table);
         });
 
-        // 为 Markdown 代码块自动添加复制按钮
+        // Localized copy-code button on fenced code blocks
+        const copyLabel = document.body.dataset.copyCode || 'Copy';
+        const copiedLabel = document.body.dataset.copied || 'Copied';
+        const copyFailedLabel = document.body.dataset.copyFailed || 'Failed';
         document.querySelectorAll('.prose pre.astro-code').forEach((pre) => {
           if (pre.parentElement?.classList.contains('code-wrap')) return;
           const wrap = document.createElement('div');
@@ -169,17 +202,17 @@ function isActive(href: string): boolean {
           const copyBtn = document.createElement('button');
           copyBtn.type = 'button';
           copyBtn.className = 'copy-code-btn';
-          copyBtn.textContent = '复制代码';
+          copyBtn.textContent = copyLabel;
           copyBtn.setAttribute('aria-live', 'polite');
           copyBtn.addEventListener('click', async () => {
             try {
               await navigator.clipboard.writeText(pre.innerText);
-              copyBtn.textContent = '已复制';
+              copyBtn.textContent = copiedLabel;
             } catch {
-              copyBtn.textContent = '复制失败';
+              copyBtn.textContent = copyFailedLabel;
             }
             setTimeout(() => {
-              copyBtn.textContent = '复制代码';
+              copyBtn.textContent = copyLabel;
             }, 1600);
           });
           wrap.appendChild(copyBtn);

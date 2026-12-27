@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 224" fill="none" shape-rendering="crispEdges">
+  <defs>
+    <linearGradient id="csBg" x1="0" y1="0" x2="480" y2="224" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EDE9FE"/>
+      <stop offset="55%" stop-color="#DDD6FE"/>
+      <stop offset="100%" stop-color="#C4B5FD"/>
+    </linearGradient>
+    <pattern id="csGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="2"/>
+    </pattern>
+  </defs>
+
+  <rect width="480" height="224" fill="url(#csBg)"/>
+  <rect width="480" height="224" fill="url(#csGrid)"/>
+
+  <!-- Pixel sparkles & motion trail dots -->
+  <g fill="#FFFFFF">
+    <rect x="82" y="54" width="6" height="18"/><rect x="76" y="60" width="18" height="6"/>
+    <rect x="386" y="44" width="6" height="18"/><rect x="380" y="50" width="18" height="6"/>
+    <rect x="118" y="156" width="4" height="12"/><rect x="114" y="160" width="12" height="4"/>
+    <rect x="348" y="158" width="6" height="6"/><rect x="148" y="42" width="6" height="6"/>
+  </g>
+  <g fill="#FBBF24">
+    <rect x="318" y="62" width="8" height="24"/><rect x="310" y="70" width="24" height="8"/>
+    <rect x="136" y="114" width="6" height="18"/><rect x="130" y="120" width="18" height="6"/>
+    <rect x="364" y="124" width="8" height="8"/>
+  </g>
+  <g fill="#6366F1" fill-opacity="0.35">
+    <rect x="74" y="126" width="8" height="8"/>
+    <rect x="398" y="96" width="8" height="8"/>
+    <rect x="330" y="176" width="8" height="8"/>
+  </g>
+
+  <!-- Soft pixel shadow beneath cursor -->
+  <rect x="200" y="182" width="88" height="10" fill="#4C1D95" fill-opacity="0.18"/>
+  <rect x="210" y="190" width="68" height="6" fill="#4C1D95" fill-opacity="0.12"/>
+
+  <!-- Chunky pixel-art cursor arrow (10px pixel grid centered around x=190..300, y=30..180) -->
+  <!-- Dark navy pixel outline (#1E1B4B) -->
+  <g fill="#1E1B4B">
+    <rect x="190" y="28" width="14" height="14"/>
+    <rect x="190" y="42" width="28" height="14"/>
+    <rect x="190" y="56" width="42" height="14"/>
+    <rect x="190" y="70" width="56" height="14"/>
+    <rect x="190" y="84" width="70" height="14"/>
+    <rect x="190" y="98" width="84" height="14"/>
+    <rect x="190" y="112" width="98" height="14"/>
+    <rect x="190" y="126" width="112" height="14"/>
+    <rect x="190" y="140" width="56" height="14"/>
+    <rect x="190" y="154" width="28" height="14"/>
+    <rect x="232" y="140" width="28" height="14"/>
+    <rect x="242" y="154" width="28" height="14"/>
+    <rect x="252" y="168" width="28" height="14"/>
+  </g>
+
+  <!-- Vibrant Indigo-Violet fill (#6366F1) -->
+  <g fill="#6366F1">
+    <rect x="198" y="42" width="10" height="14"/>
+    <rect x="198" y="56" width="24" height="14"/>
+    <rect x="198" y="70" width="38" height="14"/>
+    <rect x="198" y="84" width="52" height="14"/>
+    <rect x="198" y="98" width="66" height="14"/>
+    <rect x="198" y="112" width="80" height="14"/>
+    <rect x="198" y="126" width="94" height="8"/>
+    <rect x="198" y="134" width="38" height="12"/>
+    <rect x="198" y="146" width="14" height="14"/>
+    <rect x="240" y="140" width="14" height="14"/>
+    <rect x="250" y="154" width="14" height="14"/>
+    <rect x="260" y="168" width="12" height="6"/>
+  </g>
+
+  <!-- Bright specular pixel highlight (#A5B4FC / #FFFFFF) -->
+  <g fill="#A5B4FC">
+    <rect x="198" y="56" width="10" height="84"/>
+    <rect x="208" y="70" width="10" height="56"/>
+  </g>
+  <g fill="#FFFFFF">
+    <rect x="200" y="60" width="6" height="44"/>
+  </g>
+
+  <!-- Cute golden pixel diamond badge on cursor -->
+  <g fill="#FDE047">
+    <rect x="232" y="96" width="8" height="24"/>
+    <rect x="224" y="104" width="24" height="8"/>
+  </g>
+  <rect x="234" y="106" width="4" height="4" fill="#FFFFFF"/>
+</svg>

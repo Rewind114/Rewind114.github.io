@@ -310,7 +310,10 @@ img {
   background: var(--action);
 }
 
-.theme-toggle, .menu-toggle {
+.theme-toggle, .menu-toggle, .lang-toggle {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
   gap: 7px;
   justify-content: center;
   height: 40px;
@@ -320,13 +323,31 @@ img {
   font: 600 .9rem var(--font-sans);
   color: var(--text);
 }
+.lang-toggle {
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: .84rem;
+  font-weight: 700;
+  gap: 5px;
+}
+.lang-toggle:hover {
+  color: var(--action);
+  border-color: var(--action);
+  background: var(--accent-soft);
+}
 .theme-toggle svg { width: 19px; height: 19px; }
 .menu-toggle { display: none; }
 .theme-toggle:hover, .menu-toggle:hover { color: var(--action); }
 @media (max-width: 860px) {
   .header-inner { height: 60px; gap: 6px; }
-  .nav-group { gap: 2px; order: 0; }
+  .nav-group { gap: 4px; order: 0; }
   .brand { font-size: clamp(1.15rem, 5.5vw, 1.52rem); }
+  .lang-toggle { height: 34px; padding: 0 8px; font-size: .8rem; }
+  .lang-toggle svg { display: none; }
   .menu-toggle, .theme-toggle { display: flex; width: 40px; }
   .menu-toggle[aria-expanded=false] svg:last-child,
   .menu-toggle[aria-expanded=true] svg:first-child,

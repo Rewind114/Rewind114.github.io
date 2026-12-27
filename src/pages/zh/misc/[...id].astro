@@ -1,0 +1,25 @@
+---
+import MiscDetailView from '../../../views/MiscDetailView.astro';
+import { getPublishedMisc, getSlug, type MiscEntry } from '../../../utils/content';
+
+export async function getStaticPaths() {
+  const items = await getPublishedMisc('zh');
+  return items.map((item, index) => ({
+    params: { id: getSlug(item) },
+    props: {
+      item,
+      prevItem: index > 0 ? items[index - 1] : null,
+      nextItem: index < items.length - 1 ? items[index + 1] : null,
+    },
+  }));
+}
+
+interface Props {
+  item: MiscEntry;
+  prevItem: MiscEntry | null;
+  nextItem: MiscEntry | null;
+}
+
+const { item, prevItem, nextItem } = Astro.props;
+---
+<MiscDetailView locale="zh" item={item} prevItem={prevItem} nextItem={nextItem} />

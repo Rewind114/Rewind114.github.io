@@ -1,5 +1,8 @@
 ---
 title: "Cursor Studio：本地离线角色动态鼠标指针工坊（v1.0.0rc10）"
+cardCover: "/images/cursor-studio/card.svg"
+cardTitle: "Cursor Studio"
+cardSummary: "一张角色图离线生成 17 态 Windows .ani / macOS .cape 动态指针、表情包与静态展板。"
 summary: "开源、离线、纯 CPU 运行的角色动态鼠标指针与透明表情包制作工坊：仅凭 Pillow + NumPy 与自研 MotionRig v5 引擎，即可将一张角色图制作为 17 态 Windows .ani、macOS Mousecape .cape、透明 PNG/GIF 表情包与独立离线展板，已完成 216/216 回归测试与 Windows 免安装便携版构建。"
 date: 2026-12-27
 status: "持续迭代"

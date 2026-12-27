@@ -1,19 +1,22 @@
 ---
 import Icon from './Icon.astro';
-import type { MiscEntry } from '../utils/content';
+import { localePath, type Locale } from '../i18n/ui';
+import { getSlug, type MiscEntry } from '../utils/content';
 
 interface Props {
   item: MiscEntry;
   index?: number;
+  locale?: Locale;
 }
 
-const { item, index } = Astro.props;
-const { data, id } = item;
+const { item, index, locale = 'en' } = Astro.props;
+const { data } = item;
+const slug = getSlug(item);
 const codeTag = index !== undefined ? `MISC-${String(index).padStart(2, '0')}` : null;
 const diffClass =
-  data.difficulty === '高难'
+  data.difficulty === '高难' || data.difficulty === 'Insane'
     ? 'badge-coral'
-    : data.difficulty === '进阶'
+    : data.difficulty === '进阶' || data.difficulty === 'Hard'
       ? 'badge-sun'
       : 'badge';
 
@@ -32,7 +35,7 @@ const searchText = [
 
 <a
   class="card misc-card misc-item"
-  href={`/misc/${id}`}
+  href={localePath(locale, `/misc/${slug}/`)}
   data-event={data.event}
   data-category={data.category}
   data-search={searchText}

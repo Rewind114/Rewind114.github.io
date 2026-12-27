@@ -1,28 +1,45 @@
 ---
 import Icon from './Icon.astro';
+import { UI, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale?: Locale;
+}
+const { locale = 'en' } = Astro.props;
+const t = UI[locale];
 ---
-<button type="button" class="btn btn-primary" id="open-gallery" aria-haspopup="dialog" hidden>
-  <Icon name="image" size={18} /><span>项目预览</span>
+<button
+  type="button"
+  class="btn btn-primary"
+  id="open-gallery"
+  aria-haspopup="dialog"
+  data-locale={locale}
+  data-label-diagram={t.galleryBtnDiagram}
+  hidden
+>
+  <Icon name="image" size={18} /><span>{t.galleryBtnDefault}</span>
 </button>
-<dialog class="gallery" aria-label="项目图片预览">
+<dialog class="gallery" aria-label={t.galleryAria}>
   <div class="controls">
     <span class="counter" aria-live="polite"></span>
-    <a target="_blank" rel="noreferrer">打开原图 <Icon name="out" size={16} /></a>
-    <button aria-label="关闭预览" type="button" autofocus><Icon name="close" /></button>
+    <a target="_blank" rel="noreferrer">{t.galleryOpenOriginal} <Icon name="out" size={16} /></a>
+    <button aria-label={t.galleryCloseAria} type="button" autofocus><Icon name="close" /></button>
   </div>
   <figure>
     <img alt="" />
     <figcaption></figcaption>
   </figure>
   <div class="slides">
-    <button aria-label="上一张" type="button"><Icon name="prev" /></button>
-    <button aria-label="下一张" type="button"><Icon name="next" /></button>
+    <button aria-label={t.galleryPrevAria} type="button"><Icon name="prev" /></button>
+    <button aria-label={t.galleryNextAria} type="button"><Icon name="next" /></button>
   </div>
 </dialog>
 
 <script>
   const dialog = document.querySelector<HTMLDialogElement>('.gallery')!;
   const open = document.querySelector<HTMLButtonElement>('#open-gallery')!;
+  const locale = open.dataset.locale || 'en';
+  const diagramLabel = open.dataset.labelDiagram || 'View Diagram';
   const shots = Array.from(document.querySelectorAll<HTMLImageElement>('.prose .shot-card a img'));
   const cover = document.querySelector<HTMLImageElement>('.project-cover');
   const screenshots = shots.length > 0;
@@ -45,7 +62,9 @@ import Icon from './Icon.astro';
 
   if (shots.length) {
     open.hidden = false;
-    open.querySelector('span')!.textContent = screenshots ? `实机截图（${shots.length}）` : '查看项目图解';
+    open.querySelector('span')!.textContent = screenshots
+      ? (locale === 'zh' ? `实机截图（${shots.length}）` : `Screenshots (${shots.length})`)
+      : diagramLabel;
     if (shots.length === 1) dialog.querySelector('.slides')!.remove();
     open.addEventListener('click', () => show(0));
     shots.forEach((shot, index) => {

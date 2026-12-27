@@ -255,5 +255,5 @@ private fun launchExplicitIntentToTarget() {
 
 围绕本项目的两篇延伸文章已同步整理至博客：
 
-- 深度分析与防御实践：[为什么 `android:exported="true"` 不必然等同于数据泄露？](/blog/android-exported-true-vs-data-leak)
-- 环境搭建排错复盘：[Windows 搭建 Android 16 实验环境踩坑复盘：模拟器脱钩冷启动与中文路径 8.3 短路径解法](/blog/android-emulator-windows-pitfalls)
+- 深度分析与防御实践：[为什么 `android:exported="true"` 不必然等同于数据泄露？](/zh/blog/android-exported-true-vs-data-leak/)
+- 环境搭建排错复盘：[Windows 搭建 Android 16 实验环境踩坑复盘：模拟器脱钩冷启动与中文路径 8.3 短路径解法](/zh/blog/android-emulator-windows-pitfalls/)

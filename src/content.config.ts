@@ -3,15 +3,17 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const projects = defineCollection({
-  // 以 "_" 开头的文件（例如 _project-template.md）会被自动忽略，用作写作模板
+  // Files prefixed with "_" (e.g. _project-template.md) are ignored as templates
   loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: './src/content/projects' }),
   schema: z.object({
     title: z.string(),
     summary: z.string(),
     date: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
-    status: z.enum(['已完成', '持续迭代', '实验探索', '已归档']).default('已完成'),
-    category: z.string().default('个人项目'),
+    status: z
+      .enum(['已完成', '持续迭代', '实验探索', '已归档', 'Completed', 'In Progress', 'Experimental', 'Archived'])
+      .default('Completed'),
+    category: z.string().default('Project'),
     techStack: z.array(z.string()).default([]),
     highlights: z.array(z.string()).default([]),
     featured: z.boolean().default(false),
@@ -39,13 +41,13 @@ const posts = defineCollection({
 });
 
 const misc = defineCollection({
-  // CTF Misc 专项 Writeup 集合
+  // CTF Misc writeups collection
   loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: './src/content/misc' }),
   schema: z.object({
     title: z.string(),
     event: z.string(),
-    category: z.string().default('综合杂项'),
-    difficulty: z.enum(['入门', '中等', '进阶', '高难']).default('中等'),
+    category: z.string().default('Misc'),
+    difficulty: z.enum(['入门', '中等', '进阶', '高难', 'Easy', 'Medium', 'Hard', 'Insane']).default('Medium'),
     summary: z.string(),
     keyChain: z.string(),
     date: z.coerce.date(),

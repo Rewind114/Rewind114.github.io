@@ -1,0 +1,25 @@
+---
+import ProjectDetailView from '../../../views/ProjectDetailView.astro';
+import { getPublishedProjects, getSlug, type ProjectEntry } from '../../../utils/content';
+
+export async function getStaticPaths() {
+  const projects = await getPublishedProjects('zh');
+  return projects.map((project, index) => ({
+    params: { id: getSlug(project) },
+    props: {
+      project,
+      prevProject: index > 0 ? projects[index - 1] : null,
+      nextProject: index < projects.length - 1 ? projects[index + 1] : null,
+    },
+  }));
+}
+
+interface Props {
+  project: ProjectEntry;
+  prevProject: ProjectEntry | null;
+  nextProject: ProjectEntry | null;
+}
+
+const { project, prevProject, nextProject } = Astro.props;
+---
+<ProjectDetailView locale="zh" project={project} prevProject={prevProject} nextProject={nextProject} />

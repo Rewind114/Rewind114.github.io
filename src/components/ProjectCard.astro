@@ -1,11 +1,15 @@
 ---
 import Icon from './Icon.astro';
-import { formatDate, type ProjectEntry } from '../utils/content';
+import { localePath, type Locale } from '../i18n/ui';
+import { formatDate, getSlug, type ProjectEntry } from '../utils/content';
 
 interface Props {
   project: ProjectEntry;
+  locale?: Locale;
 }
-const { data, id } = Astro.props.project;
+const { project, locale = 'en' } = Astro.props;
+const { data } = project;
+const slug = getSlug(project);
 const image = data.cardCover || data.cover;
 const searchText = [
   data.title, data.cardTitle, data.summary, data.cardSummary, data.category,
@@ -13,7 +17,12 @@ const searchText = [
 ].join(' ').toLowerCase();
 ---
 
-<a class="card project-item" href={`/projects/${id}/`} data-category={data.category} data-search={searchText}>
+<a
+  class="card project-item"
+  href={localePath(locale, `/projects/${slug}/`)}
+  data-category={data.category}
+  data-search={searchText}
+>
   {image && <div class="card-cover"><img src={image} alt="" loading="lazy" /></div>}
   <div class="card-meta">
     <span>{data.category}</span>

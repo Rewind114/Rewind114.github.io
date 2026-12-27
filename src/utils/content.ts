@@ -1,11 +1,23 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import type { Locale } from '../i18n/ui';
 
 export type ProjectEntry = CollectionEntry<'projects'>;
 export type PostEntry = CollectionEntry<'posts'>;
 export type MiscEntry = CollectionEntry<'misc'>;
 
-export async function getPublishedProjects(): Promise<ProjectEntry[]> {
-  const entries = await getCollection('projects', ({ data }) => !data.draft);
+export function getSlug(entry: { id: string }): string {
+  return entry.id.replace(/^(en|zh)\//, '');
+}
+
+function matchesLocale(id: string, locale: Locale): boolean {
+  return id.startsWith(`${locale}/`);
+}
+
+export async function getPublishedProjects(locale: Locale = 'en'): Promise<ProjectEntry[]> {
+  const entries = await getCollection(
+    'projects',
+    ({ id, data }) => !data.draft && matchesLocale(id, locale),
+  );
   return entries.sort((a, b) => {
     if (a.data.featured !== b.data.featured) {
       return a.data.featured ? -1 : 1;
@@ -14,13 +26,19 @@ export async function getPublishedProjects(): Promise<ProjectEntry[]> {
   });
 }
 
-export async function getPublishedPosts(): Promise<PostEntry[]> {
-  const entries = await getCollection('posts', ({ data }) => !data.draft);
+export async function getPublishedPosts(locale: Locale = 'en'): Promise<PostEntry[]> {
+  const entries = await getCollection(
+    'posts',
+    ({ id, data }) => !data.draft && matchesLocale(id, locale),
+  );
   return entries.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }
 
-export async function getPublishedMisc(): Promise<MiscEntry[]> {
-  const entries = await getCollection('misc', ({ data }) => !data.draft);
+export async function getPublishedMisc(locale: Locale = 'en'): Promise<MiscEntry[]> {
+  const entries = await getCollection(
+    'misc',
+    ({ id, data }) => !data.draft && matchesLocale(id, locale),
+  );
   return entries.sort((a, b) => {
     if (a.data.featured !== b.data.featured) {
       return a.data.featured ? -1 : 1;

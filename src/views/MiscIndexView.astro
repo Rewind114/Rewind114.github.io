@@ -1,0 +1,148 @@
+---
+import PixelCoast from '../components/PixelCoast.astro';
+import SectionIcon from '../components/SectionIcon.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MiscCard from '../components/MiscCard.astro';
+import { UI, type Locale } from '../i18n/ui';
+import { getPublishedMisc } from '../utils/content';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI[locale];
+const items = await getPublishedMisc(locale);
+const events = [t.miscAllEvents, ...Array.from(new Set(items.map((x) => x.data.event)))];
+const categories = [t.miscAllCats, ...Array.from(new Set(items.map((x) => x.data.category)))];
+const lead = t.miscLead(items.length, events.length - 1, categories.length - 1);
+---
+
+<BaseLayout locale={locale} title={t.miscTitle} description={t.miscDesc}>
+  <header class="page-hero-bar">
+    <PixelCoast banner pose="flag" />
+    <h1><SectionIcon section="misc" />{t.miscTitle}</h1>
+    <p class="article-lead">
+      {lead.before}<strong>{items.length}</strong>{lead.mid1}<strong>{events.length - 1}</strong>{lead.mid2}<strong>{categories.length - 1}</strong>{lead.after}
+    </p>
+  </header>
+
+  <div class="misc-filters" data-all-events={t.miscAllEvents} data-all-cats={t.miscAllCats}>
+    <div class="filter-row">
+      <span class="filter-label">{t.miscEventLabel}</span>
+      <div class="filter-pills" role="group" aria-label={t.miscEventAria}>
+        {events.map((ev, index) => (
+          <button
+            type="button"
+            class:list={['filter-pill', { active: index === 0 }]}
+            aria-pressed={index === 0}
+            data-filter-event={ev}
+          >
+            {ev}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="filter-row filter-row-split">
+      <div class="filter-row-inner">
+        <span class="filter-label">{t.miscCatLabel}</span>
+        <div class="filter-pills" role="group" aria-label={t.miscCatAria}>
+          {categories.map((cat, index) => (
+            <button
+              type="button"
+              class:list={['filter-pill', { active: index === 0 }]}
+              aria-pressed={index === 0}
+              data-filter-cat={cat}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <input
+        id="misc-search"
+        class="search-input"
+        type="search"
+        placeholder={t.miscSearchPlaceholder}
+        aria-label={t.miscSearchAria}
+      />
+    </div>
+  </div>
+
+  <div class="misc-count-bar" role="status">
+    {t.miscCountPrefix}<strong id="misc-visible-count">{items.length}</strong> / {items.length}{t.miscCountSuffix}
+  </div>
+
+  <div id="misc-grid" class="project-grid">
+    {items.map((item, idx) => (
+      <MiscCard item={item} index={idx + 1} locale={locale} />
+    ))}
+  </div>
+
+  <div id="misc-empty" class="empty-state" style="display: none; margin-top: 16px;">
+    {t.miscEmpty}
+  </div>
+
+  <script is:inline>
+    (() => {
+      const box = document.querySelector('.misc-filters');
+      const allEvents = box?.getAttribute('data-all-events') || 'All Events';
+      const allCats = box?.getAttribute('data-all-cats') || 'All Tracks';
+      const eventPills = Array.from(document.querySelectorAll('[data-filter-event]'));
+      const catPills = Array.from(document.querySelectorAll('[data-filter-cat]'));
+      const searchInput = document.getElementById('misc-search');
+      const cards = Array.from(document.querySelectorAll('.misc-item'));
+      const emptyBox = document.getElementById('misc-empty');
+      const countEl = document.getElementById('misc-visible-count');
+
+      let activeEvent = allEvents;
+      let activeCat = allCats;
+
+      function applyFilter() {
+        const keyword = (searchInput?.value || '').trim().toLowerCase();
+        let visible = 0;
+
+        cards.forEach((card) => {
+          const ev = card.getAttribute('data-event') || '';
+          const cat = card.getAttribute('data-category') || '';
+          const text = card.getAttribute('data-search') || '';
+          const matchEv = activeEvent === allEvents || ev === activeEvent;
+          const matchCat = activeCat === allCats || cat === activeCat;
+          const matchKw = !keyword || text.includes(keyword);
+          const show = matchEv && matchCat && matchKw;
+          card.style.display = show ? '' : 'none';
+          if (show) visible += 1;
+        });
+
+        if (countEl) countEl.textContent = String(visible);
+        if (emptyBox) emptyBox.style.display = visible === 0 ? 'block' : 'none';
+      }
+
+      eventPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          activeEvent = pill.getAttribute('data-filter-event') || allEvents;
+          eventPills.forEach((p) => {
+            p.classList.toggle('active', p === pill);
+            p.setAttribute('aria-pressed', String(p === pill));
+          });
+          applyFilter();
+        });
+      });
+
+      catPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          activeCat = pill.getAttribute('data-filter-cat') || allCats;
+          catPills.forEach((p) => {
+            p.classList.toggle('active', p === pill);
+            p.setAttribute('aria-pressed', String(p === pill));
+          });
+          applyFilter();
+        });
+      });
+
+      searchInput?.addEventListener('input', applyFilter);
+    })();
+  </script>
+</BaseLayout>

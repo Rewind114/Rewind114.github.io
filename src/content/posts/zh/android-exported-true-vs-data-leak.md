@@ -12,7 +12,7 @@ draft: false
 
 在移动安全扫描报告里，`ExportedActivity`（CWE-926）几乎是最常见的高频告警。很多初学者看到 `android:exported="true"` 就直接划等号：“这个页面肯定会泄露数据！”
 
-其实在真实工程与安全审计里，**组件可被外部拉起（控制流可达）** 与 **敏感数据流向调用方（数据流外泄）** 是两件彼此解耦的事。本文结合我在 Android 16（API 36）上搭建的 [Android 16 Activity 导出配置安全研究实验平台](/projects/android-exported-activity-lab) 的一手实测数据，把这件事从机制到防御讲透。
+其实在真实工程与安全审计里，**组件可被外部拉起（控制流可达）** 与 **敏感数据流向调用方（数据流外泄）** 是两件彼此解耦的事。本文结合我在 Android 16（API 36）上搭建的 [Android 16 Activity 导出配置安全研究实验平台](/zh/projects/android-exported-activity-lab/) 的一手实测数据，把这件事从机制到防御讲透。
 
 ## 1. 先破除一个常见误区：配置 ≠ 漏洞
 

@@ -4,23 +4,24 @@ export interface NavItem {
 }
 
 export const SITE = {
-  title: '项目志 · Project Blog',
-  shortTitle: '项目志',
-  description: 'Rewind 的项目志，记录 AI Agent、计算机视觉和日常小工具的开发过程，分享技术笔记与 CTF Misc 题解。',
+  title: 'Project Blog · Rewind',
+  shortTitle: 'Project Blog',
+  description:
+    "Rewind's project log — documenting AI Agents, computer vision, desktop tools, engineering notes, and CTF Misc writeups.",
   author: 'Rewind',
-  role: '摆烂狂魔',
-  tagline: '我喜欢做自己用得上的工具，也折腾 AI Agent 和计算机视觉。',
-  bio: '在这里分享我的项目、开发笔记和 CTF Misc 题解。',
+  role: 'Chill Builder',
+  tagline: 'I build tools I actually use, and tinker with AI Agents and computer vision.',
+  bio: 'Sharing my projects, engineering notes, and CTF Misc writeups here.',
   location: 'China',
   links: {
     github: 'https://github.com/Rewind114',
     email: 'f2795767756@outlook.com',
   },
   nav: [
-    { label: '首页', href: '/' },
-    { label: '项目库', href: '/projects' },
-    { label: 'CTF Misc', href: '/misc' },
-    { label: '技术文章', href: '/blog' },
-    { label: '关于', href: '/about' },
+    { label: 'Home', href: '/' },
+    { label: 'Projects', href: '/projects/' },
+    { label: 'CTF Misc', href: '/misc/' },
+    { label: 'Articles', href: '/blog/' },
+    { label: 'About', href: '/about/' },
   ] satisfies NavItem[],
 };

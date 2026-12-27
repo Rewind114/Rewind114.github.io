@@ -1,0 +1,103 @@
+---
+import PixelCoast from '../components/PixelCoast.astro';
+import SectionIcon from '../components/SectionIcon.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { UI, type Locale } from '../i18n/ui';
+import { getPublishedProjects } from '../utils/content';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI[locale];
+const projects = await getPublishedProjects(locale);
+const categories = [t.projectsFilterAll, ...Array.from(new Set(projects.map((p) => p.data.category)))];
+---
+
+<BaseLayout locale={locale} title={t.projectsTitle} description={t.projectsDesc}>
+  <header class="page-hero-bar">
+    <PixelCoast banner />
+    <h1><SectionIcon section="projects" />{t.projectsTitle}</h1>
+    <p class="article-lead">{t.projectsLead(projects.length)}</p>
+  </header>
+
+  <div class="filter-bar" data-all-label={t.projectsFilterAll}>
+    <div class="filter-pills" role="group" aria-label={t.projectsFilterAria}>
+      {categories.map((cat, index) => (
+        <button
+          type="button"
+          class:list={['filter-pill', { active: index === 0 }]}
+          aria-pressed={index === 0}
+          data-filter-cat={cat}
+        >
+          {cat}
+        </button>
+      ))}
+    </div>
+
+    <input
+      id="project-search"
+      class="search-input"
+      type="search"
+      placeholder={t.projectsSearchPlaceholder}
+      aria-label={t.projectsSearchAria}
+    />
+  </div>
+
+  <div id="project-grid" class="project-grid portfolio">
+    {projects.map((project) => (
+      <ProjectCard project={project} locale={locale} />
+    ))}
+  </div>
+
+  <div id="project-empty" role="status" class="empty-state" style="display: none; margin-top: 16px;">
+    {t.projectsEmpty}
+  </div>
+
+  <script is:inline>
+    (() => {
+      const bar = document.querySelector('.filter-bar');
+      const allLabel = bar?.getAttribute('data-all-label') || 'All';
+      const pills = Array.from(document.querySelectorAll('[data-filter-cat]'));
+      const searchInput = document.getElementById('project-search');
+      const cards = Array.from(document.querySelectorAll('.project-item'));
+      const emptyBox = document.getElementById('project-empty');
+
+      let activeCat = allLabel;
+
+      function applyFilter() {
+        const keyword = (searchInput?.value || '').trim().toLowerCase();
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const cat = card.getAttribute('data-category') || '';
+          const text = card.getAttribute('data-search') || '';
+          const matchCat = activeCat === allLabel || cat === activeCat;
+          const matchSearch = !keyword || text.includes(keyword);
+          const show = matchCat && matchSearch;
+          card.style.display = show ? '' : 'none';
+          if (show) visibleCount += 1;
+        });
+
+        if (emptyBox) {
+          emptyBox.style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+      }
+
+      pills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          activeCat = pill.getAttribute('data-filter-cat') || allLabel;
+          pills.forEach((p) => {
+            p.classList.toggle('active', p === pill);
+            p.setAttribute('aria-pressed', String(p === pill));
+          });
+          applyFilter();
+        });
+      });
+
+      searchInput?.addEventListener('input', applyFilter);
+    })();
+  </script>
+</BaseLayout>

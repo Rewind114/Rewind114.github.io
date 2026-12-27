@@ -10,7 +10,7 @@ project: "android-exported-activity-lab"
 draft: false
 ---
 
-在做 [Android 16 Activity 导出配置安全研究](/projects/android-exported-activity-lab) 时，实验代码本身非常干净，但真正耗费排查精力的反而是 **Windows 上的 Android 模拟器生命周期与路径编码问题**。这里把两次真实踩坑的根因与可直接照抄的解法整理成笔记，方便以后复现环境时少走弯路。
+在做 [Android 16 Activity 导出配置安全研究](/zh/projects/android-exported-activity-lab/) 时，实验代码本身非常干净，但真正耗费排查精力的反而是 **Windows 上的 Android 模拟器生命周期与路径编码问题**。这里把两次真实踩坑的根因与可直接照抄的解法整理成笔记，方便以后复现环境时少走弯路。
 
 ## 坑一：脚本拉起模拟器后离奇退出 + `adb wait-for-device` 无限挂起
 
