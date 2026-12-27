@@ -19,6 +19,7 @@ highlights:
   - "自研 MotionRig v5 动画编辑器：支持关键点估计与手动校正、区域画笔保护道具、40 种动作 + 5 种模式 + 25 种装饰特效 + 8 种指针风格及逐帧 APNG 实时试播"
   - "发行级工程验收：216/216 pytest 全绿，187/187 .ani 与 WinAPI 内存加载/热点全过，打包 29.29 MiB 免安装 Windows x64 便携版且实现零隐私泄漏"
 featured: true
+repoUrl: "https://github.com/Rewind114/cursor-studio"
 cover: "/images/cursor-studio/cover.svg"
 draft: false
 ---

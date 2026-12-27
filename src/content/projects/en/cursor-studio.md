@@ -19,6 +19,7 @@ highlights:
   - "Custom MotionRig v5 animation editor: keypoint estimation with manual calibration, region-brush prop protection, 40 motions, 5 modes, 25 decorative FX, 8 pointer styles, and frame-by-frame live APNG playback"
   - "Release-grade engineering QA: 216/216 pytest tests green, 187/187 .ani files verified via WinAPI in-memory load and hotspot checks, packaged into a 29.29 MiB portable Windows x64 build with zero privacy leaks"
 featured: true
+repoUrl: "https://github.com/Rewind114/cursor-studio"
 cover: "/images/cursor-studio/cover-en.svg"
 draft: false
 ---
