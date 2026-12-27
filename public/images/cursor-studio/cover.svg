@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="cursorSky" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#091D3A"/>
+      <stop offset="52%" stop-color="#0D476B"/>
+      <stop offset="100%" stop-color="#0891B2"/>
+    </linearGradient>
+    <pattern id="cursorDots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#E0F7FF" fill-opacity="0.16"/>
+    </pattern>
+  </defs>
+
+  <rect width="960" height="540" fill="url(#cursorSky)"/>
+  <rect width="960" height="540" fill="url(#cursorDots)"/>
+
+  <!-- Top Arknights Summer Coastal Stripe -->
+  <rect x="0" y="0" width="640" height="6" fill="#22D3EE"/>
+  <rect x="640" y="0" width="200" height="6" fill="#FBBF24"/>
+  <rect x="840" y="0" width="120" height="6" fill="#FF6B57"/>
+
+  <!-- Sunburst Rings & Wave Contours -->
+  <circle cx="872" cy="92" r="118" fill="#FBBF24" fill-opacity="0.13"/>
+  <circle cx="872" cy="92" r="154" fill="none" stroke="#FDE047" stroke-opacity="0.30" stroke-width="1.5" stroke-dasharray="8 8"/>
+  <path d="M0 468 C210 422 400 502 620 456 C780 422 880 472 960 442 L960 540 L0 540 Z" fill="#FFFFFF" fill-opacity="0.07"/>
+  <path d="M0 492 C240 454 420 518 660 478 C810 452 900 492 960 468" fill="none" stroke="#67E8F9" stroke-opacity="0.48" stroke-width="1.5"/>
+
+  <!-- Italic Magazine Watermark -->
+  <text x="424" y="136" fill="#FFFFFF" fill-opacity="0.07" font-family="Consolas, sans-serif" font-size="62" font-weight="900" font-style="italic">CURSOR STUDIO</text>
+
+  <!-- Soft Rounded Header Pill -->
+  <rect x="52" y="42" width="466" height="34" rx="17" fill="#071B2E" fill-opacity="0.72" stroke="#7DD3FC" stroke-opacity="0.72"/>
+  <circle cx="69" cy="59" r="4.5" fill="#FFCF40"/>
+  <text x="84" y="64" fill="#E0F7FF" font-family="Consolas, monospace" font-size="13" font-weight="700">LOCAL-FIRST · MOTIONRIG V5 · WIN .ANI · MAC .CAPE</text>
+  <rect x="532" y="54" width="66" height="9" rx="4.5" fill="#FFCF40" fill-opacity="0.88"/>
+
+  <!-- Title -->
+  <text x="52" y="132" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="35" font-weight="800">Cursor Studio · 角色动态鼠标指针工坊</text>
+  <text x="52" y="168" fill="#BAE6FD" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16.5">一张角色图离线生成 17 态双平台动态指针、透明表情包与交互展板</text>
+
+  <!-- Three Core Feature Cards -->
+  <rect x="52" y="204" width="272" height="158" rx="16" fill="#081E33" fill-opacity="0.80" stroke="#7DD3FC" stroke-opacity="0.62" stroke-width="1.5"/>
+  <rect x="72" y="224" width="150" height="26" rx="13" fill="#0369A1" fill-opacity="0.78"/>
+  <text x="86" y="242" fill="#E0F2FE" font-family="Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700">① MotionRig v5 引擎</text>
+  <text x="72" y="280" fill="#67E8F9" font-family="Consolas, monospace" font-size="13.5" font-weight="700">40 动作 · 5 模式 · 25 特效</text>
+  <text x="72" y="305" fill="#F0F9FF" font-family="Microsoft YaHei, sans-serif" font-size="12.5">关键点与画笔保护 · 独立眼神控制</text>
+  <text x="72" y="340" fill="#BAE6FD" font-family="Microsoft YaHei, sans-serif" font-size="12">8 种指针风格 · 实时 APNG 逐帧试播</text>
+
+  <rect x="344" y="204" width="272" height="158" rx="16" fill="#081E33" fill-opacity="0.80" stroke="#FDE047" stroke-opacity="0.68" stroke-width="1.5"/>
+  <rect x="364" y="224" width="150" height="26" rx="13" fill="#B45309" fill-opacity="0.78"/>
+  <text x="378" y="242" fill="#FEF08A" font-family="Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700">② 双平台与离线展板</text>
+  <text x="364" y="280" fill="#FDE047" font-family="Consolas, monospace" font-size="13.5" font-weight="700">Win 17×7 .ani / Mac .cape</text>
+  <text x="364" y="305" fill="#F0F9FF" font-family="Microsoft YaHei, sans-serif" font-size="12.5">17 态 PNG/GIF 表情 + 静态离线展板</text>
+  <text x="364" y="340" fill="#FEF08A" font-family="Microsoft YaHei, sans-serif" font-size="12">事务性 Install/Restore 备份与回滚</text>
+
+  <rect x="636" y="204" width="272" height="158" rx="16" fill="#081E33" fill-opacity="0.80" stroke="#67E8F9" stroke-opacity="0.65" stroke-width="1.5"/>
+  <rect x="656" y="224" width="150" height="26" rx="13" fill="#0E7490" fill-opacity="0.82"/>
+  <text x="670" y="242" fill="#CFFAFE" font-family="Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700">③ 离线安全与验收</text>
+  <text x="656" y="280" fill="#86EFAC" font-family="Consolas, monospace" font-size="13.5" font-weight="700">0 API Key · 0 Node · 0 泄漏</text>
+  <text x="656" y="305" fill="#F0F9FF" font-family="Microsoft YaHei, sans-serif" font-size="12.5">仅 Pillow+NumPy · 本地环回 CSRF 防护</text>
+  <text x="656" y="340" fill="#CFFAFE" font-family="Microsoft YaHei, sans-serif" font-size="12">187/187 WinAPI 内存加载 + 热点实测</text>
+
+  <!-- Bottom Telemetry KPI Strip -->
+  <rect x="52" y="388" width="856" height="98" rx="18" fill="#071829" fill-opacity="0.84" stroke="#7DD3FC" stroke-opacity="0.42"/>
+  <text x="86" y="432" fill="#FDE047" font-family="Consolas, monospace" font-size="25" font-weight="800">v1.0.0rc10</text>
+  <text x="86" y="460" fill="#BAE6FD" font-family="Microsoft YaHei, sans-serif" font-size="13">本地候选发行版</text>
+
+  <line x1="274" y1="408" x2="274" y2="466" stroke="#38BDF8" stroke-opacity="0.3"/>
+  <text x="308" y="432" fill="#22D3EE" font-family="Consolas, monospace" font-size="26" font-weight="800">216 / 216</text>
+  <text x="308" y="460" fill="#BAE6FD" font-family="Microsoft YaHei, sans-serif" font-size="13">全量 pytest 回归通过</text>
+
+  <line x1="496" y1="408" x2="496" y2="466" stroke="#38BDF8" stroke-opacity="0.3"/>
+  <text x="530" y="432" fill="#67E8F9" font-family="Consolas, monospace" font-size="26" font-weight="800">187 / 187</text>
+  <text x="530" y="460" fill="#BAE6FD" font-family="Microsoft YaHei, sans-serif" font-size="13">.ani 与 WinAPI 实测</text>
+
+  <line x1="712" y1="408" x2="712" y2="466" stroke="#38BDF8" stroke-opacity="0.3"/>
+  <text x="746" y="432" fill="#FF8A7A" font-family="Consolas, monospace" font-size="26" font-weight="800">29.3 MiB</text>
+  <text x="746" y="460" fill="#BAE6FD" font-family="Microsoft YaHei, sans-serif" font-size="13">Win x64 免安装便携版</text>
+</svg>
